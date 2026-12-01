@@ -297,15 +297,13 @@ steps above; the [client guide](docs/CLIENTS.md#claude-desktop) provides the wri
 This downloads the release installer, checks its hash and runs Setup quietly.
 The same client-specific final steps still apply; use `-Interactive` for the wizard.
 
-> **Current limitation.** The bootstrap still applies the check written for the
-> earlier unsigned releases: it accepts only a Setup with no signature, and
-> `-AllowUnsigned` is the acknowledgement that check asks for. A signed Setup
-> (every release since v4.0.1) is refused with "Public Horizun releases must be
-> unsigned by policy". Until the bootstrap is updated, download Setup from the
-> release page and verify it as described above.
+It launches Setup only when the SHA-256 matches `SHA256SUMS.txt` of the same
+release **and** Setup's Authenticode signature is `Valid`, timestamped and from
+HORIZUN GROUP S.A.S.; it prints the signer. `-AllowUnsigned` is needed only to
+install an older release (before v4.0.1) whose Setup is unsigned.
 
 ```powershell
-$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s)) -AllowUnsigned
+$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s))
 ```
 
 The script is fetched from `main`; its checksum check applies to the downloaded

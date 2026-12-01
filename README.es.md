@@ -306,15 +306,13 @@ Descarga el instalador publicado, comprueba su hash y ejecuta Setup en silencio.
 Los pasos finales por cliente siguen siendo necesarios; usa `-Interactive` para
 ver el asistente.
 
-> **Limitación actual.** El bootstrap todavía aplica el chequeo escrito para las
-> versiones anteriores sin firma: solo acepta un Setup sin firma, y
-> `-AllowUnsigned` es la confirmación que ese chequeo pide. Un Setup firmado
-> (todas las versiones desde la v4.0.1) se rechaza con «Public Horizun releases
-> must be unsigned by policy». Mientras se actualiza el bootstrap, descarga Setup
-> desde la página de la versión y verifícalo como se indica arriba.
+Solo ejecuta Setup si el SHA-256 coincide con `SHA256SUMS.txt` de la misma
+versión **y** la firma Authenticode del Setup es `Valid`, tiene sello de tiempo y
+es de HORIZUN GROUP S.A.S.; imprime el firmante. `-AllowUnsigned` solo hace falta
+para instalar una versión anterior a la v4.0.1, cuyo Setup no tiene firma.
 
 ```powershell
-$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s)) -AllowUnsigned
+$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s))
 ```
 
 El script se descarga de `main`; su verificación de hash corresponde al Setup

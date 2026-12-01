@@ -41,8 +41,8 @@ S.A.S. (Certum certificate, timestamped): Setup, `horizun-mcp.exe`,
 is compiled, so every hash, SBOM entry and attestation describes the signed
 bytes, and `scripts/verify-release.ps1 -RequireSigned` refuses an unsigned,
 invalid, untimestamped or self-signed owned file instead of presenting it as
-trust. The PowerShell bootstrap still applies the earlier unsigned-only check and
-refuses a signed Setup until it is updated (see the policy below).
+trust. The PowerShell bootstrap launches a signed Setup only when it is `Valid`,
+timestamped and from HORIZUN GROUP S.A.S. (see the policy below).
 
 The release assurance chain is a protected tag, one clean commit stamped into
 every owned binary, full SHA-256 manifests, a CycloneDX SBOM, GitHub build

@@ -59,11 +59,12 @@ The detailed mechanical gates are documented in
 
 ## The PowerShell bootstrap
 
-`install-release.ps1` still applies the check written for the earlier unsigned
-releases: it accepts only a Setup with no signature and asks for `-AllowUnsigned`
-as the acknowledgement of that state. It therefore refuses the signed Setup of
-current releases. Until it is updated, download Setup from the release page and
-verify it as above.
+`install-release.ps1` downloads Setup and `SHA256SUMS.txt` from the same release,
+compares the hash, and launches Setup only when its Authenticode signature is
+`Valid`, timestamped and from a certificate whose organisation (O=) is exactly
+HORIZUN GROUP S.A.S.; any other state (HashMismatch, NotTrusted, another signer,
+no timestamp) is refused. `-AllowUnsigned` is needed only to install an older
+release whose Setup is unsigned, and it relaxes no check on a signed Setup.
 
 ## Local Revit trust
 

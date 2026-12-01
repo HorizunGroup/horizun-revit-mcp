@@ -1,12 +1,20 @@
 #Requires -Version 5.1
 <#
   Download the official Horizun setup from GitHub Releases, verify it against
-  SHA256SUMS.txt from the SAME release, then launch it. No Git or .NET SDK.
+  SHA256SUMS.txt from the SAME release, check its Authenticode signature, then
+  launch it. No Git or .NET SDK.
 
-  Usage (public releases are unsigned and need -AllowUnsigned; read README.md first):
+  Releases since v4.0.1 sign Setup with Authenticode by HORIZUN GROUP S.A.S. A
+  signed Setup is launched only when its signature is Valid, its signer's O= is
+  HORIZUN GROUP S.A.S. and it is timestamped; -AllowUnsigned is not needed for
+  it and relaxes nothing. An older, unsigned Setup still needs the explicit
+  -AllowUnsigned acknowledgement (read README.md first).
+
+  Usage:
+    powershell -ExecutionPolicy Bypass -File .\install-release.ps1
+    powershell -ExecutionPolicy Bypass -File .\install-release.ps1 -Version vX.Y.Z
+    Also accepts an older unsigned release:
     & ([scriptblock]::Create((irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1))) -AllowUnsigned
-    powershell -ExecutionPolicy Bypass -File .\install-release.ps1 -AllowUnsigned
-    powershell -ExecutionPolicy Bypass -File .\install-release.ps1 -AllowUnsigned -Version vX.Y.Z
 
   `irm ... | iex` alone cannot pass -AllowUnsigned, so it can never complete an
   unsigned install. This file is kept PURE ASCII on purpose: Windows PowerShell 5.1
@@ -30,9 +38,10 @@ param(
     [switch]$VerifyOnly,
     [switch]$NoClientCompletion,
     [switch]$NoLiveVerification,
-    # Public Horizun releases are unsigned by policy and require this explicit
-    # acknowledgement. Hash verification detects byte changes, but it is not
-    # Windows publisher authentication.
+    # Needed only for an older release whose Setup is unsigned: the explicit
+    # acknowledgement that the hash detects byte changes but Windows cannot
+    # authenticate the publisher. A signed Setup does not need it, and it
+    # relaxes no check on a signed Setup.
     [switch]$AllowUnsigned
 )
 $ErrorActionPreference = 'Stop'
@@ -115,18 +124,48 @@ function Get-HorizunCompletionOutcome([string]$State) {
     }
 }
 
-function Assert-HorizunSetupUnsigned([string]$Path, [bool]$UnsignedAllowed) {
+# The trust decision, separated from the file so tests can feed it every
+# Authenticode state. A signed Setup is accepted only when it is Valid, its
+# signer's O= is HORIZUN GROUP S.A.S. and it is timestamped; an unsigned Setup
+# (older releases) only with -AllowUnsigned. Anything else - HashMismatch,
+# NotTrusted, another signer, no timestamp - is refused. Both kinds must carry
+# the Horizun product metadata.
+function Get-HorizunSetupTrust($Signature, $VersionInfo, [bool]$UnsignedAllowed) {
+    $publisher = 'HORIZUN GROUP S.A.S.'
+    if (([string]$VersionInfo.CompanyName).Trim() -ne 'Horizun Group' -or ([string]$VersionInfo.ProductName).Trim() -ne 'Horizun Revit MCP') {
+        throw "Setup does not carry the expected Horizun product metadata. Company='$($VersionInfo.CompanyName)' Product='$($VersionInfo.ProductName)'"
+    }
+    $status = [string]$Signature.Status
+    if ($status -eq 'NotSigned') {
+        if (-not $UnsignedAllowed) {
+            throw 'Setup is unsigned. Re-run with -AllowUnsigned only if you accept that Windows cannot authenticate the publisher.'
+        }
+        return [pscustomobject]@{ Signed = $false; Signer = $null }
+    }
+    if ($status -ne 'Valid') {
+        throw "Setup signature is not Valid; refused Authenticode state '$status'. The installer was NOT launched."
+    }
+    $subject = [string]$Signature.SignerCertificate.Subject
+    # One decoded O= component, compared exactly: a substring match would accept
+    # a CN or another field that merely contains the text.
+    $organisations = @()
+    if ($subject) {
+        $name = New-Object Security.Cryptography.X509Certificates.X500DistinguishedName ($subject)
+        $organisations = @($name.Format($true) -split "`r?`n" | Where-Object { $_ -like 'O=*' } | ForEach-Object { $_.Substring(2) })
+    }
+    if ($organisations.Count -ne 1 -or $organisations[0] -cne $publisher) {
+        throw "Setup is signed by '$subject', not by $publisher. The installer was NOT launched."
+    }
+    if ($null -eq $Signature.TimeStamperCertificate) {
+        throw 'Setup signature carries no timestamp. The installer was NOT launched.'
+    }
+    return [pscustomobject]@{ Signed = $true; Signer = $subject }
+}
+
+function Assert-HorizunSetupTrust([string]$Path, [bool]$UnsignedAllowed) {
     $signature = Get-AuthenticodeSignature -LiteralPath $Path
-    if ($signature.Status -ne 'NotSigned') {
-        throw "Public Horizun releases must be unsigned by policy; refused Authenticode state '$($signature.Status)'."
-    }
-    if (-not $UnsignedAllowed) {
-        throw 'Setup is unsigned. Re-run with -AllowUnsigned only if you accept that Windows cannot authenticate the publisher.'
-    }
     $version = (Get-Item -LiteralPath $Path).VersionInfo
-    if (([string]$version.CompanyName).Trim() -ne 'Horizun Group' -or ([string]$version.ProductName).Trim() -ne 'Horizun Revit MCP') {
-        throw "Unsigned Setup does not carry the expected Horizun product metadata. Company='$($version.CompanyName)' Product='$($version.ProductName)'"
-    }
+    Get-HorizunSetupTrust $signature $version $UnsignedAllowed
 }
 
 function Invoke-HorizunSetupProcess([string]$FilePath, [string[]]$Arguments) {
@@ -215,9 +254,15 @@ try {
         throw "SHA-256 mismatch. Expected $expected but downloaded $actual. The installer was NOT launched."
     }
 
-    Assert-HorizunSetupUnsigned $setupPath ([bool]$AllowUnsigned)
-    Write-Host "[Horizun] WARNING: $($release.tag_name) is an official but UNSIGNED release." -ForegroundColor Yellow
-    Write-Host "          SHA-256 matched the release, but Windows cannot authenticate its publisher." -ForegroundColor Yellow
+    $trust = Assert-HorizunSetupTrust $setupPath ([bool]$AllowUnsigned)
+    if ($trust.Signed) {
+        Write-Host '[Horizun] SHA-256 matched and Setup is signed (Authenticode Valid, timestamped) by:' -ForegroundColor Green
+        Write-Host "          $($trust.Signer)" -ForegroundColor Green
+    }
+    else {
+        Write-Host "[Horizun] WARNING: $($release.tag_name) is an official but UNSIGNED release." -ForegroundColor Yellow
+        Write-Host "          SHA-256 matched the release, but Windows cannot authenticate its publisher." -ForegroundColor Yellow
+    }
     if ($VerifyOnly) {
         Write-Host '[Horizun] verification-only requested; Setup was NOT launched.' -ForegroundColor Green
         return

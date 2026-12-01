@@ -41,13 +41,12 @@ Desde la v4.0.1, Setup y los binarios propios van firmados con Authenticode por
 HORIZUN GROUP S.A.S. (Certum, con sello de tiempo); compruébalo en
 **Propiedades → Firmas digitales**. Consulta la [política de firma](../CODE-SIGNING-POLICY.md).
 
-The optional [bootstrap](../install-release.ps1) still applies the check written
-for the earlier unsigned releases (`-AllowUnsigned` is that check's
-acknowledgement) and refuses a signed Setup. Until it is updated, download
-Setup from the release page and verify the hash with the commands below.
-El bootstrap opcional todavía aplica el chequeo de las versiones sin firma
-(`-AllowUnsigned` es su confirmación) y rechaza un Setup firmado. Mientras se
-actualiza, descarga Setup desde la versión y verifica el hash como se indica abajo.
+The optional [bootstrap](../install-release.ps1) downloads Setup, compares the
+hash and launches it only when its signature is `Valid`, timestamped and from
+HORIZUN GROUP S.A.S. `-AllowUnsigned` is needed only for an older unsigned release.
+El bootstrap opcional descarga Setup, compara el hash y solo lo ejecuta si su
+firma es `Valid`, con sello de tiempo y de HORIZUN GROUP S.A.S. `-AllowUnsigned`
+solo hace falta para una versión anterior sin firma.
 
 ## Verify the downloaded installer / Verificar la descarga
 

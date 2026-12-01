@@ -35,12 +35,13 @@ If the user asked you to install it, this is the whole procedure.
 For “install this repo” or “install everything necessary”, use the published
 installer. It includes the MCP server runtime and the add-ins; Git and the .NET
 SDK are not required. Check Windows, an installed Revit 2023–2027, and that Revit
-is closed first. Download `horizun-mcp-<version>-setup.exe` and `SHA256SUMS.txt`
-from the latest release, compare the SHA-256 and check that the Setup's
-Authenticode signature is `Valid` and from HORIZUN GROUP S.A.S.
-(`Get-AuthenticodeSignature`), then run it. Releases are signed since v4.0.1;
-`install-release.ps1` still applies the earlier unsigned-only check and refuses
-a signed Setup until it is updated, so do not use it for current releases.
+is closed first. Releases are signed with Authenticode by HORIZUN GROUP S.A.S.
+(see CODE-SIGNING-POLICY.md); the bootstrap refuses a Setup whose signature is
+not `Valid`, timestamped and from that publisher.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-release.ps1
+```
 
 The bootstrap downloads the installer from the latest stable GitHub release,
 verifies its SHA-256 against that same release, installs it and schedules safe
@@ -463,12 +464,13 @@ Si el usuario te pidió "instálalo", este documento es el procedimiento complet
 Ante «instala este repo» o «instala todo lo necesario», usa el instalador
 publicado. Incluye el runtime del servidor MCP y los add-ins; no necesita Git ni
 el SDK de .NET. Comprueba primero Windows, Revit 2023–2027 instalado y Revit
-cerrado. Descarga `horizun-mcp-<version>-setup.exe` y `SHA256SUMS.txt` de la
-última versión, compara el SHA-256 y comprueba que la firma Authenticode del
-Setup sea `Valid` y de HORIZUN GROUP S.A.S. (`Get-AuthenticodeSignature`); luego
-ejecútalo. Las versiones van firmadas desde la v4.0.1; `install-release.ps1`
-todavía aplica el chequeo de las versiones sin firma y rechaza un Setup firmado
-mientras no se actualice, así que no lo uses para las versiones actuales.
+cerrado. Las versiones van firmadas con Authenticode por HORIZUN GROUP S.A.S.
+(ver CODE-SIGNING-POLICY.md); el bootstrap rechaza un Setup cuya firma no sea
+`Valid`, con sello de tiempo y de ese editor.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-release.ps1
+```
 
 El bootstrap descarga el instalador de la última release estable de GitHub,
 comprueba su SHA-256 contra esa misma release, instala y programa el registro
