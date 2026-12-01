@@ -16,8 +16,7 @@ valid after the certificate expires. Signed files:
 - the Revit add-in of every supported year, `Horizun.Revit.dll`.
 
 Third-party libraries keep the signature of their publisher (for example the
-.NET runtime and Newtonsoft.Json). Some are not signed by their publisher; they
-are named as they are in the release's SBOM.
+.NET runtime and Newtonsoft.Json). Some are not signed by their publisher.
 
 Earlier history: v1.0 to v3.0.1 were published unsigned; v3.0.2 to v4.0.0 signed
 only the Setup; v4.0.1 and later sign Setup and Horizun's own binaries.
@@ -45,10 +44,18 @@ Every installable stable release must:
 - originate at a protected `vX.Y.Z` tag matching the version in source;
 - build the server and distinct add-ins against Revit 2023 through 2027;
 - name one full clean commit in every owned binary and in `manifest.json`;
-- sign the stage before Setup is compiled, and sign Setup as it is written, so
-  that every hash, SBOM entry and attestation describes the signed bytes;
-- publish a full SHA-256 payload manifest, `SHA256SUMS.txt`,
-  `package-hashes.json`, a CycloneDX SBOM and build-provenance attestations;
+- build in CI without any signature: CI holds no signing key and asserts that
+  every owned binary and Setup it produces is `NotSigned`. The CI record
+  `package-hashes.json` says so (`authenticode = signed_after_ci`,
+  `ci_build_signature = NotSigned`, `hashes_describe = ci_build_before_signing`):
+  its hashes are those of the CI build, **before** the signature;
+- sign after CI, outside it, with the Certum certificate: first the stage (own
+  binaries), then Setup compiled from that signed stage;
+- publish `SHA256SUMS.txt` computed over the signed assets exactly as attached
+  to the release. That file, not `package-hashes.json`, is what checks a
+  download. v6.0.0 attaches Setup, the `.mcpb`, `manifest.json` and
+  `SHA256SUMS.txt`; it does not attach `package-hashes.json`, an SBOM or
+  attestations;
 - pass `scripts/verify-release.ps1 -RequireSigned`: every Horizun-owned PE file
   and Setup `Valid`, timestamped and signed by one certificate; and
 - pass the exact installer, rollback and installed-byte verification chain and

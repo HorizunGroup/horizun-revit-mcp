@@ -37,9 +37,11 @@ platform controls are on.
 
 Since v4.0.1, public releases are signed with Authenticode by HORIZUN GROUP
 S.A.S. (Certum certificate, timestamped): Setup, `horizun-mcp.exe`,
-`horizun-mcp.dll` and every `Horizun.Revit.dll`. The stage is signed before Setup
-is compiled, so every hash, SBOM entry and attestation describes the signed
-bytes, and `scripts/verify-release.ps1 -RequireSigned` refuses an unsigned,
+`horizun-mcp.dll` and every `Horizun.Revit.dll`. CI builds them unsigned and
+records the hashes of that unsigned build in `package-hashes.json`
+(`hashes_describe = ci_build_before_signing`); signing happens after CI (the
+stage first, then Setup compiled from it), and `SHA256SUMS.txt` is computed over
+the signed assets as published. `scripts/verify-release.ps1 -RequireSigned` refuses an unsigned,
 invalid, untimestamped or self-signed owned file instead of presenting it as
 trust. The PowerShell bootstrap launches a signed Setup only when it is `Valid`,
 timestamped and from HORIZUN GROUP S.A.S. (see the policy below).
