@@ -31,15 +31,23 @@ del servidor MCP y los add-ins. **No necesitas Git, Visual Studio ni el SDK de
 4. Call `horizun_health` to verify the loaded version and active document.
    / Llama a `horizun_health` para verificar la versión y el documento activo.
 
-Public releases are unsigned by policy. Hashes verify the downloaded bytes but
-do not authenticate a Windows publisher; Windows/Revit may show a publisher
-warning. Las releases públicas no tienen firma de editor de Windows. Consulta
-la [política de firma](../CODE-SIGNING-POLICY.md).
+Since v4.0.1, Setup and Horizun's own binaries (`horizun-mcp.exe`,
+`horizun-mcp.dll`, `Horizun.Revit.dll`) are signed with Authenticode by
+HORIZUN GROUP S.A.S. (Certum certificate, timestamped). Check it in the file's
+**Properties → Digital Signatures**. Third-party libraries keep their
+publisher's signature; some are not signed by their publisher. The SHA-256
+still verifies the downloaded bytes.
+Desde la v4.0.1, Setup y los binarios propios van firmados con Authenticode por
+HORIZUN GROUP S.A.S. (Certum, con sello de tiempo); compruébalo en
+**Propiedades → Firmas digitales**. Consulta la [política de firma](../CODE-SIGNING-POLICY.md).
 
-The optional [bootstrap](../install-release.ps1) performs the download and hash
-comparison automatically and requires the explicit `-AllowUnsigned` flag.
-El bootstrap opcional descarga y compara el hash automáticamente; requiere
-`-AllowUnsigned`.
+The optional [bootstrap](../install-release.ps1) still applies the check written
+for the earlier unsigned releases (`-AllowUnsigned` is that check's
+acknowledgement) and refuses a signed Setup. Until it is updated, download
+Setup from the release page and verify the hash with the commands below.
+El bootstrap opcional todavía aplica el chequeo de las versiones sin firma
+(`-AllowUnsigned` es su confirmación) y rechaza un Setup firmado. Mientras se
+actualiza, descarga Setup desde la versión y verifica el hash como se indica abajo.
 
 ## Verify the downloaded installer / Verificar la descarga
 
@@ -64,7 +72,7 @@ con el plan gratuito; [pasos completos / complete steps](CLIENTS.md#claude-deskt
 ## First Revit start / Primer arranque de Revit
 
 Revit may show an add-in security prompt on first launch. After verifying the
-package and accepting the unsigned-release policy, choose **Always Load** to
+package and its signature (HORIZUN GROUP S.A.S.), choose **Always Load** to
 allow the add-in. Check the other monitors if Revit appears to be waiting with
 no visible dialog. With a document open, the **Horizun Hub** ribbon tab and its
 **Estado del puente** button show the local bridge state; verify the client
