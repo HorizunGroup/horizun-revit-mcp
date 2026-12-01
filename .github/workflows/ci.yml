@@ -571,7 +571,12 @@ jobs:
           [pscustomobject]@{
             schema = 2; commit = $doc.Commit; workflow_sha = '${{ github.sha }}'
             built_utc = (Get-Date).ToUniversalTime().ToString('o')
-            authenticode = 'unsigned_by_policy'; publisher_identity_available = $false
+            # CI builds unsigned (asserted NotSigned below); the published Setup and own binaries are
+            # signed afterwards, outside CI, with Authenticode by HORIZUN GROUP S.A.S. (Certum, timestamped).
+            # The hashes in this record are of the CI build, before that signature.
+            authenticode = 'signed_after_ci'; ci_build_signature = 'NotSigned'
+            publisher_identity_available = $true; publisher = 'HORIZUN GROUP S.A.S.'; signing_ca = 'Certum'
+            hashes_describe = 'ci_build_before_signing'
             files = $hashes
           } | ConvertTo-Json -Depth 5 | Out-File dist/package-hashes.json -Encoding utf8
 
@@ -636,8 +641,9 @@ jobs:
         shell: pwsh
         run: |
           $record = Get-Content dist/package-hashes.json -Raw | ConvertFrom-Json
-          if ($record.authenticode -ne 'unsigned_by_policy' -or $record.publisher_identity_available -ne $false) {
-            throw 'package does not disclose the permanent unsigned-release policy'
+          if ($record.authenticode -ne 'signed_after_ci' -or $record.ci_build_signature -ne 'NotSigned' -or
+              $record.publisher -ne 'HORIZUN GROUP S.A.S.' -or $record.hashes_describe -ne 'ci_build_before_signing') {
+            throw 'package does not disclose that the CI build is unsigned and is signed after CI by HORIZUN GROUP S.A.S.'
           }
           Expand-Archive -LiteralPath dist/stage.zip -DestinationPath dist/stage -Force
           . ./scripts/horizun-deploy.lib.ps1
