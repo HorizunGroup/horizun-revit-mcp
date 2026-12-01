@@ -1,20 +1,42 @@
-# Unsigned release policy
+# Code-signing policy
 
 Horizun Revit MCP is free and open-source software released under Apache-2.0.
-Public Windows releases are intentionally **unsigned**, including version 1.0
-and later. The project does not claim a Windows publisher identity.
+This page states how its Windows releases are signed and how to check them.
 
-## Trust statement
+## What is signed
 
-An unsigned release can prove byte identity and source provenance, but it cannot
-make Windows authenticate the publisher. Every installation therefore requires
-an explicit `-AllowUnsigned` acknowledgement. Windows and Revit may display an
-unknown-publisher or unsigned-add-in warning.
+Since **v4.0.1**, every public release is signed with **Authenticode** by
+**HORIZUN GROUP S.A.S.**, with a publicly trusted code-signing certificate issued
+by Certum (Asseco Data Systems) and an RFC 3161 timestamp, so the signature stays
+valid after the certificate expires. Signed files:
+
+- the Setup (`horizun-mcp-<version>-setup.exe`), its uninstaller and the
+  temporary copy of itself that Setup runs from `%TEMP%`;
+- the server, `horizun-mcp.exe` and `horizun-mcp.dll`;
+- the Revit add-in of every supported year, `Horizun.Revit.dll`.
+
+Third-party libraries keep the signature of their publisher (for example the
+.NET runtime and Newtonsoft.Json). Some are not signed by their publisher; they
+are named as they are in the release's SBOM.
+
+Earlier history: v1.0 to v3.0.1 were published unsigned; v3.0.2 to v4.0.0 signed
+only the Setup; v4.0.1 and later sign Setup and Horizun's own binaries.
+
+## How to check a download
+
+1. Right-click the file, **Properties → Digital Signatures**: the signer is
+   `HORIZUN GROUP S.A.S.`, issued by `Certum Code Signing 2021 CA`, with a
+   timestamp. In PowerShell:
+   `Get-AuthenticodeSignature .\horizun-mcp-<version>-setup.exe` must report
+   `Valid` and that signer.
+2. Compare its SHA-256 with `SHA256SUMS.txt` from the same release
+   ([installation guide](docs/INSTALL.md)). The hash proves the bytes are the
+   ones published; the signature proves who published them.
 
 A public release must never describe an invalid, expired, privately trusted or
-self-signed signature as public trust. The release pipeline requires every
-Horizun-owned PE file and Setup to be exactly `NotSigned`; any other
-Authenticode state blocks publication.
+self-signed signature as public trust. A file whose signature is not `Valid`,
+not timestamped or not from HORIZUN GROUP S.A.S. is not an official release
+file: do not run it, and report it as described below.
 
 ## Release controls
 
@@ -23,51 +45,34 @@ Every installable stable release must:
 - originate at a protected `vX.Y.Z` tag matching the version in source;
 - build the server and distinct add-ins against Revit 2023 through 2027;
 - name one full clean commit in every owned binary and in `manifest.json`;
+- sign the stage before Setup is compiled, and sign Setup as it is written, so
+  that every hash, SBOM entry and attestation describes the signed bytes;
 - publish a full SHA-256 payload manifest, `SHA256SUMS.txt`,
   `package-hashes.json`, a CycloneDX SBOM and build-provenance attestations;
-- pass the exact installer, rollback and installed-byte verification chain;
-- pass the complete live verification matrix for every supported Revit year;
-- disclose `authenticode: unsigned_by_policy` and
-  `publisher_identity_available: false` in the package record; and
-- require `-AllowUnsigned` in the public bootstrap.
-
-Hashes downloaded from the same GitHub release detect corruption or inconsistent
-assets, while GitHub attestations bind the published subjects to the workflow
-run. Neither substitutes for an independently authenticated publisher. Users who
-need stronger assurance should verify the protected tag, workflow attestation
-and source commit in addition to the checksums.
+- pass `scripts/verify-release.ps1 -RequireSigned`: every Horizun-owned PE file
+  and Setup `Valid`, timestamped and signed by one certificate; and
+- pass the exact installer, rollback and installed-byte verification chain and
+  the live verification matrix for every supported Revit year.
 
 The detailed mechanical gates are documented in
 [`docs/RELEASE-POLICY.md`](docs/RELEASE-POLICY.md).
 
-## Signed private delivery
+## The PowerShell bootstrap
 
-The policy above governs public GitHub releases and the public bootstrap
-(`install-release.ps1`), which keep refusing any signed Setup. The private Horizun
-Pro build is not a public release: it is never published on GitHub and is
-distributed only through the Horizun Suite. That one delivery is signed with the
-organization's publicly trusted code-signing certificate (Certum), so that Windows
-and Revit can authenticate its publisher.
-
-A signed delivery is checked with `scripts/verify-release.ps1 -RequireSigned`
-(optionally `-ExpectedThumbprint`), never with `-AllowUnsigned`. It must show:
-
-- `manifest.Signed` true, recomputed by `sign.ps1` from the signed stage;
-- every Horizun-owned PE file and every shipped `client-tools` script `Valid`,
-  timestamped and signed by one certificate;
-- the Setup `Valid`, timestamped and signed by that same certificate; and
-- the same stage, manifest and installed-byte chain as an unsigned release.
-
-The record then states `signature_policy: signed_private_delivery` and the signer
-thumbprint. A self-signed, privately trusted, expired or untimestamped signature
-fails this check; it is never a signed delivery.
+`install-release.ps1` downloads Setup and `SHA256SUMS.txt` from the same release,
+compares the hash, and launches Setup only when its Authenticode signature is
+`Valid`, timestamped and from a certificate whose organisation (O=) is exactly
+HORIZUN GROUP S.A.S.; any other state (HashMismatch, NotTrusted, another signer,
+no timestamp) is refused. `-AllowUnsigned` is needed only to install an older
+release whose Setup is unsigned, and it relaxes no check on a signed Setup.
 
 ## Local Revit trust
 
 Source installs may create or reuse a local self-signing certificate only after
 the machine owner explicitly chooses that workflow. Its sole purpose is to avoid
-repeated Revit unsigned-add-in prompts on that machine. It is local trust, is not
-a public publisher identity, and is never used to build a public release.
+repeated Revit add-in security prompts on that machine for a build made from
+source. It is local trust, is not a public publisher identity, and is never used
+to build a public release.
 
 ## Team accountability
 

@@ -236,7 +236,7 @@ if (Test-Path (Join-Path $repo 'publish/make-public-package.ps1')) {
 }
 
 $readme = Get-Content (Join-Path $repo 'README.md') -Raw
-if ($readme -notmatch '\[scriptblock\]::Create\(\$s\)\) -AllowUnsigned' -or
+if ($readme -notmatch '\[scriptblock\]::Create\(\$s\)\)' -or
     $readme -notmatch 'raw\.githubusercontent\.com/HorizunGroup/horizun-revit-mcp/main/install-release\.ps1') {
     Fail 'the public README no longer offers the one-paste release installer'
 }
@@ -265,16 +265,16 @@ foreach ($overlayFile in @(if (Test-Path $overlayDir) { Get-ChildItem $overlayDi
 $signingPolicy = Get-Content (Join-Path $repo 'CODE-SIGNING-POLICY.md') -Raw
 $privacyPolicy = Get-Content (Join-Path $repo 'docs/PRIVACY.md') -Raw
 $codeowners = Get-Content (Join-Path $repo '.github/CODEOWNERS') -Raw
-if ($readme -notmatch 'CODE-SIGNING-POLICY\.md' -or $readme -notmatch 'intentionally[\s>]*\*\*unsigned\*\*' -or
-    $readme -notmatch 'do not authenticate a Windows[\s>]+publisher') {
-    Fail 'README no longer exposes the permanent unsigned trust boundary'
+if ($readme -notmatch 'CODE-SIGNING-POLICY\.md' -or $readme -notmatch 'signed with Authenticode' -or
+    $readme -notmatch 'HORIZUN GROUP S\.A\.S\.') {
+    Fail 'README no longer states who signs the releases and links the code-signing policy'
 }
-if ($signingPolicy -notmatch 'including version 1\.0' -or
-    $signingPolicy -notmatch 'authenticode: unsigned_by_policy' -or
-    $signingPolicy -notmatch 'publisher_identity_available: false' -or
+if ($signingPolicy -notmatch 'Authenticode' -or
+    $signingPolicy -notmatch 'HORIZUN GROUP S\.A\.S\.' -or
+    $signingPolicy -notmatch 'timestamp' -or
     $signingPolicy -notmatch 'must never describe an invalid, expired, privately trusted or\s+self-signed signature as public trust' -or
     $signingPolicy -notmatch 'docs/PRIVACY\.md') {
-    Fail 'unsigned release policy no longer states its trust, integrity and privacy boundaries'
+    Fail 'code-signing policy no longer states its trust, integrity and privacy boundaries'
 }
 if ($privacyPolicy -notmatch 'does not automatically upload' -or $privacyPolicy -notmatch 'horizun_power_bi_push' -or $privacyPolicy -notmatch 'horizun_execute_python') {
     Fail 'privacy policy no longer names the automatic and user-requested data boundaries'

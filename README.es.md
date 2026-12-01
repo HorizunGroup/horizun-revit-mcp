@@ -261,9 +261,13 @@ MCP Pro ([Community frente a Pro](#community-frente-a-pro)).
 - Setup incluye el runtime del servidor y los add-ins de Revit.
   **No necesitas Git, Visual Studio ni el SDK de .NET.**
 - Cierra Revit antes de instalar.
-- Las releases públicas **no tienen firma de editor**. El SHA-256 verifica los
-  bytes descargados; no autentica al editor de Windows. Windows y Revit pueden
-  mostrar un aviso. Consulta la [política de firma](CODE-SIGNING-POLICY.md).
+- Las versiones van **firmadas con Authenticode** por HORIZUN GROUP S.A.S.
+  (certificado de Certum, con sello de tiempo): desde la v4.0.1, Setup y los
+  binarios propios de Horizun (`horizun-mcp.exe`, `horizun-mcp.dll`,
+  `Horizun.Revit.dll`). Compruébalo en **Propiedades → Firmas digitales** del
+  archivo. Las librerías de terceros conservan la firma de su fabricante; algunas
+  no vienen firmadas por él. El SHA-256 de `SHA256SUMS.txt` sigue sirviendo para
+  verificar lo descargado. Consulta la [política de firma](CODE-SIGNING-POLICY.md).
 
 1. Abre la release del enlace y descarga `horizun-mcp-<version>-setup.exe` y
    `SHA256SUMS.txt` desde **Assets**. El ZIP de código fuente es para desarrollo.
@@ -299,11 +303,16 @@ incluye las instrucciones escritas.
 ### Bootstrap opcional de PowerShell
 
 Descarga el instalador publicado, comprueba su hash y ejecuta Setup en silencio.
-`-AllowUnsigned` reconoce la ausencia de firma indicada arriba. Los pasos finales
-por cliente siguen siendo necesarios; usa `-Interactive` para ver el asistente.
+Los pasos finales por cliente siguen siendo necesarios; usa `-Interactive` para
+ver el asistente.
+
+Solo ejecuta Setup si el SHA-256 coincide con `SHA256SUMS.txt` de la misma
+versión **y** la firma Authenticode del Setup es `Valid`, tiene sello de tiempo y
+es de HORIZUN GROUP S.A.S.; imprime el firmante. `-AllowUnsigned` solo hace falta
+para instalar una versión anterior a la v4.0.1, cuyo Setup no tiene firma.
 
 ```powershell
-$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s)) -AllowUnsigned
+$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s))
 ```
 
 El script se descarga de `main`; su verificación de hash corresponde al Setup

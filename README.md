@@ -254,9 +254,13 @@ BIM and IFC delivery, and point clouds are in Horizun Revit MCP Pro
 - Setup includes the server runtime and matching Revit add-ins.
   **No Git, Visual Studio or .NET SDK is needed.**
 - Close Revit before running Setup.
-- Public releases are intentionally **unsigned**. SHA-256 checks verify the
-  downloaded bytes; they do not authenticate a Windows publisher. Windows and
-  Revit may show a publisher warning. See the [unsigned release policy](CODE-SIGNING-POLICY.md).
+- Releases are **signed with Authenticode** by HORIZUN GROUP S.A.S. (Certum
+  certificate, with a timestamp): since v4.0.1, Setup and Horizun's own binaries
+  (`horizun-mcp.exe`, `horizun-mcp.dll`, `Horizun.Revit.dll`). Check it in the
+  file's **Properties → Digital Signatures**. Third-party libraries keep their
+  publisher's signature; some are not signed by their publisher. The SHA-256 in
+  `SHA256SUMS.txt` still verifies the downloaded bytes. See the
+  [code-signing policy](CODE-SIGNING-POLICY.md).
 
 1. Open the release above and download `horizun-mcp-<version>-setup.exe` and
    `SHA256SUMS.txt` from **Assets**. The source ZIP is for development.
@@ -291,11 +295,15 @@ steps above; the [client guide](docs/CLIENTS.md#claude-desktop) provides the wri
 ### Optional PowerShell bootstrap
 
 This downloads the release installer, checks its hash and runs Setup quietly.
-`-AllowUnsigned` acknowledges the publisher status described above. The same
-client-specific final steps still apply; use `-Interactive` for the wizard.
+The same client-specific final steps still apply; use `-Interactive` for the wizard.
+
+It launches Setup only when the SHA-256 matches `SHA256SUMS.txt` of the same
+release **and** Setup's Authenticode signature is `Valid`, timestamped and from
+HORIZUN GROUP S.A.S.; it prints the signer. `-AllowUnsigned` is needed only to
+install an older release (before v4.0.1) whose Setup is unsigned.
 
 ```powershell
-$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s)) -AllowUnsigned
+$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s))
 ```
 
 The script is fetched from `main`; its checksum check applies to the downloaded

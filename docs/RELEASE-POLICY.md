@@ -10,7 +10,7 @@ was right; the written rule was missing. This is the rule.
 
 | Channel | What it means | Has binaries | Can be `latest` |
 |---|---|---|---|
-| **stable** | Live matrix approved/published for every supported Revit year; unsigned state explicitly disclosed and acknowledged | yes | **yes** |
+| **stable** | Live matrix approved/published for every supported Revit year; Setup and owned binaries signed (Authenticode, Certum, timestamped) and verified with `-RequireSigned` | yes | **yes** |
 | **preview** | New behaviour, fixtures partial, live verification incomplete or single-machine | yes, marked pre-release | no |
 | **validation-only** | Tests, harness, docs or CI. **No new binaries.** | no | **never** |
 
@@ -35,21 +35,23 @@ and push protection are repository settings, not files in this tree, and must al
 be enabled before stable promotion. A green custom scan does not claim that those
 platform controls are on.
 
-Public releases are unsigned by permanent policy, including version 1.0 and
-later. The bootstrap requires `-AllowUnsigned`, the README discloses the absence
-of publisher authentication, and `package-hashes.json` records
-`authenticode: unsigned_by_policy` plus
-`publisher_identity_available: false`. The pipeline refuses an unexpected,
-invalid or self-signed Authenticode state instead of presenting it as trust.
+Since v4.0.1, public releases are signed with Authenticode by HORIZUN GROUP
+S.A.S. (Certum certificate, timestamped): Setup, `horizun-mcp.exe`,
+`horizun-mcp.dll` and every `Horizun.Revit.dll`. The stage is signed before Setup
+is compiled, so every hash, SBOM entry and attestation describes the signed
+bytes, and `scripts/verify-release.ps1 -RequireSigned` refuses an unsigned,
+invalid, untimestamped or self-signed owned file instead of presenting it as
+trust. The PowerShell bootstrap launches a signed Setup only when it is `Valid`,
+timestamped and from HORIZUN GROUP S.A.S. (see the policy below).
 
 The release assurance chain is a protected tag, one clean commit stamped into
 every owned binary, full SHA-256 manifests, a CycloneDX SBOM, GitHub build
 attestations, exact installed-byte verification and the complete Revit 2023–2027
-live matrix. This proves which bytes were built and tested; it does **not** give
-Windows an independently authenticated publisher identity. Local self-signing
-may reduce Revit prompts on a machine whose owner explicitly trusts it, but it is
-never used for public artifacts. See the repository
-[unsigned release policy](../CODE-SIGNING-POLICY.md).
+live matrix. This proves which bytes were built and tested; the Authenticode
+signature identifies who published them. Local self-signing may reduce Revit
+prompts on a machine whose owner explicitly trusts it, but it is never used for
+public artifacts. See the repository
+[code-signing policy](../CODE-SIGNING-POLICY.md).
 
 ## Named release-gate exemption
 
@@ -183,7 +185,7 @@ workflow, rather than treating a permanent Markdown checkbox as a live status.
 | One version and source identity | Directory.Build.props, tag, binary stamps and manifest |
 | Installed payload integrity | SHA-256, package-hashes.json and installed-byte verification |
 | Revit compatibility | Complete live reports for each supported year, with failed/unverified/not-covered counts |
-| Dependency inventory and trust | SBOM, attestations and the explicit unsigned policy |
+| Dependency inventory and trust | SBOM, attestations and the Authenticode signature of Setup and owned binaries |
 | Client installation | Client-specific steps and recorded connection state; a live model test alone does not prove a clean client installation |
 | Registry publication | Generated metadata matching the tag; any package entry must identify a real artifact with its measured hash and prerequisites |
 | Release notes | Installation changes, remaining client actions, known limits and evidence links |
@@ -215,5 +217,4 @@ every later release. Historical development checkpoints remain labelled in
 
 Work still requiring separate evidence includes MCP 2026-07-28 support, a
 clean-machine client-installation matrix and common-fixture comparisons against
-other products. Public Authenticode identity is not claimed under the permanent
-unsigned policy. None of these facts should be hidden by a design-rubric score.
+other products. None of these facts should be hidden by a design-rubric score.

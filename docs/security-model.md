@@ -350,14 +350,15 @@ small documented set of high-confidence static risk rules. JSON and SARIF make
 the result archivable. This is deterministic triage, not proof that the library
 is vulnerability-free or safe under arbitrary runtime inputs.
 
-## 8. Unsigned releases and local trust
+## 8. Release signing and local trust
 
 The package pipeline reports the signature state and never implies a public trust
-chain it does not carry. Public releases, including 1.0+, are permanently
-unsigned by policy: every owned payload binary and Setup must report
-`NotSigned`, the package declares that publisher identity is unavailable, and
-the bootstrap requires explicit `-AllowUnsigned`. Hashes, manifests and GitHub
-attestations prove byte identity and workflow provenance, not publisher identity.
+chain it does not carry. Since v4.0.1, public releases are signed with
+Authenticode by HORIZUN GROUP S.A.S. (Certum, timestamped): Setup and every
+Horizun-owned binary must report `Valid` under one certificate
+(`verify-release.ps1 -RequireSigned`). Hashes, manifests and GitHub attestations
+prove byte identity and workflow provenance; the signature proves the publisher.
+See [CODE-SIGNING-POLICY.md](../CODE-SIGNING-POLICY.md).
 The source installer also supports an explicit, per-user self-signing workflow
 (`scripts/self-sign.ps1`):
 
