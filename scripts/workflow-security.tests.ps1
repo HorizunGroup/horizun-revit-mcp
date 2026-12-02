@@ -63,11 +63,12 @@ foreach ($jobName in 'package','public-integrity') {
         "$jobName must run on a disposable hosted runner without release secrets."
 }
 Assert-True ($ci -notmatch 'signpath/|SIGNPATH_|SIGNING_CERT_THUMBPRINT|sign-payload:|sign-installer:') `
-    'Permanent unsigned release CI must contain no public-signing route or credential.'
-Assert-True ($ci -match "authenticode = 'unsigned_by_policy'" -and
-             $ci -match 'publisher_identity_available = \$false' -and
+    'Release CI builds unsigned and must contain no signing route or credential; signing happens after CI.'
+Assert-True ($ci -match "authenticode = 'signed_after_ci'; ci_build_signature = 'NotSigned'" -and
+             $ci -match "publisher = 'HORIZUN GROUP S\.A\.S\.'" -and
+             $ci -match "hashes_describe = 'ci_build_before_signing'" -and
              $ci -match "Status -ne 'NotSigned'") `
-    'The release workflow must disclose and enforce the exact unsigned state.'
+    'The release workflow must enforce the unsigned CI build and disclose that it is signed after CI.'
 foreach ($handoff in
     'artifact-ids: ${{ needs.build-stage.outputs.payload-artifact-id }}',
     'artifact-ids: ${{ needs.compile-installer.outputs.package-input-artifact-id }}',

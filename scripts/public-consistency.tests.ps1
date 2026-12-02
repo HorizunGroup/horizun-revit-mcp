@@ -185,10 +185,11 @@ if ($ci -notmatch 'verify-release\.ps1 -AllowUnsigned -Installed -InstallResult'
     Fail 'tag-only package CI no longer verifies the exact installed result under the explicit unsigned policy'
 }
 if ($ci -match 'signpath/|SIGNPATH_|SIGNING_CERT_THUMBPRINT|sign-payload:|sign-installer:' -or
-    $ci -notmatch "authenticode = 'unsigned_by_policy'" -or
-    $ci -notmatch 'publisher_identity_available = \$false' -or
+    $ci -notmatch "authenticode = 'signed_after_ci'; ci_build_signature = 'NotSigned'" -or
+    $ci -notmatch "publisher = 'HORIZUN GROUP S\.A\.S\.'" -or
+    $ci -notmatch "hashes_describe = 'ci_build_before_signing'" -or
     $ci -notmatch "Status -ne 'NotSigned'") {
-    Fail 'permanent unsigned release boundary or its machine-readable disclosure has drifted'
+    Fail 'unsigned CI build boundary or its machine-readable signed-after-CI disclosure has drifted'
 }
 foreach ($handoff in
     'needs.build-stage.outputs.payload-artifact-id',
@@ -206,9 +207,9 @@ foreach ($selfHostedJob in 'build-stage','compile-installer') {
         Fail "$selfHostedJob can receive release credentials or a protected secret environment"
     }
 }
-if ($ci -notmatch '(?s)public-integrity:.*?runs-on:\s*windows-latest.*?unsigned_by_policy' -or
+if ($ci -notmatch '(?s)public-integrity:.*?runs-on:\s*windows-latest.*?signed_after_ci' -or
     $ci -notmatch 'needs: \[package, public-integrity, stable-release-evidence\]') {
-    Fail 'stable publication no longer proves the permanent unsigned integrity contract on a clean hosted runner'
+    Fail 'stable publication no longer proves the CI-build integrity contract on a clean hosted runner'
 }
 if ($ci -notmatch '(?s)Create or complete the stable GitHub release.*?GH_REPO:\s*\$\{\{\s*github\.repository\s*\}\}.*?gh release') {
     Fail 'stable release publication can no longer identify the repository without a checkout'
