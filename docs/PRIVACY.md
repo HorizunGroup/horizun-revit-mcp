@@ -24,10 +24,19 @@ requires it:
 
 - The one-command release installer downloads the installer and checksum from
   the project's public GitHub release.
-- `horizun_power_bi_push` sends only the rows and destination selected by the
-  user to Microsoft's Power BI API. Credentials are supplied in the local MCP
-  server environment and are not accepted as tool arguments or stored by
-  Horizun.
+- `horizun_power_bi_push`, and `horizun_budget_compare` when its Power BI
+  output is applied, send only the rows and destination selected by the user
+  to Microsoft's Power BI API; when a service principal is configured, the
+  server first signs in with Microsoft Entra ID (`login.microsoftonline.com`).
+  Credentials are supplied in the local MCP server environment and are not
+  accepted as tool arguments or stored by Horizun.
+- `horizun_cde_cloud` reads the projects, folders and document versions the
+  user asks for from Autodesk Construction Cloud or a configured OpenCDE
+  server, and creates or updates only the ACC issues the user names, as the
+  user's own Autodesk account. Reads use the Autodesk or OpenCDE credential
+  configured on this computer. It uploads no files.
+- `horizun_catalog_lookup` sends the search text and the dictionary or class
+  URI the user named to the buildingSMART Data Dictionary (bSDD) API.
 - `horizun_execute_python` runs code supplied by the user on the local Revit UI
   thread. Because that code may use Python networking libraries, its network
   behavior is determined by the explicit script, not by an automatic Horizun
@@ -39,6 +48,17 @@ requires it:
 
 All other bridge traffic uses local standard input/output and authenticated
 Windows named pipes.
+
+## Pro edition: licence check
+
+The Pro edition, distributed through Horizun Suite and not built from this
+repository, checks its licence with Horizun Hub (`horizunhub.com`). On
+activation, and then on any tool call once the last check is 24 hours old or
+more, it sends the licence token, a
+machine identifier derived from Windows (`MachineGuid`), the computer name and
+the product name. It sends no model data, prompts or file paths. The token and
+the last signed answer are stored locally with Windows DPAPI for the current
+user, and Pro keeps working for up to 72 hours without a connection.
 
 ## Optional organisation-operated Application Insights receipts
 

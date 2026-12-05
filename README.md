@@ -1,58 +1,169 @@
-# Horizun Revit MCP Community 6.0 — model, document and deliver in Revit
+# Horizun Revit MCP: let your AI agent work inside Revit
 
 **Made in Colombia 🇨🇴 by Horizun Group.**
 
-Horizun Revit MCP Community is a free, open-source (Apache-2.0) Windows MCP
-server and Revit add-in for **Autodesk Revit 2023–2027**. Its catalog contains
-**110 tools** <!--inventory:tools--> with **573 named suboperations and dispatch modes** <!--inventory:operations-->
-for architectural and structural modeling, drawings and sheets, model audits,
-quantities, Excel, Power BI and exports. MEP modeling, DWG to BIM,
-reinforcement, IFC to BIM and IFC delivery, point clouds, family authoring and
-coordination are in the Pro edition: see [Community vs Pro](#community-vs-pro).
+Horizun Revit MCP connects an AI agent (Claude, Codex, ChatGPT or any MCP
+client) to **Autodesk Revit 2023–2027** running on your Windows computer. You
+describe the work in plain language. The agent reads the model, rehearses each
+change, applies it and reads it back from Revit before it reports it as done.
+Your model stays on your computer: Horizun receives no models, prompts or
+telemetry ([details](#security-and-privacy)).
 
-> **Upgrade to Pro.** Pro adds MEP modeling, DWG and IFC to BIM, structural
-> reinforcement, point clouds to model, family authoring and coordination
-> (RVT links, clash detection) to everything in Community.
-> **[See Pro pricing](https://horizunhub.com/en/pricing/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)**
->
-> Community ends at 6.0.0: new versions ship in Pro. This repository stays
-> public, and 6.0.0 remains available to download.
+There are two editions:
 
-Use natural-language objectives in your MCP client to create new BIM content,
-inspect existing models and carry out multi-step production workflows. Typed
-changes include rehearsal, explicit targets and post-commit verification;
-owner-enabled Python extends the bridge to task-specific Revit API automation.
-The downloadable Windows installer includes the server runtime and Revit add-ins.
+- **Community 6.0.0** (this repository): free and open source (Apache-2.0).
+  110 tools for architecture and structure, drawings and sheets, audits,
+  quantities, Excel, Power BI and exports. It is the last Community release.
+- **Pro** (paid annual plan): everything in Community plus 41 tools for MEP, DWG and IFC to BIM,
+  reinforcement, point clouds, families and coordination. New versions ship
+  only in Pro. **[Pro plans and pricing](https://horizunhub.com/en/pricing/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)**
+  · [Pro product page](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)
+
+In Horizun's own test of 101 tasks taken from client projects (the same tasks
+and pass criterion for every version, in Revit 2025 and 2026), Pro 6.0.1
+completed 99 and Community 6.0.0 completed 49 ([details](#101-real-client-tasks)).
 
 **English** · **[Español](README.es.md)**
 
-[![ci](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/ci.yml?branch=main&label=ci&logo=githubactions&logoColor=white)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/ci.yml) [![codeql](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/codeql.yml?branch=main&label=codeql&logo=github)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/codeql.yml) [![release](https://img.shields.io/github/v/release/HorizunGroup/horizun-revit-mcp?label=release&color=0696D7)](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest) [![Revit 2023–2027](https://img.shields.io/badge/Revit-2023%E2%80%932027-0696D7)](#install) [![MCP registry](https://img.shields.io/badge/MCP%20registry-io.github.HorizunGroup%2Fhorizun--revit--mcp-6E56CF)](https://registry.modelcontextprotocol.io/) [![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/HorizunGroup/horizun-revit-mcp?label=GitHub%20stars)](https://github.com/HorizunGroup/horizun-revit-mcp/stargazers)
+[![ci](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/ci.yml?branch=main&label=ci&logo=githubactions&logoColor=white)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/ci.yml) [![codeql](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/codeql.yml?branch=main&label=codeql&logo=github)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/codeql.yml) [![release](https://img.shields.io/github/v/release/HorizunGroup/horizun-revit-mcp?label=release&color=0696D7)](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest) [![Revit 2023–2027](https://img.shields.io/badge/Revit-2023%E2%80%932027-0696D7)](#requirements) [![MCP registry](https://img.shields.io/badge/MCP%20registry-io.github.HorizunGroup%2Fhorizun--revit--mcp-6E56CF)](https://registry.modelcontextprotocol.io/) [![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/HorizunGroup/horizun-revit-mcp?label=GitHub%20stars)](https://github.com/HorizunGroup/horizun-revit-mcp/stargazers)
 
-**[Download](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest)** ·
+**[Download Community](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest)** ·
 **[Watch the demo](https://www.youtube.com/watch?v=tlFs5p3EM4M)** ·
-[What's new in 6.0 Community](#whats-new-in-60-community) ·
+[Install in three steps](#install) ·
+[What you can ask](#what-you-can-ask) ·
+[Requirements](#requirements) ·
+[Security and privacy](#security-and-privacy) ·
 [Community vs Pro](#community-vs-pro) ·
-[Install with Claude Desktop Free](#installation-video-claude-desktop-free) ·
-[All tools](#complete-tool-catalog) · [Suboperations](#suboperations-and-modes) ·
-[Release evidence](#tested-in-revit-published-release-evidence) · [Install](#install)
+[All tools](#complete-tool-catalog)
 
-## What's new in 6.0 Community
+## What you can ask
 
-The first Community release since 4.0.1. The detail is in the [CHANGELOG](CHANGELOG.md).
+Requests like these, typed in your MCP client with a model open in Revit:
 
-- **Revit in Spanish:** on a Spanish-language Revit, the English names of common parameters and categories resolve, and every row that names a category carries `built_in_category`. Reference planes, self-closing dialogs, `set_curve` retries, curtain-wall doors and volumes no longer depend on the language.
-- **Safer typed writes:** a bare number in a length parameter is read as feet, so `horizun_write_params_verified` and `horizun_create_elements` refuse one that is not a building measure; `accept_raw_feet=true` accepts it and the reply says how it was read (`number_read_as`). `horizun_execute_python` refuses after a typed write that failed midway, until the model is re-read or undone.
-- **Identity guard:** typed writers that take existing-element ids accept `identity` / `unique_id` and refuse the whole call, writing nothing, when the element is not the one rehearsed. On a deletion, in a collaborative model or on an element that is not this user's, category or type alone is not enough. See [docs/IDENTITY-GUARD.md](docs/IDENTITY-GUARD.md).
-- **Sheets inside the title block frame:** `horizun_sheet_layout` `auto_layout` without `margins` lays out viewports inside the drawing frame read from the title block family's lines, and leaves a corner title box free. `get_viewport_box` reports `drawing_area_check`; `repair_outside=true` moves only the viewports that fall outside, and a repair that creates an overlap is refused and rolled back.
-- **Tool groups and profiles:** every tool belongs to one group; a profile (`--profile`, `HORIZUN_PROFILE` or `tool_profile`) decides what is LISTED, never what may run, and `horizun_toolsets` activates groups for the session. See [docs/TOOL-GROUPS.md](docs/TOOL-GROUPS.md).
-- **Annotation, views and delivery:** tags that look for a free spot and refuse the batch when none is found, note leaders verified against their target, rehearsed polygonal view crops, `horizun_selection_context` `operation=view_contents`, `horizun_manage_worksets` `operation=loans`, export folders created on apply (`require_existing_folder` to require them) and `horizun_export` `pdf_qa`.
-- **Collaborative models:** `horizun_save_document` `operation=sync_with_central` rehearses and applies with its `confirmation_token`, and is refused while a write of the session has a failed or unmeasured check.
+- "List the doors on Level 2 with an empty Mark and number them by room."
+- "Add a finish floor and baseboards to every room on Level 1."
+- "Make a sheet for each floor plan, place the plan, tag the doors and number the sheets A-101 onward."
+- "Audit the model before delivery: unnamed views, duplicate marks, rooms without area, warnings."
+- "Export the door schedule to Excel and the sheets of set 03 to one PDF."
+- "Compare the concrete quantities with this budget and list the items that differ by more than 5 %."
+- Pro: "Model the supply ducts from this DWG and connect them to the air handler."
+- Pro: "Run a clash check between the mechanical and structural links and give me the list as CSV."
 
-## 101 real client tasks
+Before the first change, the agent should say back what it will change, on
+which elements and how you will know it is right. Model writes run as a
+rehearsal first; nothing is committed until the same request is sent again with its
+confirmation token.
 
-The same 101 client tasks and the same criterion in every version, measured in Revit 2025 and 2026. Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
+## Install
 
-![How much can AI really do in Revit? Horizun MCP capability by area, Community vs PRO](docs/benchmarks/clientes/capacidad-por-area.png)
+Close Revit first. Setup installs for your Windows user only and does not ask
+for administrator rights.
+
+**Community, in three steps**
+
+1. From the [latest release](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest),
+   download `horizun-mcp-<version>-setup.exe` and `SHA256SUMS.txt`. Check the
+   hash ([how](docs/INSTALL.md)) and run Setup.
+2. Finish the connection step for your client:
+
+   | Client | Last step |
+   |---|---|
+   | **Codex / Claude Code** | Setup registers the server once the client is closed. Reopen it. |
+   | **Claude Desktop** | Open **Settings → Extensions** and drag in the `.mcpb` that Setup left in **Documents\Horizun-Revit-MCP** (or use **Advanced settings → Install extension**). Restart Claude Desktop. |
+   | **ChatGPT Work** | Complete the Secure MCP Tunnel setup for the installed server. |
+   | **Other stdio clients** | Register the installed `horizun-mcp.exe` by its full path. |
+
+3. Start Revit, open a model and ask the agent to call `horizun_health`. It
+   answers with the version, the Revit year and the active document.
+
+**Pro** installs from Horizun Suite, included in the Pro plan of Horizun Hub,
+and replaces Community. The first tool call after installing it (other than
+health and the discovery tools) opens your browser once to activate the computer. See [how Pro is installed](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
+
+On the first Revit start, Revit may ask whether to load the add-in. Choose
+**Always Load** after checking the signature. The dialog sometimes opens on
+another monitor. With a document open, the **Horizun Hub** ribbon tab has a
+**Connection status** button.
+
+Releases since v4.0.1 are signed with Authenticode by HORIZUN GROUP S.A.S.
+(Certum certificate, timestamped): Setup, `horizun-mcp.exe`, `horizun-mcp.dll`
+and `Horizun.Revit.dll`. Check it under **Properties → Digital Signatures**.
+Third-party libraries keep their publisher's signature. See the
+[code-signing policy](CODE-SIGNING-POLICY.md) and the
+[client guide](docs/CLIENTS.md) for recovery steps.
+
+### Installation video: Claude Desktop Free
+
+[![Install Horizun Revit MCP with Claude Desktop Free](https://i.ytimg.com/vi/3kp-we7MIvk/hqdefault.jpg)](https://www.youtube.com/watch?v=3kp-we7MIvk)
+
+[Connect Revit to Claude Desktop Free](https://www.youtube.com/watch?v=3kp-we7MIvk)
+is a Spanish-language walkthrough of the steps above with the free Claude Desktop plan.
+
+### Optional PowerShell bootstrap
+
+This downloads the release installer and runs Setup quietly. It launches Setup
+only when the SHA-256 matches `SHA256SUMS.txt` of the same release **and** the
+Authenticode signature is `Valid`, timestamped and from HORIZUN GROUP S.A.S.
+The client-specific last step still applies; use `-Interactive` for the wizard.
+
+```powershell
+$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s))
+```
+
+You can download and read the script first. See [installation options](docs/INSTALL.md).
+
+## Requirements
+
+| | |
+|---|---|
+| Operating system | Windows 10 or 11, 64-bit |
+| Revit | 2023, 2024, 2025, 2026 or 2027, installed on the same computer. Setup installs one add-in per Revit year found. |
+| AI client | Any MCP client: Claude Desktop, Claude Code, Codex, ChatGPT Work, Cursor, Cline, Windsurf and others |
+| To install | Nothing else: Setup includes the server runtime. No Git, Visual Studio or .NET SDK |
+| Network | Not needed to work with a model. Pro checks its licence online (see below) |
+
+Long operations, such as a full model scan, can keep Revit busy for minutes.
+If your client has a tool timeout, raise it (the [client guide](docs/CLIENTS.md)
+shows how for Codex and others); otherwise the client stops waiting while
+Revit is still working.
+
+## Security and privacy
+
+**Your model stays on your computer.** The server and the add-in run locally.
+They talk to each other over a Windows named pipe that is not reachable from
+the network, and to your MCP client over standard input/output. Horizun runs
+no telemetry, analytics or crash reporting, and does not receive your models,
+prompts or file paths.
+
+**What the AI provider sees.** Whatever a tool returns (element data, names,
+quantities, images) goes to your MCP client, which sends it to the language
+model you chose under that provider's own terms. Horizun does not pick that
+provider and does not get a copy.
+
+**Network calls.** Only the Pro licence check runs on its own; everything else happens only when you call that tool or run that script:
+
+| When | Goes to | What is sent |
+|---|---|---|
+| Pro licence check (Pro only): on activation, then on any tool call once the last check is 24 hours old or more | horizunhub.com | Licence token, a machine id derived from Windows (MachineGuid), the computer name and the product name. No model data. Pro keeps working for up to 72 hours without a connection. |
+| `horizun_power_bi_push`, and `horizun_budget_compare` with Power BI output | Microsoft Power BI, and Microsoft Entra ID when a service principal is configured | The rows and the dataset you selected |
+| `horizun_cde_cloud` | Autodesk Construction Cloud, or the OpenCDE server you configured | Requests for the projects, folders and document versions you asked to read; for ACC issues, the issues you asked to create or update. It uses the Autodesk or OpenCDE credential configured on this computer. |
+| `horizun_catalog_lookup` (classification search) | buildingSMART bSDD | The search text and the dictionary or class you named |
+| The PowerShell bootstrap | GitHub | Download of the release and its checksum |
+| `horizun_execute_python` (off by default) | Whatever the script you approved calls | Decided by that script, not by Horizun |
+
+**Permissions.** A fresh install uses the `safe_write` profile: typed edits
+that are rehearsed, confirmed with a token and read back after the commit.
+Running Python inside Revit is off until the computer's owner turns it on in
+Revit (**Python ON/OFF**); an AI client cannot turn it on. Synchronizing with
+central needs a higher profile plus the owner's approval. Edits that name
+existing elements can carry their `unique_id`, and the whole call is refused,
+writing nothing, if an element is not the one that was rehearsed.
+
+An organisation can also enable an optional Application Insights forwarder in
+its own Azure tenant; it is off by default (see the privacy policy).
+
+More detail: [security model](docs/security-model.md) ·
+[privacy policy](docs/PRIVACY.md) · [report a vulnerability](SECURITY.md).
 
 ## Community vs Pro
 
@@ -67,7 +178,7 @@ The same 101 client tasks and the same criterion in every version, measured in R
 | Export (PDF, DWG, IFC, NWC, FBX, images, schedule CSV) and PDF QA | Yes | Yes |
 | ISO 19650 project context and information containers | Yes | Yes |
 | Composable plans, workflow procedures and prompts, owner-enabled Python | Yes | Yes |
-| MEP modeling and connection (routing, fittings, systems, fixtures, electrical, connectivity audit) | — | Yes |
+| MEP routing and connection (automatic routing, routing planner, connections and system types, fixtures, electrical, connectivity audit). Community can create individual ducts, pipes, conduit, cable trays, fittings between open connectors and named MEP systems. | — | Yes |
 | DWG / CAD to BIM and DWG revision updates | — | Yes |
 | Structural reinforcement (plan, apply, audit) | — | Yes |
 | IFC to BIM and verified IFC delivery (`horizun_deliver_ifc`) | — | Yes |
@@ -78,47 +189,25 @@ The same 101 client tasks and the same criterion in every version, measured in R
 The 41 Pro tools are not in this repository: their code and documentation were
 removed from the tree, and the Community contract does not announce them.
 
-## Small local models (Ollama / qwen3:8b)
+## What's new in 6.0 Community
 
-Set `HORIZUN_SCHEMA_MODE=local` (or `HORIZUN_PROFILE=local`) in the **MCP server
-process**, and use `qwen3:8b` with Ollama chat `options.num_ctx=16384` in your agent.
-The local surface advertises up to 11 essential tools, including search/describe/call,
-with common arguments and descriptions of at most 200 characters. Permission profiles
-and enabled toolsets still apply; `safe_write` currently exposes 10 of these tools.
-Advanced arguments and other tools remain available through `horizun_describe_tool`
-and `horizun_call_tool`. Search tasks in either language, e.g. `query="count walls"`
-or `query="contar muros"` in `horizun_list_tools`.
+The first Community release since 4.0.1. The detail is in the [CHANGELOG](CHANGELOG.md).
 
-Search returns the best three relevant matches, including partial Spanish/English tasks
-such as `create_sheet`, `place_view`, `tag de puertas visibles` and `planta`.
-Before using a view or level ID, call `get_document_info` with
-`{"operation":"context","max_rows":100}`. It lists levels (ID, name, elevation in metres)
-and non-template views (ID, name, type, associated level); follow `next_offset` until null.
-Missing view/level lookups in capture, navigation and creation return nearby valid names
-and IDs without substituting them. Permission and toolset filters still apply.
+- **Revit in Spanish:** on a Spanish-language Revit, the English names of common parameters and categories resolve, and every row that names a category carries `built_in_category`. Reference planes, self-closing dialogs, `set_curve` retries, curtain-wall doors and volumes no longer depend on the language.
+- **Safer typed writes:** a bare number in a length parameter is read as feet, so `horizun_write_params_verified` and `horizun_create_elements` refuse one that is not a building measure; `accept_raw_feet=true` accepts it and the reply says how it was read (`number_read_as`). `horizun_execute_python` refuses after a typed write that failed midway, until the model is re-read or undone.
+- **Identity guard:** typed writers that take existing-element ids accept `identity` / `unique_id` and refuse the whole call, writing nothing, when the element is not the one rehearsed. On a deletion, in a collaborative model or on an element that is not this user's, category or type alone is not enough. See [docs/IDENTITY-GUARD.md](docs/IDENTITY-GUARD.md).
+- **Sheets inside the title block frame:** `horizun_sheet_layout` `auto_layout` without `margins` lays out viewports inside the drawing frame read from the title block family's lines, and leaves a corner title box free. `get_viewport_box` reports `drawing_area_check`; `repair_outside=true` moves only the viewports that fall outside, and a repair that creates an overlap is refused and rolled back.
+- **Tool groups and profiles:** every tool belongs to one group; a profile (`--profile`, `HORIZUN_PROFILE` or `tool_profile`) decides what is LISTED, never what may run, and `horizun_toolsets` activates groups for the session. See [docs/TOOL-GROUPS.md](docs/TOOL-GROUPS.md).
+- **Annotation, views and delivery:** tags that look for a free spot and refuse the batch when none is found, note leaders verified against their target, rehearsed polygonal view crops, `horizun_selection_context` `operation=view_contents`, `horizun_manage_worksets` `operation=loans`, export folders created on apply (`require_existing_folder` to require them) and `horizun_export` `pdf_qa`.
+- **Collaborative models:** `horizun_save_document` `operation=sync_with_central` rehearses and applies with its `confirmation_token`, and is refused while a write of the session has a failed or unmeasured check.
 
-Local mode automatically compacts successful read replies: short text plus the data
-once in `structuredContent`, without verbose queue/safety payloads. Coverage, paging,
-sanitization and safety findings remain; writes and errors retain their verification
-and diagnostics. Use `max_rows=1` for `horizun_list_elements` counts, or
-`response_mode="summary"` for `horizun_query_model`. Rows are never silently dropped.
-`HORIZUN_RESPONSE=compact` also works in other schema modes; `full` opts out.
+Earlier releases (3.0, 2.1 and before) are described in the [CHANGELOG](CHANGELOG.md); for 3.0 installations, see [Migration to 3.0](docs/MIGRATION-3.0.md).
 
-Measured over isolated stdio: **local 2,753 estimated tokens** with `safe_write`,
-2,948 with all 11 tools (`ceil(UTF-16 characters/4)`). The complete 11-tool JSON
-also measured **2,647 Qwen3:8b tokens** through Ollama raw prompt evaluation;
-this excludes the agent's conversation and tool-template overhead.
-See [configuration and live-test instructions](docs/CLIENTS.md#ollama--qwen-small-local-models).
-Revit/Ollama live performance has not been re-tested for this change.
+## 101 real client tasks
 
-## Earlier: what came in 3.0
+Horizun's own test: the same 101 tasks taken from client projects and the same criterion in every version, measured in Revit 2025 and 2026. Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
 
-- **Schedules from drawings:** `horizun_read_schedule` reads vector PDF or DWG schedule cards and refuses ambiguous rows. The 3.0 reinforcement rules are in the Pro edition.
-- **Interoperability:** `horizun_exchange` emits and verifies `horizun.exchange/0` manifests, carries model identity, and checks review correction plans before and after applying them. See [tool details](docs/TOOLS-EXTENDED.md).
-- **Schema on demand:** `full` remains the default. Set `HORIZUN_SCHEMA_MODE=facade` per client to expose health and three server-side discovery/call tools, which retrieve exact schemas as needed. The measured reduction in `tools/list` size has not yet been paired with a completed agent comparison. See [client setup](docs/CLIENTS.md) and [measurements](docs/plans/lazy-schema-3.0.md).
-- **Local toolset:** `HORIZUN_TOOLSETS=local` narrows the advertised typed surface for short-context clients while preserving the permission gate. The schema mode and toolset are independent.
-
-For existing installations, follow [Migration to 3.0](docs/MIGRATION-3.0.md): protocol 3 requires the server and add-in to be updated together. [Release notes](docs/plans/release-notes-3.0.0.md) summarize the release.
+![How much can AI really do in Revit? Horizun MCP capability by area, Community vs Pro](docs/benchmarks/clientes/capacidad-por-area.png)
 
 ## Product at a glance
 
@@ -127,56 +216,14 @@ For existing installations, follow [Migration to 3.0](docs/MIGRATION-3.0.md): pr
 | MCP entry points | **110 tools** <!--inventory:tools-->, including **38 read-only** <!--inventory:reads--> and **72 with possible effects** <!--inventory:writes--> | [Generated inventory](docs/inventory.json) and full catalog below |
 | Internal actions | **573 named suboperations and dispatch modes** <!--inventory:operations--> inside multi-operation tools | Exact selector values below |
 | Revit coverage | 2023, 2024, 2025, 2026 and 2027 | Five matching add-ins and versioned live reports |
-| New model content | 26 element kinds; structural planning | [Architecture creation](docs/ARCHITECTURE-CREATION.md) |
+| New model content | 37 element kinds in typed batches; structural planning | [Architecture creation](docs/ARCHITECTURE-CREATION.md) |
 | Drawings and deliverables | 24 view/sheet actions, 10 annotation actions, native schedules and sheet layout | [Planimetry production](docs/PLANIMETRY-PRODUCTION.md) |
 | Export targets | PDF, DWG, DGN, DWFx, IFC, NWC, FBX, gbXML, COBie, RFA families, images and schedule CSV | `horizun_export` |
-| Verified release example | 1,230 passed probe executions across five Revit years in **v1.3.3** | [Published reports](#tested-in-revit-published-release-evidence) |
+| Release evidence | Live release-gate reports per Revit year (latest published set: **v1.3.3**) | [Published reports](#tested-in-revit-published-release-evidence) |
 | Installation | Windows Setup with runtime included; no Git, Visual Studio or .NET SDK for end users | [Client-specific final steps](docs/CLIENTS.md) |
 
 Counts describe the complete Community surface. The active permission profile and
-tool packs determine which tools a particular session exposes; the measured
-70/79/80-tool profiles are explained below.
-
-## What came in 2.1
-
-Every item below was built with the same verified-write contract
-(rehearse, token, apply, re-read) and, where a fixture exists, was measured live in Revit.
-The detail of each one is in the [CHANGELOG](CHANGELOG.md). The 2.1 items in Pro
-areas (MEP routing and slopes, clash openings and sleeves, MEP system analysis,
-Navisworks round trip, BCF, shared coordinates, point clouds and scan deviation)
-are in the Pro edition.
-
-**New tools and new ways to build**
-
-1. **Light-gauge framing, `horizun_framing`** — studs, tracks, kings, jacks, headers, sills, cripples and blocking inside a wall layer, and suspended-ceiling framing, from a detail spec the MCP client reads from an image or DWG (prompt `framing-from-detail`).
-2. **Curtain-method framing** — the same framing modeled with Curtain Walls and flat Sloped Glazing layers (stud mullions, fixed-distance grids, hangers to the floor above), for teams that work that way.
-3. **Exploding multilayer walls with openings** — `horizun_split_multilayer_walls` now converts walls that host doors, windows and nested components: the carrier keeps its identity and its inserts, and every layer becomes its own wall.
-4. **COBie 2.4 workbook** — `horizun_export format=cobie`: Facility, Floor, Space, Zone, Type, Component and System sheets, re-read cell by cell, with `deliverable_ready` and a finding for every missing required value.
-5. **New element kinds** — sprinkler, flex pipe, flex duct, space, area and area boundary in `horizun_create_elements`; rooms and spaces for every empty circuit (`placement=all_enclosed`); toposolids (Revit 2024+).
-6. **Sketch editing without losing the element** — `edit_sketch` for floors, ceilings and openings keeps the id and the hosted data.
-
-**CDE and information management**
-
-7. **ACC Issues** — `horizun_cde_cloud issues_list / issue_create / issue_update`, as the signed-in user, idempotent by an external key and read back after every write.
-8. **ISO 19650 information management** — project context (`project-intake`) and information containers across WIP/Shared/Published/Archived. IFC delivery proved against IDS is in the Pro edition.
-9. **Synchronize with central** — `horizun_document_session sync_with_central`, off by default and enabled only by the machine owner in Revit; relinquish all, keep borrowed or none, verified after the sync.
-
-**Verification you can see**
-
-10. **Spatial check after every write** — overlaps, blocked doors, duplicates and MEP through structure are reported with the write; `horizun_verify_changes` returns an image with the changed elements highlighted.
-11. **Before/after snapshots** — `snapshot / compare_to` with the same camera and a red diff mapped back to the elements written.
-12. **Equipment clearance zones** — `clearance_rules` check working-space zones against host and links.
-13. **Egress travel distance** — `horizun_code_check` with Revit's path of travel, reported as a lower bound or `not_decidable` with the reason.
-14. **Energy readiness** — `energy_readiness` builds and rolls back the energy model and reports enclosure, constructions and window-to-wall ratio.
-
-**Documentation, quantities and exchange**
-
-15. **More export formats** — DWG for many views or sheets in one job, gbXML, DGN, DWFx and loaded families to `.rfa`, each file read back.
-16. **Finishes by room** — `horizun_quantities room_finishes`: wall, floor and ceiling faces per room or space, by material, with openings deducted.
-17. **Budget export to BC3** — `horizun_budget_compare export_bc3` (FIEBDC-3) from the takeoff and the caller's prices.
-18. **Sheets and views** — `renumber_sheets` with collisions checked first, and `set_view_display` fixes detail level or discipline citing the audit finding.
-19. **Structural analytical model and loads** — `horizun_query_structure analytical` and `loads`, grouped by load case.
-20. **A smaller tool list** — `tools/list` is about 64 KB smaller without removing a tool, argument or operation, so clients load it faster.
+tool packs determine which tools a particular session exposes.
 
 ## Watch a real workflow: PDF plans to a Revit model
 
@@ -199,7 +246,7 @@ columns, beam systems, wall foundations, ducts, pipes, conduit, cable trays,
 fittings, inline accessories, MEP systems, openings, shafts, room separators,
 profile walls, displacement sets and supported stairs.
 
-The suboperation table lists all 26 creation kinds and five fitting choices.
+The suboperation table lists all 37 creation kinds and eight fitting choices.
 `horizun_transform_elements` handles moves, copies, rotations, wall joins,
 type/curve changes and tag placement. The structural planner produces requests
 that use these same creation tools. MEP routing, fittings, connections, system
@@ -246,68 +293,38 @@ updates, MEP modeling, coordination and clash resolution, reinforcement, IFC to
 BIM and IFC delivery, and point clouds are in Horizun Revit MCP Pro
 ([Community vs Pro](#community-vs-pro)).
 
-## Install
+## Small local models (Ollama / qwen3:8b)
 
-**[Download the Windows installer](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest)**
+Set `HORIZUN_SCHEMA_MODE=local` (or `HORIZUN_PROFILE=local`) in the **MCP server
+process**, and use `qwen3:8b` with Ollama chat `options.num_ctx=16384` in your agent.
+The local surface advertises up to 11 essential tools, including search/describe/call,
+with common arguments and descriptions of at most 200 characters. Permission profiles
+and enabled toolsets still apply; `safe_write` currently exposes 10 of these tools.
+Advanced arguments and other tools remain available through `horizun_describe_tool`
+and `horizun_call_tool`. Search tasks in either language, e.g. `query="count walls"`
+or `query="contar muros"` in `horizun_list_tools`.
 
-- Requires **Windows x64, Revit 2023–2027 and an MCP client**.
-- Setup includes the server runtime and matching Revit add-ins.
-  **No Git, Visual Studio or .NET SDK is needed.**
-- Close Revit before running Setup.
-- Releases are **signed with Authenticode** by HORIZUN GROUP S.A.S. (Certum
-  certificate, with a timestamp): since v4.0.1, Setup and Horizun's own binaries
-  (`horizun-mcp.exe`, `horizun-mcp.dll`, `Horizun.Revit.dll`). Check it in the
-  file's **Properties → Digital Signatures**. Third-party libraries keep their
-  publisher's signature; some are not signed by their publisher. The SHA-256 in
-  `SHA256SUMS.txt` still verifies the downloaded bytes. See the
-  [code-signing policy](CODE-SIGNING-POLICY.md).
+Search returns the best three relevant matches, including partial Spanish/English tasks
+such as `create_sheet`, `place_view`, `tag de puertas visibles` and `planta`.
+Before using a view or level ID, call `get_document_info` with
+`{"operation":"context","max_rows":100}`. It lists levels (ID, name, elevation in metres)
+and non-template views (ID, name, type, associated level); follow `next_offset` until null.
+Missing view/level lookups in capture, navigation and creation return nearby valid names
+and IDs without substituting them. Permission and toolset filters still apply.
 
-1. Open the release above and download `horizun-mcp-<version>-setup.exe` and
-   `SHA256SUMS.txt` from **Assets**. The source ZIP is for development.
-2. Verify the hash using the [installation guide](docs/INSTALL.md), then run Setup.
-3. Complete your client's connection step:
+Local mode automatically compacts successful read replies: short text plus the data
+once in `structuredContent`, without verbose queue/safety payloads. Coverage, paging,
+sanitization and safety findings remain; writes and errors retain their verification
+and diagnostics. Use `max_rows=1` for `horizun_list_elements` counts, or
+`response_mode="summary"` for `horizun_query_model`. Rows are never silently dropped.
+`HORIZUN_RESPONSE=compact` also works in other schema modes; `full` opts out.
 
-| Client | Final connection step |
-|---|---|
-| **Codex / Claude Code** | Let Setup's helper register after the client closes, then reopen it. |
-| **Claude Desktop** | Install the `.mcpb` delivered to **Documents\Horizun-Revit-MCP** from **Settings → Extensions**, then restart Claude Desktop. |
-| **ChatGPT Work** | Complete the Secure MCP Tunnel setup for the installed server. |
-| **Other stdio clients** | Register the installed executable using its full path. |
-
-4. Start Revit, open a document and ask your client to call `horizun_health`.
-   Confirm the active document and loaded version.
-
-**Claude Desktop needs the extension installation inside the app.** Setup puts
-the package and illustrated instructions in the Documents folder above. Drag
-the package onto the Extensions page or use **Advanced settings → Install extension**.
-The extension connects to the installed server; it does not replace Setup.
-See [client instructions and recovery](docs/CLIENTS.md).
-
-### Installation video: Claude Desktop Free
-
-[![Install Horizun Revit MCP with Claude Desktop Free](https://i.ytimg.com/vi/3kp-we7MIvk/hqdefault.jpg)](https://www.youtube.com/watch?v=3kp-we7MIvk)
-
-**[Connect Revit to Claude Desktop Free — watch the installation tutorial](https://www.youtube.com/watch?v=3kp-we7MIvk)**
-is a Spanish-language guide published by Horizun Hub to installing and connecting
-Horizun Revit MCP with the free Claude Desktop plan. Follow the Setup and `.mcpb`
-steps above; the [client guide](docs/CLIENTS.md#claude-desktop) provides the written instructions.
-
-### Optional PowerShell bootstrap
-
-This downloads the release installer, checks its hash and runs Setup quietly.
-The same client-specific final steps still apply; use `-Interactive` for the wizard.
-
-It launches Setup only when the SHA-256 matches `SHA256SUMS.txt` of the same
-release **and** Setup's Authenticode signature is `Valid`, timestamped and from
-HORIZUN GROUP S.A.S.; it prints the signer. `-AllowUnsigned` is needed only to
-install an older release (before v4.0.1) whose Setup is unsigned.
-
-```powershell
-$s = irm https://raw.githubusercontent.com/HorizunGroup/horizun-revit-mcp/main/install-release.ps1; & ([scriptblock]::Create($s))
-```
-
-The script is fetched from `main`; its checksum check applies to the downloaded
-Setup. You can download and inspect the script first. See [installation options](docs/INSTALL.md).
+Measured over isolated stdio: **local 2,753 estimated tokens** with `safe_write`,
+2,948 with all 11 tools (`ceil(UTF-16 characters/4)`). The complete 11-tool JSON
+also measured **2,647 Qwen3:8b tokens** through Ollama raw prompt evaluation;
+this excludes the agent's conversation and tool-template overhead.
+See [configuration and live-test instructions](docs/CLIENTS.md#ollama--qwen-small-local-models).
+Revit/Ollama live performance has not been re-tested for this change.
 
 ## Complete tool catalog
 
@@ -413,7 +430,7 @@ The [detailed tool reference](docs/TOOLS.md) documents arguments and limitations
 | `horizun_list_schedules` | List schedules and inspect fields, linked-file settings and displayed dimensions. |
 | `horizun_get_schedule_data` | Read displayed schedule cells with explicit row/column bounds and truncation information. |
 
-### Structure, reinforcement, MEP and coordination
+### Structure, reinforcement schedules and ACC status
 
 | Tool | Capability |
 |---|---|
@@ -472,7 +489,7 @@ The [detailed tool reference](docs/TOOLS.md) documents arguments and limitations
 | `horizun_project_context` | Validate, question and draft the project's ISO 19650 context: appointment, EIR/BEP/MIDP, CDE states, naming, delivery; register its models by strong identity evidence. |
 | `horizun_exchange` | Wrap a cross-app hop in a verified horizun.exchange/0 manifest, check one before consuming it, and reconcile a review's correction plan. |
 | `horizun_information_container` | Name, seal, verify, inspect and transition information containers across WIP, Shared, Published and Archived folders. |
-| `horizun_cde_cloud` | Read a cloud CDE (Autodesk Construction Cloud or an OpenCDE server) by state and cross it against the MIDP, read-only. |
+| `horizun_cde_cloud` | Read a cloud CDE (Autodesk Construction Cloud or an OpenCDE server) by state and cross it against the MIDP; create and update ACC issues. |
 
 <!-- END TOOL CATALOG -->
 
@@ -567,8 +584,8 @@ the exposed operation vocabulary, not additional top-level tools.
 | `horizun_cde_cloud` | `operation` | `list_projects`, `list_states`, `inspect`, `versions`, `issues_list`, `issue_create`, `issue_update` |
 <!-- END SUBOPERATIONS -->
 
-Other typed options include the seven `horizun_export.format` values:
-`pdf`, `dwg`, `ifc`, `nwc`, `fbx`, `image`, `schedule_csv`. The schema inventory
+Other typed options include the sixteen `horizun_export.format` values:
+`pdf`, `pdf_qa`, `dwg`, `dgn`, `dwfx`, `ifc`, `nwc`, `fbx`, `image`, `schedule_csv`, `dwg_layers`, `ifc_setup`, `gbxml`, `rfa`, `cobie`, `mesh_json`. The schema inventory
 also records **1971 enumerated argument occurrences** <!--inventory:enumerated_variants-->
 across all properties and paths; that figure includes configuration choices and
 repeated paths, so it is not used as a tool count.
@@ -732,7 +749,7 @@ distinguishes historical design scoring from live execution evidence.
 
 ## Learn to direct it
 
-Horizun Hub teaches, in Spanish, how to direct AI agents in real construction and design work — and how to review what they deliver before you sign it. The course for this MCP is [Opera agentes en Revit](https://horizunhub.com/academia/revit-con-agentes/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp): short classes on real construction work, with a verifiable certificate.
+Horizun Hub teaches, in Spanish, how to direct AI agents in real construction and design work, and how to review what they deliver before you sign it. The course for this MCP is [Opera agentes en Revit](https://horizunhub.com/academia/revit-con-agentes/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp): short classes on real construction work, with a verifiable certificate.
 
 New to agents? Level 1 of [Opera agentes de IA desde cero](https://horizunhub.com/academia/agentes-ia-desde-cero/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) is free with an account.
 
