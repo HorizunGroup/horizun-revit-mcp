@@ -1,4 +1,4 @@
-# Horizun Revit MCP — let your AI agent work inside Revit
+# Horizun Revit MCP: let your AI agent work inside Revit
 
 **Made in Colombia 🇨🇴 by Horizun Group.**
 
@@ -6,18 +6,21 @@ Horizun Revit MCP connects an AI agent (Claude, Codex, ChatGPT or any MCP
 client) to **Autodesk Revit 2023–2027** running on your Windows computer. You
 describe the work in plain language. The agent reads the model, rehearses each
 change, applies it and reads it back from Revit before it reports it as done.
+Your model stays on your computer: Horizun receives no models, prompts or
+telemetry ([details](#security-and-privacy)).
 
 There are two editions:
 
 - **Community 6.0.0** (this repository): free and open source (Apache-2.0).
   110 tools for architecture and structure, drawings and sheets, audits,
   quantities, Excel, Power BI and exports. It is the last Community release.
-- **Pro**: everything in Community plus 41 tools for MEP, DWG and IFC to BIM,
+- **Pro** (paid annual plan): everything in Community plus 41 tools for MEP, DWG and IFC to BIM,
   reinforcement, point clouds, families and coordination. New versions ship
   only in Pro. **[Pro plans and pricing](https://horizunhub.com/en/pricing/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)**
   · [Pro product page](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)
 
-On the same 101 real client tasks, measured in Revit 2025 and 2026, Pro 6.0.1
+In Horizun's own test of 101 tasks taken from client projects (the same tasks
+and pass criterion for every version, in Revit 2025 and 2026), Pro 6.0.1
 completed 99 and Community 6.0.0 completed 49 ([details](#101-real-client-tasks)).
 
 **English** · **[Español](README.es.md)**
@@ -66,7 +69,7 @@ for administrator rights.
    | Client | Last step |
    |---|---|
    | **Codex / Claude Code** | Setup registers the server once the client is closed. Reopen it. |
-   | **Claude Desktop** | In **Settings → Extensions**, install the `.mcpb` that Setup left in **Documents\Horizun-Revit-MCP**, then restart Claude Desktop. |
+   | **Claude Desktop** | Open **Settings → Extensions** and drag in the `.mcpb` that Setup left in **Documents\Horizun-Revit-MCP** (or use **Advanced settings → Install extension**). Restart Claude Desktop. |
    | **ChatGPT Work** | Complete the Secure MCP Tunnel setup for the installed server. |
    | **Other stdio clients** | Register the installed `horizun-mcp.exe` by its full path. |
 
@@ -137,13 +140,13 @@ quantities, images) goes to your MCP client, which sends it to the language
 model you chose under that provider's own terms. Horizun does not pick that
 provider and does not get a copy.
 
-**Network calls, and only when you ask for them:**
+**Network calls.** Only the Pro licence check runs on its own; everything else happens only when you call that tool:
 
 | When | Goes to | What is sent |
 |---|---|---|
 | Pro licence check (Pro only): on activation, then about once every 24 hours | horizunhub.com | Licence token, a machine id derived from Windows (MachineGuid), the computer name and the product name. No model data. Pro keeps working for up to 72 hours without a connection. |
 | `horizun_power_bi_push` | Microsoft Power BI | The rows and the dataset you selected |
-| `horizun_cde_cloud` | Autodesk Construction Cloud | The files or issues you asked to upload or update, as your signed-in Autodesk user |
+| `horizun_cde_cloud` | Autodesk Construction Cloud, or the OpenCDE server you configured | Requests for the projects, folders and document versions you asked to read; for ACC issues, the issues you asked to create or update. It uses the Autodesk or OpenCDE credential configured on this computer. |
 | `horizun_catalog_lookup` (classification search) | buildingSMART bSDD | The search text and the dictionary or class you named |
 | The PowerShell bootstrap | GitHub | Download of the release and its checksum |
 | `horizun_execute_python` (off by default) | Whatever the script you approved calls | Decided by that script, not by Horizun |
@@ -201,7 +204,7 @@ Earlier releases (3.0, 2.1 and before) are described in the [CHANGELOG](CHANGELO
 
 The same 101 client tasks and the same criterion in every version, measured in Revit 2025 and 2026. Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
 
-![How much can AI really do in Revit? Horizun MCP capability by area, Community vs PRO](docs/benchmarks/clientes/capacidad-por-area.png)
+![How much can AI really do in Revit? Horizun MCP capability by area, Community vs Pro](docs/benchmarks/clientes/capacidad-por-area.png)
 
 ## Product at a glance
 
@@ -210,15 +213,14 @@ The same 101 client tasks and the same criterion in every version, measured in R
 | MCP entry points | **110 tools** <!--inventory:tools-->, including **38 read-only** <!--inventory:reads--> and **72 with possible effects** <!--inventory:writes--> | [Generated inventory](docs/inventory.json) and full catalog below |
 | Internal actions | **573 named suboperations and dispatch modes** <!--inventory:operations--> inside multi-operation tools | Exact selector values below |
 | Revit coverage | 2023, 2024, 2025, 2026 and 2027 | Five matching add-ins and versioned live reports |
-| New model content | 26 element kinds; structural planning | [Architecture creation](docs/ARCHITECTURE-CREATION.md) |
+| New model content | 37 element kinds in typed batches; structural planning | [Architecture creation](docs/ARCHITECTURE-CREATION.md) |
 | Drawings and deliverables | 24 view/sheet actions, 10 annotation actions, native schedules and sheet layout | [Planimetry production](docs/PLANIMETRY-PRODUCTION.md) |
 | Export targets | PDF, DWG, DGN, DWFx, IFC, NWC, FBX, gbXML, COBie, RFA families, images and schedule CSV | `horizun_export` |
-| Verified release example | 1,230 passed probe executions across five Revit years in **v1.3.3** | [Published reports](#tested-in-revit-published-release-evidence) |
+| Release evidence | Live release-gate reports per Revit year (latest published set: **v1.3.3**) | [Published reports](#tested-in-revit-published-release-evidence) |
 | Installation | Windows Setup with runtime included; no Git, Visual Studio or .NET SDK for end users | [Client-specific final steps](docs/CLIENTS.md) |
 
 Counts describe the complete Community surface. The active permission profile and
-tool packs determine which tools a particular session exposes; the measured
-70/79/80-tool profiles are explained below.
+tool packs determine which tools a particular session exposes.
 
 ## Watch a real workflow: PDF plans to a Revit model
 
@@ -241,7 +243,7 @@ columns, beam systems, wall foundations, ducts, pipes, conduit, cable trays,
 fittings, inline accessories, MEP systems, openings, shafts, room separators,
 profile walls, displacement sets and supported stairs.
 
-The suboperation table lists all 26 creation kinds and five fitting choices.
+The suboperation table lists all 37 creation kinds and eight fitting choices.
 `horizun_transform_elements` handles moves, copies, rotations, wall joins,
 type/curve changes and tag placement. The structural planner produces requests
 that use these same creation tools. MEP routing, fittings, connections, system
@@ -425,7 +427,7 @@ The [detailed tool reference](docs/TOOLS.md) documents arguments and limitations
 | `horizun_list_schedules` | List schedules and inspect fields, linked-file settings and displayed dimensions. |
 | `horizun_get_schedule_data` | Read displayed schedule cells with explicit row/column bounds and truncation information. |
 
-### Structure, reinforcement, MEP and coordination
+### Structure, reinforcement schedules and ACC status
 
 | Tool | Capability |
 |---|---|
@@ -484,7 +486,7 @@ The [detailed tool reference](docs/TOOLS.md) documents arguments and limitations
 | `horizun_project_context` | Validate, question and draft the project's ISO 19650 context: appointment, EIR/BEP/MIDP, CDE states, naming, delivery; register its models by strong identity evidence. |
 | `horizun_exchange` | Wrap a cross-app hop in a verified horizun.exchange/0 manifest, check one before consuming it, and reconcile a review's correction plan. |
 | `horizun_information_container` | Name, seal, verify, inspect and transition information containers across WIP, Shared, Published and Archived folders. |
-| `horizun_cde_cloud` | Read a cloud CDE (Autodesk Construction Cloud or an OpenCDE server) by state and cross it against the MIDP, read-only. |
+| `horizun_cde_cloud` | Read a cloud CDE (Autodesk Construction Cloud or an OpenCDE server) by state and cross it against the MIDP; create and update ACC issues. |
 
 <!-- END TOOL CATALOG -->
 
@@ -579,8 +581,8 @@ the exposed operation vocabulary, not additional top-level tools.
 | `horizun_cde_cloud` | `operation` | `list_projects`, `list_states`, `inspect`, `versions`, `issues_list`, `issue_create`, `issue_update` |
 <!-- END SUBOPERATIONS -->
 
-Other typed options include the seven `horizun_export.format` values:
-`pdf`, `dwg`, `ifc`, `nwc`, `fbx`, `image`, `schedule_csv`. The schema inventory
+Other typed options include the sixteen `horizun_export.format` values:
+`pdf`, `pdf_qa`, `dwg`, `dgn`, `dwfx`, `ifc`, `nwc`, `fbx`, `image`, `schedule_csv`, `dwg_layers`, `ifc_setup`, `gbxml`, `rfa`, `cobie`, `mesh_json`. The schema inventory
 also records **1971 enumerated argument occurrences** <!--inventory:enumerated_variants-->
 across all properties and paths; that figure includes configuration choices and
 repeated paths, so it is not used as a tool count.

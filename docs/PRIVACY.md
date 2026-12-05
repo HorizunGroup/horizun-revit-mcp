@@ -28,9 +28,10 @@ requires it:
   user to Microsoft's Power BI API. Credentials are supplied in the local MCP
   server environment and are not accepted as tool arguments or stored by
   Horizun.
-- `horizun_cde_cloud` uploads the files, or creates and updates the issues,
-  that the user names to Autodesk Construction Cloud, as the user's own
-  signed-in Autodesk account.
+- `horizun_cde_cloud` reads the projects, folders and document versions the
+  user asks for from Autodesk Construction Cloud or a configured OpenCDE
+  server, and creates or updates the ACC issues the user names, with the
+  Autodesk or OpenCDE credential configured on this computer.
 - `horizun_catalog_lookup` sends the search text and the dictionary or class
   URI the user named to the buildingSMART Data Dictionary (bSDD) API.
 - `horizun_execute_python` runs code supplied by the user on the local Revit UI

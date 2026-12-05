@@ -1,4 +1,4 @@
-# Horizun Revit MCP — tu agente de IA trabajando dentro de Revit
+# Horizun Revit MCP: tu agente de IA trabajando dentro de Revit
 
 **Hecho en Colombia 🇨🇴 por Horizun Group.**
 
@@ -6,6 +6,8 @@ Horizun Revit MCP conecta un agente de IA (Claude, Codex, ChatGPT o cualquier
 cliente MCP) con **Autodesk Revit 2023–2027** en tu computador con Windows.
 Describes el trabajo en lenguaje natural. El agente lee el modelo, ensaya cada
 cambio, lo aplica y lo vuelve a leer desde Revit antes de darlo por hecho.
+Tu modelo se queda en tu computador: Horizun no recibe modelos, pedidos ni
+telemetría ([detalle](#seguridad-y-privacidad)).
 
 Hay dos ediciones:
 
@@ -13,13 +15,14 @@ Hay dos ediciones:
   (Apache-2.0). 110 herramientas para arquitectura y estructura, planos y
   láminas, auditorías, cantidades, Excel, Power BI y exportación. Es la última
   versión Community.
-- **Pro**: todo lo de Community más 41 herramientas de MEP, DWG e IFC a BIM,
+- **Pro** (plan anual de pago): todo lo de Community más 41 herramientas de MEP, DWG e IFC a BIM,
   refuerzo, nubes de puntos, familias y coordinación. Las versiones nuevas
   salen solo en Pro. **[Planes y precios de Pro](https://horizunhub.com/precios/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)**
   · [Página de la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)
 
-En las mismas 101 tareas reales de clientes, medidas en Revit 2025 y 2026, la
-Pro 6.0.1 completó 99 y la Community 6.0.0 completó 49 ([detalle](#101-tareas-reales-de-clientes)).
+En la prueba propia de Horizun con 101 tareas tomadas de proyectos de clientes
+(mismas tareas y mismo criterio en cada versión, en Revit 2025 y 2026), la Pro
+6.0.1 completó 99 y la Community 6.0.0 completó 49 ([detalle](#101-tareas-reales-de-clientes)).
 
 **[English](README.md)** · **Español**
 
@@ -59,7 +62,7 @@ permisos de administrador.
 
 **Community, en tres pasos**
 
-1. En la [última release](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest),
+1. En la [última versión publicada](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest),
    descarga `horizun-mcp-<versión>-setup.exe` y `SHA256SUMS.txt`. Comprueba el
    hash ([cómo](docs/INSTALL.md)) y ejecuta el Setup.
 2. Completa el paso de conexión de tu cliente:
@@ -67,11 +70,11 @@ permisos de administrador.
    | Cliente | Último paso |
    |---|---|
    | **Codex / Claude Code** | El Setup registra el servidor cuando el cliente está cerrado. Vuelve a abrirlo. |
-   | **Claude Desktop** | En **Configuración → Extensiones**, instala el `.mcpb` que el Setup dejó en **Documentos\Horizun-Revit-MCP** y reinicia Claude Desktop. |
+   | **Claude Desktop** | Abre **Settings → Extensions** (Configuración → Extensiones) y arrastra el `.mcpb` que el Setup dejó en **Documentos\Horizun-Revit-MCP** (o usa **Advanced settings → Install extension**). Reinicia Claude Desktop. |
    | **ChatGPT Work** | Completa la configuración de Secure MCP Tunnel para el servidor instalado. |
    | **Otros clientes stdio** | Registra el `horizun-mcp.exe` instalado con su ruta completa. |
 
-3. Abre Revit con un modelo y pídele al agente que llame `horizun_health`.
+3. Abre Revit con un modelo y pídele al agente que llame a `horizun_health`.
    Responde con la versión, el año de Revit y el documento activo.
 
 La **Pro** se instala desde Horizun Suite, incluida en el plan Pro de Horizun
@@ -138,13 +141,13 @@ elementos, nombres, cantidades, imágenes) llega a tu cliente MCP, que lo envía
 modelo de lenguaje que elegiste, con las condiciones de ese proveedor. Horizun no
 elige ese proveedor y no recibe copia.
 
-**Conexiones de red, y solo cuando las pides:**
+**Conexiones de red.** Solo la revisión de licencia de la Pro corre sola; lo demás ocurre únicamente cuando llamas esa herramienta:
 
 | Cuándo | A dónde | Qué se envía |
 |---|---|---|
 | Licencia de la Pro (solo Pro): al activar y luego más o menos cada 24 horas | horizunhub.com | El token de licencia, un identificador del equipo tomado de Windows (MachineGuid), el nombre del computador y el nombre del producto. Ningún dato del modelo. La Pro sigue funcionando hasta 72 horas sin conexión. |
 | `horizun_power_bi_push` | Microsoft Power BI | Las filas y el conjunto de datos que elegiste |
-| `horizun_cde_cloud` | Autodesk Construction Cloud | Los archivos o incidencias que pediste subir o actualizar, como tu usuario de Autodesk |
+| `horizun_cde_cloud` | Autodesk Construction Cloud, o el servidor OpenCDE que configuraste | Consultas de los proyectos, carpetas y versiones de documentos que pediste leer; en incidencias de ACC, las que pediste crear o actualizar. Usa la credencial de Autodesk u OpenCDE configurada en este computador. |
 | `horizun_catalog_lookup` (búsqueda de clasificaciones) | buildingSMART bSDD | El texto de búsqueda y el diccionario o la clase que nombraste |
 | El arranque con PowerShell | GitHub | La descarga de la release y su suma de verificación |
 | `horizun_execute_python` (apagado por defecto) | Lo que llame el script que aprobaste | Lo decide ese script, no Horizun |
@@ -212,15 +215,14 @@ Mismas 101 tareas de clientes y mismo criterio en cada versión, medidas en Revi
 | Entradas MCP | **110 herramientas** <!--inventory:tools-->, incluidas **38 de solo lectura** <!--inventory:reads--> y **72 con posibles efectos** <!--inventory:writes--> | [Inventario generado](docs/inventory.json) y catálogo completo más abajo |
 | Acciones internas | **573 suboperaciones y modos de despacho nombrados** <!--inventory:operations--> dentro de herramientas compuestas | Valores exactos de los selectores más abajo |
 | Cobertura Revit | 2023, 2024, 2025, 2026 y 2027 | Cinco add-ins y sus informes de pruebas versionados |
-| Contenido nuevo | 26 clases de creación de elementos; planificación estructural | [Creación de arquitectura](docs/ARCHITECTURE-CREATION.md) |
+| Contenido nuevo | 37 clases de elementos en lotes tipados; planificación estructural | [Creación de arquitectura](docs/ARCHITECTURE-CREATION.md) |
 | Planos y entregables | 24 acciones de vistas/láminas, 10 acciones de anotación, tablas nativas y distribución de láminas | [Producción de planos](docs/PLANIMETRY-PRODUCTION.md) |
 | Formatos de exportación | PDF, DWG, DGN, DWFx, IFC, NWC, FBX, gbXML, COBie, familias RFA, imágenes y CSV de tablas | `horizun_export` |
-| Ejemplo de release verificada | 1.230 ejecuciones de pruebas aprobadas entre cinco años de Revit en **v1.3.3** | [Informes publicados](#probado-en-revit-evidencia-publicada) |
+| Evidencia de versiones | Informes de la validación en vivo por año de Revit (último conjunto publicado: **v1.3.3**) | [Informes publicados](#probado-en-revit-evidencia-publicada) |
 | Instalación | Setup de Windows con runtime incluido; sin Git, Visual Studio ni SDK de .NET para el usuario | [Pasos finales por cliente](docs/CLIENTS.md) |
 
 Los recuentos describen la superficie completa de Community. El perfil de
-permisos y los paquetes elegidos determinan qué herramientas anuncia una sesión;
-más abajo se explican los perfiles medidos de 70, 79 y 80 herramientas.
+permisos y los paquetes elegidos determinan qué herramientas anuncia una sesión.
 
 ## Demostración: de un PDF de planos a un modelo Revit
 
@@ -243,7 +245,7 @@ sistemas de vigas, cimentaciones de muro, conductos, tuberías, conduit,
 bandejas, accesorios, sistemas MEP, aperturas, huecos verticales, separadores de
 habitación, muros por perfil, conjuntos de desplazamiento y escaleras soportadas.
 
-El desglose lista las 26 clases de creación y cinco opciones de accesorios MEP.
+El desglose lista las 37 clases de creación y ocho opciones de accesorios MEP.
 `horizun_transform_elements` permite mover, copiar, rotar, gestionar uniones de
 muros, cambiar tipos/curvas y ajustar etiquetas. El planificador estructural
 genera peticiones para esos mismos creadores. El trazado, las uniones, las
@@ -433,7 +435,7 @@ La [referencia detallada](docs/TOOLS.md) documenta argumentos y límites.
 | `horizun_list_schedules` | Listar tablas y consultar campos, configuración de vínculos y dimensiones mostradas. |
 | `horizun_get_schedule_data` | Leer celdas mostradas en tablas con límites explícitos de filas/columnas e información de truncamiento. |
 
-### Estructura, refuerzo, MEP y coordinación
+### Estructura, despieces y estado de ACC
 
 | Herramienta | Capacidad |
 |---|---|
@@ -492,7 +494,7 @@ La [referencia detallada](docs/TOOLS.md) documenta argumentos y límites.
 | `horizun_project_context` | Validar, preguntar y redactar el contexto ISO 19650 del proyecto: designación, EIR/BEP/MIDP, estados del CDE, nomenclatura, entrega; registrar sus modelos por evidencia fuerte de identidad. |
 | `horizun_exchange` | Envolver un salto entre apps en un manifiesto horizun.exchange/0 verificado, comprobarlo antes de consumirlo y conciliar un plan de correcciones de revisión. |
 | `horizun_information_container` | Nombrar, sellar, verificar, inspeccionar y promover contenedores de información entre carpetas WIP, Compartido, Publicado y Archivado. |
-| `horizun_cde_cloud` | Leer un CDE en la nube (Autodesk Construction Cloud o un servidor OpenCDE) por estado y cruzarlo con el MIDP, en solo lectura. |
+| `horizun_cde_cloud` | Leer un CDE en la nube (Autodesk Construction Cloud o un servidor OpenCDE) por estado y cruzarlo con el MIDP; crear y actualizar incidencias de ACC. |
 
 <!-- END TOOL CATALOG -->
 
@@ -588,8 +590,8 @@ herramientas MCP adicionales de primer nivel.
 | `horizun_cde_cloud` | `operation` | `list_projects`, `list_states`, `inspect`, `versions`, `issues_list`, `issue_create`, `issue_update` |
 <!-- END SUBOPERATIONS -->
 
-Otras opciones tipadas incluyen los siete valores de `horizun_export.format`:
-`pdf`, `dwg`, `ifc`, `nwc`, `fbx`, `image`, `schedule_csv`. El inventario también
+Otras opciones tipadas incluyen los dieciséis valores de `horizun_export.format`:
+`pdf`, `pdf_qa`, `dwg`, `dgn`, `dwfx`, `ifc`, `nwc`, `fbx`, `image`, `schedule_csv`, `dwg_layers`, `ifc_setup`, `gbxml`, `rfa`, `cobie`, `mesh_json`. El inventario también
 registra **1971 apariciones de valores de argumentos enumerados** <!--inventory:enumerated_variants-->
 entre todas las propiedades y rutas; incluye configuraciones y rutas repetidas,
 por lo que esa cifra no se utiliza como número de herramientas.
