@@ -120,7 +120,7 @@ Puedes descargar y leer el script antes. Ver [opciones de instalación](docs/INS
 | Sistema operativo | Windows 10 u 11 de 64 bits |
 | Revit | 2023, 2024, 2025, 2026 o 2027, instalado en el mismo computador. El Setup instala un add-in por cada año de Revit que encuentra. |
 | Cliente de IA | Cualquier cliente MCP: Claude Desktop, Claude Code, Codex, ChatGPT Work, Cursor, Cline, Windsurf y otros |
-| Para instalar | Nada más: el Setup trae el runtime del servidor. Sin Git, Visual Studio ni SDK de .NET |
+| Para instalar | Nada más: el Setup trae el runtime del servidor. No necesitas Git, Visual Studio ni el SDK de .NET |
 | Red | No hace falta para trabajar un modelo. La Pro revisa su licencia en línea (ver abajo) |
 
 Las operaciones largas, como un escaneo completo del modelo, pueden ocupar Revit
