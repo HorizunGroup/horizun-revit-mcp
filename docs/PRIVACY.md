@@ -30,8 +30,9 @@ requires it:
   Horizun.
 - `horizun_cde_cloud` reads the projects, folders and document versions the
   user asks for from Autodesk Construction Cloud or a configured OpenCDE
-  server, and creates or updates the ACC issues the user names, with the
-  Autodesk or OpenCDE credential configured on this computer.
+  server, and creates or updates only the ACC issues the user names, as the
+  user's own Autodesk account. Reads use the Autodesk or OpenCDE credential
+  configured on this computer. It uploads no files.
 - `horizun_catalog_lookup` sends the search text and the dictionary or class
   URI the user named to the buildingSMART Data Dictionary (bSDD) API.
 - `horizun_execute_python` runs code supplied by the user on the local Revit UI
@@ -50,7 +51,8 @@ Windows named pipes.
 
 The Pro edition, distributed through Horizun Suite and not built from this
 repository, checks its licence with Horizun Hub (`horizunhub.com`). On
-activation and then about once every 24 hours it sends the licence token, a
+activation, and then when a Pro tool is used and the last check is 24 hours
+old, it sends the licence token, a
 machine identifier derived from Windows (`MachineGuid`), the computer name and
 the product name. It sends no model data, prompts or file paths. The token and
 the last signed answer are stored locally with Windows DPAPI for the current

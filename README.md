@@ -50,8 +50,8 @@ Requests like these, typed in your MCP client with a model open in Revit:
 - Pro: "Run a clash check between the mechanical and structural links and give me the list as CSV."
 
 Before the first change, the agent should say back what it will change, on
-which elements and how you will know it is right. Writes run as a rehearsal
-first; nothing is committed until the same request is sent again with its
+which elements and how you will know it is right. Model writes run as a
+rehearsal first; nothing is committed until the same request is sent again with its
 confirmation token.
 
 ## Install
@@ -77,8 +77,8 @@ for administrator rights.
    answers with the version, the Revit year and the active document.
 
 **Pro** installs from Horizun Suite, included in the Pro plan of Horizun Hub,
-and replaces Community. The first Pro call opens your browser once to
-activate the computer. See [how Pro is installed](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
+and replaces Community. The first tool call after installing it (other than
+`horizun_health`) opens your browser once to activate the computer. See [how Pro is installed](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
 
 On the first Revit start, Revit may ask whether to load the add-in. Choose
 **Always Load** after checking the signature. The dialog sometimes opens on
@@ -144,8 +144,8 @@ provider and does not get a copy.
 
 | When | Goes to | What is sent |
 |---|---|---|
-| Pro licence check (Pro only): on activation, then about once every 24 hours | horizunhub.com | Licence token, a machine id derived from Windows (MachineGuid), the computer name and the product name. No model data. Pro keeps working for up to 72 hours without a connection. |
-| `horizun_power_bi_push` | Microsoft Power BI | The rows and the dataset you selected |
+| Pro licence check (Pro only): on activation, then when a Pro tool is used and the last check is 24 hours old | horizunhub.com | Licence token, a machine id derived from Windows (MachineGuid), the computer name and the product name. No model data. Pro keeps working for up to 72 hours without a connection. |
+| `horizun_power_bi_push`, and `horizun_budget_compare` with Power BI output | Microsoft Power BI and Microsoft Entra ID (sign-in) | The rows and the dataset you selected |
 | `horizun_cde_cloud` | Autodesk Construction Cloud, or the OpenCDE server you configured | Requests for the projects, folders and document versions you asked to read; for ACC issues, the issues you asked to create or update. It uses the Autodesk or OpenCDE credential configured on this computer. |
 | `horizun_catalog_lookup` (classification search) | buildingSMART bSDD | The search text and the dictionary or class you named |
 | The PowerShell bootstrap | GitHub | Download of the release and its checksum |
@@ -158,6 +158,9 @@ Revit (**Python ON/OFF**); an AI client cannot turn it on. Synchronizing with
 central needs a higher profile plus the owner's approval. Edits that name
 existing elements can carry their `unique_id`, and the whole call is refused,
 writing nothing, if an element is not the one that was rehearsed.
+
+An organisation can also enable an optional Application Insights forwarder in
+its own Azure tenant; it is off by default (see the privacy policy).
 
 More detail: [security model](docs/security-model.md) ·
 [privacy policy](docs/PRIVACY.md) · [report a vulnerability](SECURITY.md).
@@ -175,7 +178,7 @@ More detail: [security model](docs/security-model.md) ·
 | Export (PDF, DWG, IFC, NWC, FBX, images, schedule CSV) and PDF QA | Yes | Yes |
 | ISO 19650 project context and information containers | Yes | Yes |
 | Composable plans, workflow procedures and prompts, owner-enabled Python | Yes | Yes |
-| MEP modeling and connection (routing, fittings, systems, fixtures, electrical, connectivity audit) | — | Yes |
+| MEP modeling and connection (routing, fittings between runs, systems, fixtures, electrical, connectivity audit). Community can place individual ducts, pipes, conduit and cable trays. | — | Yes |
 | DWG / CAD to BIM and DWG revision updates | — | Yes |
 | Structural reinforcement (plan, apply, audit) | — | Yes |
 | IFC to BIM and verified IFC delivery (`horizun_deliver_ifc`) | — | Yes |

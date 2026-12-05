@@ -51,8 +51,8 @@ Pedidos como estos, escritos en tu cliente MCP con un modelo abierto en Revit:
 - Pro: «Corre un clash entre los vínculos mecánico y estructural y entrégame la lista en CSV».
 
 Antes del primer cambio, el agente debe decirte qué va a cambiar, en qué
-elementos y cómo vas a saber que quedó bien. Las escrituras corren primero como
-ensayo; nada se confirma hasta que el mismo pedido se reenvía con su token de
+elementos y cómo vas a saber que quedó bien. Las escrituras en el modelo corren primero
+como ensayo; nada se confirma hasta que el mismo pedido se reenvía con su token de
 confirmación.
 
 ## Instalar
@@ -78,8 +78,8 @@ permisos de administrador.
    Responde con la versión, el año de Revit y el documento activo.
 
 La **Pro** se instala desde Horizun Suite, incluida en el plan Pro de Horizun
-Hub, y reemplaza a la Community. La primera llamada de la Pro abre el navegador
-una vez para activar el computador. Ver [cómo se instala la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
+Hub, y reemplaza a la Community. La primera llamada después de instalarla (salvo
+`horizun_health`) abre el navegador una vez para activar el computador. Ver [cómo se instala la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
 
 En el primer arranque, Revit puede preguntar si carga el add-in. Elige
 **Always Load** (Cargar siempre) después de revisar la firma. A veces el
@@ -145,8 +145,8 @@ elige ese proveedor y no recibe copia.
 
 | Cuándo | A dónde | Qué se envía |
 |---|---|---|
-| Licencia de la Pro (solo Pro): al activar y luego más o menos cada 24 horas | horizunhub.com | El token de licencia, un identificador del equipo tomado de Windows (MachineGuid), el nombre del computador y el nombre del producto. Ningún dato del modelo. La Pro sigue funcionando hasta 72 horas sin conexión. |
-| `horizun_power_bi_push` | Microsoft Power BI | Las filas y el conjunto de datos que elegiste |
+| Licencia de la Pro (solo Pro): al activar y luego cuando se usa una herramienta Pro y la última revisión tiene 24 horas | horizunhub.com | El token de licencia, un identificador del equipo tomado de Windows (MachineGuid), el nombre del computador y el nombre del producto. Ningún dato del modelo. La Pro sigue funcionando hasta 72 horas sin conexión. |
+| `horizun_power_bi_push`, y `horizun_budget_compare` con salida a Power BI | Microsoft Power BI y Microsoft Entra ID (inicio de sesión) | Las filas y el conjunto de datos que elegiste |
 | `horizun_cde_cloud` | Autodesk Construction Cloud, o el servidor OpenCDE que configuraste | Consultas de los proyectos, carpetas y versiones de documentos que pediste leer; en incidencias de ACC, las que pediste crear o actualizar. Usa la credencial de Autodesk u OpenCDE configurada en este computador. |
 | `horizun_catalog_lookup` (búsqueda de clasificaciones) | buildingSMART bSDD | El texto de búsqueda y el diccionario o la clase que nombraste |
 | El arranque con PowerShell | GitHub | La descarga de la release y su suma de verificación |
@@ -160,6 +160,9 @@ Sincronizar con el central necesita un perfil más alto y la aprobación del due
 Los cambios sobre elementos existentes pueden llevar su `unique_id`, y la
 llamada completa se rechaza, sin escribir nada, si un elemento no es el que se
 ensayó.
+
+Una organización puede activar además un reenvío opcional a Application
+Insights en su propio Azure; viene apagado (ver la política de privacidad).
 
 Más detalle: [modelo de seguridad](docs/security-model.md) ·
 [política de privacidad](docs/PRIVACY.md) · [reportar una vulnerabilidad](SECURITY.md).
@@ -177,7 +180,7 @@ Más detalle: [modelo de seguridad](docs/security-model.md) ·
 | Exportación (PDF, DWG, IFC, NWC, FBX, imágenes, CSV de tablas) y revisión de PDF | Sí | Sí |
 | Contexto de proyecto ISO 19650 y contenedores de información | Sí | Sí |
 | Planes componibles, procedimientos y prompts, Python habilitado por el dueño | Sí | Sí |
-| Modelado y conexión MEP (trazado, uniones, sistemas, aparatos, eléctrico, auditoría de conectividad) | — | Sí |
+| Modelado y conexión MEP (trazado, uniones entre tramos, sistemas, aparatos, eléctrico, auditoría de conectividad). La Community puede colocar ductos, tuberías, conduit y bandejas sueltos. | — | Sí |
 | DWG / CAD a BIM y actualización por revisiones del DWG | — | Sí |
 | Refuerzo estructural (planear, aplicar, auditar) | — | Sí |
 | IFC a BIM y entrega IFC verificada (`horizun_deliver_ifc`) | — | Sí |
