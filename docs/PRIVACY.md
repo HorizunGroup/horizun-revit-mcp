@@ -28,6 +28,11 @@ requires it:
   user to Microsoft's Power BI API. Credentials are supplied in the local MCP
   server environment and are not accepted as tool arguments or stored by
   Horizun.
+- `horizun_cde_cloud` uploads the files, or creates and updates the issues,
+  that the user names to Autodesk Construction Cloud, as the user's own
+  signed-in Autodesk account.
+- `horizun_catalog_lookup` sends the search text and the dictionary or class
+  URI the user named to the buildingSMART Data Dictionary (bSDD) API.
 - `horizun_execute_python` runs code supplied by the user on the local Revit UI
   thread. Because that code may use Python networking libraries, its network
   behavior is determined by the explicit script, not by an automatic Horizun
@@ -39,6 +44,16 @@ requires it:
 
 All other bridge traffic uses local standard input/output and authenticated
 Windows named pipes.
+
+## Pro edition: licence check
+
+The Pro edition, distributed through Horizun Suite and not built from this
+repository, checks its licence with Horizun Hub (`horizunhub.com`). On
+activation and then about once every 24 hours it sends the licence token, a
+machine identifier derived from Windows (`MachineGuid`), the computer name and
+the product name. It sends no model data, prompts or file paths. The token and
+the last signed answer are stored locally with Windows DPAPI for the current
+user, and Pro keeps working for up to 72 hours without a connection.
 
 ## Optional organisation-operated Application Insights receipts
 
