@@ -24,10 +24,12 @@ requires it:
 
 - The one-command release installer downloads the installer and checksum from
   the project's public GitHub release.
-- `horizun_power_bi_push` sends only the rows and destination selected by the
-  user to Microsoft's Power BI API. Credentials are supplied in the local MCP
-  server environment and are not accepted as tool arguments or stored by
-  Horizun.
+- `horizun_power_bi_push`, and `horizun_budget_compare` when its Power BI
+  output is applied, send only the rows and destination selected by the user
+  to Microsoft's Power BI API; when a service principal is configured, the
+  server first signs in with Microsoft Entra ID (`login.microsoftonline.com`).
+  Credentials are supplied in the local MCP server environment and are not
+  accepted as tool arguments or stored by Horizun.
 - `horizun_cde_cloud` reads the projects, folders and document versions the
   user asks for from Autodesk Construction Cloud or a configured OpenCDE
   server, and creates or updates only the ACC issues the user names, as the
@@ -51,8 +53,8 @@ Windows named pipes.
 
 The Pro edition, distributed through Horizun Suite and not built from this
 repository, checks its licence with Horizun Hub (`horizunhub.com`). On
-activation, and then when a Pro tool is used and the last check is 24 hours
-old, it sends the licence token, a
+activation, and then on any tool call once the last check is 24 hours old or
+more, it sends the licence token, a
 machine identifier derived from Windows (`MachineGuid`), the computer name and
 the product name. It sends no model data, prompts or file paths. The token and
 the last signed answer are stored locally with Windows DPAPI for the current

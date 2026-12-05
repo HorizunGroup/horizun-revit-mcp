@@ -78,7 +78,7 @@ for administrator rights.
 
 **Pro** installs from Horizun Suite, included in the Pro plan of Horizun Hub,
 and replaces Community. The first tool call after installing it (other than
-`horizun_health`) opens your browser once to activate the computer. See [how Pro is installed](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
+health and the discovery tools) opens your browser once to activate the computer. See [how Pro is installed](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
 
 On the first Revit start, Revit may ask whether to load the add-in. Choose
 **Always Load** after checking the signature. The dialog sometimes opens on
@@ -140,12 +140,12 @@ quantities, images) goes to your MCP client, which sends it to the language
 model you chose under that provider's own terms. Horizun does not pick that
 provider and does not get a copy.
 
-**Network calls.** Only the Pro licence check runs on its own; everything else happens only when you call that tool:
+**Network calls.** Only the Pro licence check runs on its own; everything else happens only when you call that tool or run that script:
 
 | When | Goes to | What is sent |
 |---|---|---|
-| Pro licence check (Pro only): on activation, then when a Pro tool is used and the last check is 24 hours old | horizunhub.com | Licence token, a machine id derived from Windows (MachineGuid), the computer name and the product name. No model data. Pro keeps working for up to 72 hours without a connection. |
-| `horizun_power_bi_push`, and `horizun_budget_compare` with Power BI output | Microsoft Power BI and Microsoft Entra ID (sign-in) | The rows and the dataset you selected |
+| Pro licence check (Pro only): on activation, then on any tool call once the last check is 24 hours old or more | horizunhub.com | Licence token, a machine id derived from Windows (MachineGuid), the computer name and the product name. No model data. Pro keeps working for up to 72 hours without a connection. |
+| `horizun_power_bi_push`, and `horizun_budget_compare` with Power BI output | Microsoft Power BI, and Microsoft Entra ID when a service principal is configured | The rows and the dataset you selected |
 | `horizun_cde_cloud` | Autodesk Construction Cloud, or the OpenCDE server you configured | Requests for the projects, folders and document versions you asked to read; for ACC issues, the issues you asked to create or update. It uses the Autodesk or OpenCDE credential configured on this computer. |
 | `horizun_catalog_lookup` (classification search) | buildingSMART bSDD | The search text and the dictionary or class you named |
 | The PowerShell bootstrap | GitHub | Download of the release and its checksum |
@@ -178,7 +178,7 @@ More detail: [security model](docs/security-model.md) ·
 | Export (PDF, DWG, IFC, NWC, FBX, images, schedule CSV) and PDF QA | Yes | Yes |
 | ISO 19650 project context and information containers | Yes | Yes |
 | Composable plans, workflow procedures and prompts, owner-enabled Python | Yes | Yes |
-| MEP modeling and connection (routing, fittings between runs, systems, fixtures, electrical, connectivity audit). Community can place individual ducts, pipes, conduit and cable trays. | — | Yes |
+| MEP routing and connection (automatic routing, routing planner, connections and system types, fixtures, electrical, connectivity audit). Community can create individual ducts, pipes, conduit, cable trays, fittings between open connectors and named MEP systems. | — | Yes |
 | DWG / CAD to BIM and DWG revision updates | — | Yes |
 | Structural reinforcement (plan, apply, audit) | — | Yes |
 | IFC to BIM and verified IFC delivery (`horizun_deliver_ifc`) | — | Yes |
@@ -205,7 +205,7 @@ Earlier releases (3.0, 2.1 and before) are described in the [CHANGELOG](CHANGELO
 
 ## 101 real client tasks
 
-The same 101 client tasks and the same criterion in every version, measured in Revit 2025 and 2026. Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
+Horizun's own test: the same 101 tasks taken from client projects and the same criterion in every version, measured in Revit 2025 and 2026. Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
 
 ![How much can AI really do in Revit? Horizun MCP capability by area, Community vs Pro](docs/benchmarks/clientes/capacidad-por-area.png)
 
@@ -749,7 +749,7 @@ distinguishes historical design scoring from live execution evidence.
 
 ## Learn to direct it
 
-Horizun Hub teaches, in Spanish, how to direct AI agents in real construction and design work — and how to review what they deliver before you sign it. The course for this MCP is [Opera agentes en Revit](https://horizunhub.com/academia/revit-con-agentes/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp): short classes on real construction work, with a verifiable certificate.
+Horizun Hub teaches, in Spanish, how to direct AI agents in real construction and design work, and how to review what they deliver before you sign it. The course for this MCP is [Opera agentes en Revit](https://horizunhub.com/academia/revit-con-agentes/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp): short classes on real construction work, with a verifiable certificate.
 
 New to agents? Level 1 of [Opera agentes de IA desde cero](https://horizunhub.com/academia/agentes-ia-desde-cero/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) is free with an account.
 

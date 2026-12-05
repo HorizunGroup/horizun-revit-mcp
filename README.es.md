@@ -79,7 +79,7 @@ permisos de administrador.
 
 La **Pro** se instala desde Horizun Suite, incluida en el plan Pro de Horizun
 Hub, y reemplaza a la Community. La primera llamada después de instalarla (salvo
-`horizun_health`) abre el navegador una vez para activar el computador. Ver [cómo se instala la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
+health y las herramientas de descubrimiento) abre el navegador una vez para activar el computador. Ver [cómo se instala la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp).
 
 En el primer arranque, Revit puede preguntar si carga el add-in. Elige
 **Always Load** (Cargar siempre) después de revisar la firma. A veces el
@@ -141,12 +141,12 @@ elementos, nombres, cantidades, imágenes) llega a tu cliente MCP, que lo envía
 modelo de lenguaje que elegiste, con las condiciones de ese proveedor. Horizun no
 elige ese proveedor y no recibe copia.
 
-**Conexiones de red.** Solo la revisión de licencia de la Pro corre sola; lo demás ocurre únicamente cuando llamas esa herramienta:
+**Conexiones de red.** Solo la revisión de licencia de la Pro corre sola; lo demás ocurre únicamente cuando llamas esa herramienta o ejecutas ese script:
 
 | Cuándo | A dónde | Qué se envía |
 |---|---|---|
-| Licencia de la Pro (solo Pro): al activar y luego cuando se usa una herramienta Pro y la última revisión tiene 24 horas | horizunhub.com | El token de licencia, un identificador del equipo tomado de Windows (MachineGuid), el nombre del computador y el nombre del producto. Ningún dato del modelo. La Pro sigue funcionando hasta 72 horas sin conexión. |
-| `horizun_power_bi_push`, y `horizun_budget_compare` con salida a Power BI | Microsoft Power BI y Microsoft Entra ID (inicio de sesión) | Las filas y el conjunto de datos que elegiste |
+| Licencia de la Pro (solo Pro): al activar y luego en cualquier llamada a una herramienta cuando la última revisión tiene 24 horas o más | horizunhub.com | El token de licencia, un identificador del equipo tomado de Windows (MachineGuid), el nombre del computador y el nombre del producto. Ningún dato del modelo. La Pro sigue funcionando hasta 72 horas sin conexión. |
+| `horizun_power_bi_push`, y `horizun_budget_compare` con salida a Power BI | Microsoft Power BI, y Microsoft Entra ID cuando hay un service principal configurado | Las filas y el conjunto de datos que elegiste |
 | `horizun_cde_cloud` | Autodesk Construction Cloud, o el servidor OpenCDE que configuraste | Consultas de los proyectos, carpetas y versiones de documentos que pediste leer; en incidencias de ACC, las que pediste crear o actualizar. Usa la credencial de Autodesk u OpenCDE configurada en este computador. |
 | `horizun_catalog_lookup` (búsqueda de clasificaciones) | buildingSMART bSDD | El texto de búsqueda y el diccionario o la clase que nombraste |
 | El arranque con PowerShell | GitHub | La descarga de la release y su suma de verificación |
@@ -180,7 +180,7 @@ Más detalle: [modelo de seguridad](docs/security-model.md) ·
 | Exportación (PDF, DWG, IFC, NWC, FBX, imágenes, CSV de tablas) y revisión de PDF | Sí | Sí |
 | Contexto de proyecto ISO 19650 y contenedores de información | Sí | Sí |
 | Planes componibles, procedimientos y prompts, Python habilitado por el dueño | Sí | Sí |
-| Modelado y conexión MEP (trazado, uniones entre tramos, sistemas, aparatos, eléctrico, auditoría de conectividad). La Community puede colocar ductos, tuberías, conduit y bandejas sueltos. | — | Sí |
+| Trazado y conexión MEP (trazado automático, planificador de trazado, conexiones y tipos de sistema, aparatos, eléctrico, auditoría de conectividad). La Community puede crear conductos, tuberías, conduit y bandejas sueltos, uniones entre conectores abiertos y sistemas MEP con nombre. | — | Sí |
 | DWG / CAD a BIM y actualización por revisiones del DWG | — | Sí |
 | Refuerzo estructural (planear, aplicar, auditar) | — | Sí |
 | IFC a BIM y entrega IFC verificada (`horizun_deliver_ifc`) | — | Sí |
@@ -207,7 +207,7 @@ Las versiones anteriores (3.0, 2.1 y previas) están en el [CHANGELOG](CHANGELOG
 
 ## 101 tareas reales de clientes
 
-Mismas 101 tareas de clientes y mismo criterio en cada versión, medidas en Revit 2025 y 2026. La edición Pro 6.0.1 resuelve 99 de 101; la Community 6.0.0, gratuita y con menos herramientas, resuelve 49. Nube de puntos a modelo: 91 % de fidelidad en caras visibles (Pro), medido en Revit sobre una planta industrial real.
+Prueba propia de Horizun: mismas 101 tareas tomadas de proyectos de clientes y mismo criterio en cada versión, medidas en Revit 2025 y 2026. La edición Pro 6.0.1 resuelve 99 de 101; la Community 6.0.0, gratuita y con menos herramientas, resuelve 49. Nube de puntos a modelo: 91 % de fidelidad en caras visibles (Pro), medido en Revit sobre una planta industrial real.
 
 ![Evolución del MCP de Horizun en 101 tareas reales de Revit](docs/benchmarks/clientes/grafica-clientes-6.0.1.png)
 
