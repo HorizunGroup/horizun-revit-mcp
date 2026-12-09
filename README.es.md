@@ -1,5 +1,9 @@
 # Horizun Revit MCP: tu agente de IA trabajando dentro de Revit
 
+<a href="https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp-thumbnail"><img src="docs/course-thumbnail.jpg" width="720" alt="Curso gratis Horizun Revit MCP Pro: Advanced. Revit con la Casa Horizun y Claude informando la revisión de sus 19 láminas"></a>
+
+**Curso gratis, una hora (en inglés):** un agente de IA audita las láminas de un modelo de Revit, revisa interferencias entre vínculos y cuadra una cantidad contra una tabla, y en cada paso dice qué revisó. 17 lecciones cortas sobre la edición Pro, instalación incluida. No necesitas cuenta para verlo.
+
 **Servidor MCP para Revit 2023–2027.**
 
 **Hecho en Colombia 🇨🇴 por Horizun Group.**
@@ -54,6 +58,8 @@ Este MCP es una de varias herramientas para equipos de diseño y construcción q
 | [Horizun Connector](https://horizunhub.com/apps/horizun-connector/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Archivos de BIM 360 y Autodesk Construction Cloud, solo lectura, con tu propio usuario de Autodesk |
 | [Horizun Suite](https://horizunhub.com/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Una app de Windows que instala, actualiza y revisa los MCP Pro de esta tabla |
 | [Academia Horizun](https://horizunhub.com/academia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Cursos para dirigir agentes en este software |
+
+El curso [Horizun Revit MCP Pro: Advanced](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) es gratuito y en inglés: 17 lecciones cortas (60:01), desde instalar la edición Pro hasta el trabajo por lotes. Enseña la edición Pro, y algunas lecciones usan herramientas que no están en esta Community (ver [Community frente a Pro](#community-frente-a-pro)).
 
 ## Qué le puedes pedir
 
@@ -117,6 +123,8 @@ la [política de firma de código](CODE-SIGNING-POLICY.md) y la
 
 [Conecta Revit con Claude Desktop Free](https://www.youtube.com/watch?v=3kp-we7MIvk)
 muestra los pasos anteriores con el plan gratuito de Claude Desktop.
+
+Para la edición Pro, que se instala con la app Horizun Suite, mira la [Lección 0](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-0) (3:15) del curso gratuito *Horizun Revit MCP Pro: Advanced* (en inglés).
 
 ### Arranque opcional con PowerShell
 
