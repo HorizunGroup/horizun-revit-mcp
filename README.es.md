@@ -55,7 +55,7 @@ Este MCP es una de varias herramientas para equipos de diseño y construcción q
 | [Horizun Suite](https://horizunhub.com/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Una app de Windows que instala, actualiza y revisa los MCP Pro de esta tabla |
 | [Academia Horizun](https://horizunhub.com/academia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Cursos para dirigir agentes en este software |
 
-El curso [Horizun Revit MCP Pro: Advanced](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) es gratuito y en inglés: 17 lecciones cortas (59:47), desde instalar la edición Pro hasta el trabajo por lotes. Enseña la edición Pro, y algunas lecciones usan herramientas que no están en esta Community (ver [Community frente a Pro](#community-frente-a-pro)).
+El curso [Horizun Revit MCP Pro: Advanced](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) es gratuito y en inglés: 17 lecciones cortas (60:01), desde instalar la edición Pro hasta el trabajo por lotes. Enseña la edición Pro, y algunas lecciones usan herramientas que no están en esta Community (ver [Community frente a Pro](#community-frente-a-pro)).
 
 ## Qué le puedes pedir
 

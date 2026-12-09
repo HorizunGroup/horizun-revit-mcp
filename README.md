@@ -783,8 +783,8 @@ It teaches the **Pro edition**. Some lessons use Pro tools that are not in this 
 | Lesson | Title | Length |
 |---|---|---|
 | 0 | Setup: [Install from Horizun Suite](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-0) | 3:15 |
-| 1 | [Install Pro and Read the Signing Prompt](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-1) | 4:01 |
-| 2 | [Activate the Pro License](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-2) | 3:05 |
+| 1 | [Install Pro and Read the Signing Prompt](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-1) | 4:06 |
+| 2 | [Activate the Pro License](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-2) | 3:14 |
 | 3 | [Health Check and the First Verified Answer](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-3) | 3:14 |
 | 4 | [Write Requests That Can't Be Misread](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-4) | 3:07 |
 | 5 | [Rehearse, Approve, Apply, Read Back](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-5) | 3:36 |
@@ -799,7 +799,7 @@ It teaches the **Pro edition**. Some lessons use Pro tools that are not in this 
 | 14 | [Audit → Fix → Re-audit](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-14) | 4:45 |
 | 15 | [One Plan, Many Writes](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-15) | 4:17 |
 | 16 | [Batch-Read Closed Copies](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-16) | 3:30 |
-| | **Total** | **59:47** |
+| | **Total** | **60:01** |
 
 Built in Colombia 🇨🇴 and maintained by Horizun Group as part of
 [Horizun Hub](https://horizunhub.com/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp). The bridge is organisation-neutral;
