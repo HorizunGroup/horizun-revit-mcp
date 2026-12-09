@@ -64,6 +64,24 @@ Este MCP es una de varias herramientas para equipos de diseño y construcción q
 
 El curso [Horizun Revit MCP Pro: Advanced](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) es gratuito y en inglés: 17 lecciones cortas (60:01), desde instalar la edición Pro hasta el trabajo por lotes. Enseña la edición Pro, y algunas lecciones usan herramientas que no están en esta Community (ver [Community frente a Pro](#community-frente-a-pro)).
 
+### Cómo se conectan los MCP Pro
+
+Los MCP no se llaman entre sí: cada uno escribe o lee archivos con un formato definido, y el agente de tu
+cliente los lleva de uno a otro. Cada conexión de abajo existe en el código y está marcada como **probada en
+vivo** (corrida en las aplicaciones reales) o **declarada** (código y pruebas automáticas, sin correr aún en
+las aplicaciones).
+
+| Conexión | Herramientas | Estado |
+|---|---|---|
+| Choques de Navisworks → Revit → estado de vuelta a Navisworks | `navis_handoff` → `horizun_coordination import_navisworks`; `navisworks_status` → `navis_set_status` | Probada en vivo (Navisworks Manage 2026 + Revit 2026, sep-2026): Revit vuelve a detectar cada choque en su propio modelo antes de aceptarlo |
+| Vistas 3D de Revit listas para Navisworks | `horizun_coordination navisworks_readiness` / `prepare_navisworks` | Probada en vivo (misma corrida) |
+| Terreno de Civil 3D → Toposolid de Revit | `horizun_c3d_exchange export_revit` → `horizun_create_elements kind=toposolid` (LandXML) | Probada en vivo con un terreno de prueba pequeño (Revit 2025); falta un terreno real grande |
+| Cronograma de MS Project → 4D en Revit | `bim_sync schedule_to_model` → `horizun_link_schedule` (MSPDI, CSV, XER) | Declarada |
+| Cantidades de Revit → MS Project | `horizun_quantities` → `bim_link`, `schedule_generate` (código común) | Declarada |
+| MS Project → TimeLiner de Navisworks | `navis_4d_import_schedule` (MSPDI) | Declarada |
+| Revit, Navisworks, MS Project → Power BI | `horizun_power_bi_push`, `horizun_selection_exchange`, `navis_4d_export`, `project_export pbip_dataset`, `pbi_check_contract` | Declarada |
+| BCF de Navisworks, ACC, Solibri, BIMcollab → Revit | `horizun_coordination import` | Declarada |
+
 ## Qué le puedes pedir
 
 Pedidos como estos, escritos en tu cliente MCP con un modelo abierto en Revit:
