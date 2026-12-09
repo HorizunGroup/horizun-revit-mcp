@@ -15,6 +15,14 @@ on:
         description: Release version to publish, without the v (for example 6.0.0)
         required: true
         type: string
+      metadata_of:
+        description: >-
+          Metadata-only version. Name the released version whose code it carries (for example 6.0.0);
+          the extension is then read from release registry-<version>, must equal that release's extension
+          except for its version number, and no tag v<version> is needed
+        required: false
+        type: string
+        default: ''
       deprecate_older:
         description: After publishing, mark every OTHER version of this server as deprecated
         required: false
@@ -34,6 +42,7 @@ jobs:
     env:
       VERSION: ${{ inputs.version }}
       DEPRECATE_OLDER: ${{ inputs.deprecate_older }}
+      METADATA_OF: ${{ inputs.metadata_of }}
     steps:
       - name: Accept only a stable version number
         shell: bash
@@ -42,10 +51,13 @@ jobs:
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::version must look like 6.0.0"; exit 1
           fi
+          if [ -n "$METADATA_OF" ] && ! [[ "$METADATA_OF" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::metadata_of must look like 6.0.0"; exit 1
+          fi
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: refs/tags/v${{ inputs.version }}
+          ref: ${{ inputs.metadata_of == '' && format('refs/tags/v{0}', inputs.version) || github.sha }}
           persist-credentials: false
 
       - name: Download the release's own extension
@@ -55,9 +67,58 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p registry-package
-          gh release download "v$VERSION" -R "$GITHUB_REPOSITORY" -p "horizun-revit-$VERSION.mcpb" -D registry-package
+          if [ -z "$METADATA_OF" ]; then
+            gh release download "v$VERSION" -R "$GITHUB_REPOSITORY" -p "horizun-revit-$VERSION.mcpb" -D registry-package
+          else
+            gh release download "registry-$VERSION" -R "$GITHUB_REPOSITORY" -p "horizun-revit-$VERSION.mcpb" -D registry-package
+            mkdir -p original
+            gh release download "v$METADATA_OF" -R "$GITHUB_REPOSITORY" -p "horizun-revit-$METADATA_OF.mcpb" -D original
+          fi
+
+      - name: Metadata-only - the extension equals the original except its version number
+        if: ${{ inputs.metadata_of != '' }}
+        shell: python
+        run: |
+          import json, os, zipfile
+          v, o = os.environ["VERSION"], os.environ["METADATA_OF"]
+          new = zipfile.ZipFile(f"registry-package/horizun-revit-{v}.mcpb")
+          old = zipfile.ZipFile(f"original/horizun-revit-{o}.mcpb")
+          assert sorted(new.namelist()) == sorted(old.namelist()), "entries differ"
+          for n in old.namelist():
+              if n == "manifest.json":
+                  a, b = json.loads(old.read(n)), json.loads(new.read(n))
+                  assert b["version"] == v, "manifest version is not " + v
+                  b["version"] = a["version"]
+                  assert a == b, "manifest differs beyond its version"
+              else:
+                  assert old.read(n) == new.read(n), n + " differs"
+          print(f"extension {v} = extension {o} except its version number")
+
+      - name: Metadata-only - write server.json
+        if: ${{ inputs.metadata_of != '' }}
+        shell: pwsh
+        run: |
+          $pkg = "registry-package/horizun-revit-$env:VERSION.mcpb"
+          $meta = [ordered]@{
+            '$schema' = 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json'
+            name = 'io.github.HorizunGroup/horizun-revit-mcp'
+            title = 'Horizun Revit MCP'
+            description = 'Revit 2023-2027 MCP. Pro: 152 tools, 700 ops. Ecosystem: Navisworks, Civil 3D, Project, Power BI.'
+            version = $env:VERSION
+            repository = [ordered]@{ url = 'https://github.com/HorizunGroup/horizun-revit-mcp'; source = 'github' }
+            websiteUrl = 'https://horizunhub.com/en/pricing/?utm_source=mcp-registry&utm_medium=directory&utm_campaign=horizun-revit-mcp'
+            packages = @([ordered]@{
+              registryType = 'mcpb'
+              identifier = "https://github.com/HorizunGroup/horizun-revit-mcp/releases/download/registry-$env:VERSION/horizun-revit-$env:VERSION.mcpb"
+              fileSha256 = (Get-FileHash -LiteralPath $pkg -Algorithm SHA256).Hash.ToLowerInvariant()
+              transport = [ordered]@{ type = 'stdio' }
+            })
+          }
+          [IO.File]::WriteAllText((Join-Path (Get-Location) 'registry-package/server.json'), (($meta | ConvertTo-Json -Depth 8) + "`n"), (New-Object Text.UTF8Encoding($false)))
+          Get-Content registry-package/server.json
 
       - name: Build server.json from the tag's generator and the downloaded extension
+        if: ${{ inputs.metadata_of == '' }}
         shell: pwsh
         run: |
           pwsh scripts/generate-mcp-manifest.ps1 -OutFile registry-package/server.json -PackagePath "registry-package/horizun-revit-$env:VERSION.mcpb" -RequirePackage
