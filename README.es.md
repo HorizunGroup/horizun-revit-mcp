@@ -1,5 +1,7 @@
 # Horizun Revit MCP: tu agente de IA trabajando dentro de Revit
 
+**Servidor MCP para Revit 2023–2027.**
+
 **Hecho en Colombia 🇨🇴 por Horizun Group.**
 
 Horizun Revit MCP conecta un agente de IA (Claude, Codex, ChatGPT o cualquier
@@ -26,16 +28,32 @@ En la prueba propia de Horizun con 101 tareas tomadas de proyectos de clientes
 
 **[English](README.md)** · **Español**
 
-[![ci](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/ci.yml?branch=main&label=ci&logo=githubactions&logoColor=white)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/ci.yml) [![codeql](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/codeql.yml?branch=main&label=codeql&logo=github)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/codeql.yml) [![release](https://img.shields.io/github/v/release/HorizunGroup/horizun-revit-mcp?label=release&color=0696D7)](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest) [![Revit 2023–2027](https://img.shields.io/badge/Revit-2023%E2%80%932027-0696D7)](#requisitos) [![MCP registry](https://img.shields.io/badge/MCP%20registry-io.github.HorizunGroup%2Fhorizun--revit--mcp-6E56CF)](https://registry.modelcontextprotocol.io/) [![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/HorizunGroup/horizun-revit-mcp?label=GitHub%20stars)](https://github.com/HorizunGroup/horizun-revit-mcp/stargazers)
+[![ci](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/ci.yml?branch=main&label=ci&logo=githubactions&logoColor=white)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/ci.yml) [![codeql](https://img.shields.io/github/actions/workflow/status/HorizunGroup/horizun-revit-mcp/codeql.yml?branch=main&label=codeql&logo=github)](https://github.com/HorizunGroup/horizun-revit-mcp/actions/workflows/codeql.yml) [![release](https://img.shields.io/github/v/release/HorizunGroup/horizun-revit-mcp?label=release&color=0696D7)](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest) [![Revit 2023–2027](https://img.shields.io/badge/Revit-2023%E2%80%932027-0696D7)](#requisitos) [![MCP registry](https://img.shields.io/badge/MCP%20registry-io.github.HorizunGroup%2Fhorizun--revit--mcp-6E56CF)](https://registry.modelcontextprotocol.io/) [![HorizunGroup/horizun-revit-mcp MCP server](https://glama.ai/mcp/servers/HorizunGroup/horizun-revit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/HorizunGroup/horizun-revit-mcp) [![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/HorizunGroup/horizun-revit-mcp?label=GitHub%20stars)](https://github.com/HorizunGroup/horizun-revit-mcp/stargazers)
 
 **[Descargar la Community](https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest)** ·
 **[Ver la demostración](https://www.youtube.com/watch?v=tlFs5p3EM4M)** ·
+[Ecosistema Horizun](#ecosistema-horizun) ·
 [Instalar en tres pasos](#instalar) ·
 [Qué le puedes pedir](#qué-le-puedes-pedir) ·
 [Requisitos](#requisitos) ·
 [Seguridad y privacidad](#seguridad-y-privacidad) ·
 [Community frente a Pro](#community-frente-a-pro) ·
 [Todas las herramientas](#catálogo-completo-de-herramientas)
+
+## Ecosistema Horizun
+
+Este MCP es una de varias herramientas para equipos de diseño y construcción que trabajan con agentes de IA. Los MCP corren en tu propio computador con Windows, junto al software de escritorio que ya usas, y Horizun Suite instala y actualiza las ediciones Pro desde una sola app. Horizun Connector trabaja con tu cuenta de Autodesk en la nube y no instala nada.
+
+| Producto | Qué conecta |
+|---|---|
+| **Horizun Revit MCP** (este repositorio) · [Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Autodesk Revit 2023–2027 |
+| [NavisCoord Pro](https://horizunhub.com/apps/naviscoord-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Autodesk Navisworks: revisión de interferencias, causas raíz e informes |
+| [Horizun Civil 3D MCP Pro](https://horizunhub.com/apps/horizun-civil3d-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Autodesk Civil 3D: superficies, corredores, redes de tuberías |
+| [Horizun Power BI MCP Pro](https://horizunhub.com/apps/horizun-pbi-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Modelos e informes de Power BI Desktop |
+| [Horizun MS Project MCP Pro](https://horizunhub.com/apps/horizun-msproject-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Cronogramas de Microsoft Project |
+| [Horizun Connector](https://horizunhub.com/apps/horizun-connector/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Archivos de BIM 360 y Autodesk Construction Cloud, solo lectura, con tu propio usuario de Autodesk |
+| [Horizun Suite](https://horizunhub.com/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Una app de Windows que instala, actualiza y revisa los MCP Pro de esta tabla |
+| [Academia Horizun](https://horizunhub.com/academia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Cursos para dirigir agentes en este software |
 
 ## Qué le puedes pedir
 
