@@ -26,8 +26,11 @@ There are two editions:
   · [Pro product page](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)
 
 In Horizun's own test of 101 tasks taken from client projects (the same tasks
-and pass criterion for every version, in Revit 2025 and 2026), Pro 6.0.1
+and pass criterion for every version, in Revit 2025 and 2026, November 2026), Pro 6.0.1
 completed 99 and Community 6.0.0 completed 49 ([details](#101-real-client-tasks)).
+The current Pro (6.0.6) has 152 tools, is signed by HORIZUN GROUP S.A.S. and, in Horizun's
+internal test of 30 tasks in Revit 2025 graded by a reviewer separate from the agent
+(December 2026), passed 29 with 1 justified question and 0 failures.
 
 **English** · **[Español](README.es.md)**
 
@@ -229,7 +232,7 @@ Earlier releases (3.0, 2.1 and before) are described in the [CHANGELOG](CHANGELO
 
 ## 101 real client tasks
 
-Horizun's own test: the same 101 tasks taken from client projects and the same criterion in every version, measured in Revit 2025 and 2026. Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
+Horizun's own test: the same 101 tasks taken from client projects and the same criterion in every version, measured in Revit 2025 and 2026 (November 2026). Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
 
 ![How much can AI really do in Revit? Horizun MCP capability by area, Community vs Pro](docs/benchmarks/clientes/capacidad-por-area.png)
 
@@ -243,7 +246,7 @@ Horizun's own test: the same 101 tasks taken from client projects and the same c
 | New model content | 37 element kinds in typed batches; structural planning | [Architecture creation](docs/ARCHITECTURE-CREATION.md) |
 | Drawings and deliverables | 24 view/sheet actions, 10 annotation actions, native schedules and sheet layout | [Planimetry production](docs/PLANIMETRY-PRODUCTION.md) |
 | Export targets | PDF, DWG, DGN, DWFx, IFC, NWC, FBX, gbXML, COBie, RFA families, images and schedule CSV | `horizun_export` |
-| Release evidence | Live release-gate reports per Revit year (latest published set: **v1.3.3**) | [Published reports](#tested-in-revit-published-release-evidence) |
+| Release evidence | Live release-gate reports per Revit year (historical set: **v1.3.3**; current Pro evidence on [horizunhub.com](https://horizunhub.com/en/revit-mcp-pro/)) | [Published reports](#tested-in-revit-published-release-evidence) |
 | Installation | Windows Setup with runtime included; no Git, Visual Studio or .NET SDK for end users | [Client-specific final steps](docs/CLIENTS.md) |
 
 Counts describe the complete Community surface. The active permission profile and
@@ -624,7 +627,7 @@ for client-generated Python, including the standard library, preflight and
 structured script evidence. The Python ON/OFF grant persists until revoked.
 Python results remain self-reported with `host_verified: false`.
 
-The following profiles were measured against the same **1.3.3** server binary
+The following profiles were measured against the **1.3.3** server binary (historical; current counts are in the table above)
 in isolated settings directories using actual MCP `tools/list` calls:
 
 | Profile and packs | Tools announced | Why |
@@ -655,6 +658,11 @@ queue; queued work can be cancelled before execution. Long operations expose a
 persistent job ID and readable status. [Architecture](docs/ARCHITECTURE.md).
 
 ## Tested in Revit: published release evidence
+
+The set below is **historical** (v1.3.3). Current evidence is the 101-task test above
+(Pro 6.0.1 and Community 6.0.0, November 2026) and the internal test of Pro 6.0.6 (December 2026).
+Per-version results of the current Pro, failures included, will be published on
+[horizunhub.com](https://horizunhub.com/en/revit-mcp-pro/).
 
 **v1.3.3**, published on **2026-09-15**, includes live release-gate reports for
 the installed server and all five supported Revit years. The reports total
