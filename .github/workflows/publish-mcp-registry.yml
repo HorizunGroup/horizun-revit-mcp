@@ -15,6 +15,11 @@ on:
         description: Release version to publish, without the v (for example 6.0.0)
         required: true
         type: string
+      deprecate_older:
+        description: After publishing, mark every OTHER version of this server as deprecated
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,6 +33,7 @@ jobs:
       id-token: write
     env:
       VERSION: ${{ inputs.version }}
+      DEPRECATE_OLDER: ${{ inputs.deprecate_older }}
     steps:
       - name: Accept only a stable version number
         shell: bash
@@ -92,3 +98,19 @@ jobs:
             sleep 10
           done
           echo "::error::the registry does not list $VERSION yet"; exit 1
+
+      - name: Mark every other version deprecated (only when asked)
+        if: ${{ inputs.deprecate_older }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          name='io.github.HorizunGroup/horizun-revit-mcp'
+          msg="Superseded by $VERSION. The current edition is Horizun Revit MCP Pro: https://horizunhub.com/en/revit-mcp-pro/"
+          versions=$(curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=$name&limit=100"             | jq -r --arg n "$name" --arg v "$VERSION" '.servers[] | select(.server.name==$n and .server.version!=$v) | .server.version')
+          for old in $versions; do
+            echo "deprecating $old"
+            ./mcp-publisher status --status deprecated --message "$msg" "$name" "$old"
+          done
+          left=$(curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=$name&limit=100"             | jq -r --arg n "$name" '[.servers[] | select(.server.name==$n) | select((._meta["io.modelcontextprotocol.registry/official"].status // "active")=="active") | .server.version] | join(",")')
+          echo "active now: $left"
+          if [ "$left" != "$VERSION" ]; then echo "::error::active versions are '$left', expected only $VERSION"; exit 1; fi
