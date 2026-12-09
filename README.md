@@ -1,5 +1,9 @@
 # Horizun Revit MCP: let your AI agent work inside Revit
 
+<a href="https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp-thumbnail"><img src="docs/course-thumbnail.jpg" width="720" alt="Free course Horizun Revit MCP Pro: Advanced. Revit with the Horizun House and Claude reporting an audit of its 19 sheets"></a>
+
+**Free course, 60 minutes:** watch an AI agent audit the sheets of a Revit model, check clashes across links and reconcile a quantity against a schedule, and say each time what it checked. 17 short lessons on the Pro edition, setup included. No account needed to watch.
+
 **Revit MCP server for Revit 2023–2027.**
 
 **Made in Colombia 🇨🇴 by Horizun Group.**
