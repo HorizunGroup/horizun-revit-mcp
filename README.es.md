@@ -27,8 +27,11 @@ Hay dos ediciones:
   · [Página de la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)
 
 En la prueba propia de Horizun con 101 tareas tomadas de proyectos de clientes
-(mismas tareas y mismo criterio en cada versión, en Revit 2025 y 2026), la Pro
+(mismas tareas y mismo criterio en cada versión, en Revit 2025 y 2026, noviembre de 2026), la Pro
 6.0.1 completó 99 y la Community 6.0.0 completó 49 ([detalle](#101-tareas-reales-de-clientes)).
+La Pro vigente (6.0.6) tiene 152 herramientas, está firmada por HORIZUN GROUP S.A.S. y, en la
+prueba interna de Horizun con 30 encargos en Revit 2025, calificada por un revisor distinto del
+agente (diciembre de 2026), aprobó 29, con 1 pregunta justificada y 0 fallos.
 
 **[English](README.md)** · **Español**
 
@@ -60,6 +63,24 @@ Este MCP es una de varias herramientas para equipos de diseño y construcción q
 | [Academia Horizun](https://horizunhub.com/academia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Cursos para dirigir agentes en este software |
 
 El curso [Horizun Revit MCP Pro: Advanced](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) es gratuito y en inglés: 17 lecciones cortas (60:01), desde instalar la edición Pro hasta el trabajo por lotes. Enseña la edición Pro, y algunas lecciones usan herramientas que no están en esta Community (ver [Community frente a Pro](#community-frente-a-pro)).
+
+### Cómo se conectan los MCP Pro
+
+Los MCP no se llaman entre sí: cada uno escribe o lee archivos con un formato definido, y el agente de tu
+cliente los lleva de uno a otro. Cada conexión de abajo existe en el código y está marcada como **probada en
+vivo** (corrida en las aplicaciones reales) o **declarada** (código y pruebas automáticas, sin correr aún en
+las aplicaciones).
+
+| Conexión | Herramientas | Estado |
+|---|---|---|
+| Choques de Navisworks → Revit → estado de vuelta a Navisworks | `navis_handoff` → `horizun_coordination import_navisworks`; `navisworks_status` → `navis_set_status` | Probada en vivo (Navisworks Manage 2026 + Revit 2026, sep-2026): Revit vuelve a detectar cada choque en su propio modelo antes de aceptarlo |
+| Vistas 3D de Revit listas para Navisworks | `horizun_coordination navisworks_readiness` / `prepare_navisworks` | Probada en vivo (misma corrida) |
+| Terreno de Civil 3D → Toposolid de Revit | `horizun_c3d_exchange export_revit` → `horizun_create_elements kind=toposolid` (LandXML) | Probada en vivo con un terreno de prueba pequeño (Revit 2025); falta un terreno real grande |
+| Cronograma de MS Project → 4D en Revit | `bim_sync schedule_to_model` → `horizun_link_schedule` (MSPDI, CSV, XER) | Declarada |
+| Cantidades de Revit → MS Project | `horizun_quantities` → `bim_link`, `schedule_generate` (código común) | Declarada |
+| MS Project → TimeLiner de Navisworks | `navis_4d_import_schedule` (MSPDI) | Declarada |
+| Revit, Navisworks, MS Project → Power BI | `horizun_power_bi_push`, `horizun_selection_exchange`, `navis_4d_export`, `project_export pbip_dataset`, `pbi_check_contract` | Declarada |
+| BCF de Navisworks, ACC, Solibri, BIMcollab → Revit | `horizun_coordination import` | Declarada |
 
 ## Qué le puedes pedir
 
@@ -233,7 +254,7 @@ Las versiones anteriores (3.0, 2.1 y previas) están en el [CHANGELOG](CHANGELOG
 
 ## 101 tareas reales de clientes
 
-Prueba propia de Horizun: mismas 101 tareas tomadas de proyectos de clientes y mismo criterio en cada versión, medidas en Revit 2025 y 2026. La edición Pro 6.0.1 resuelve 99 de 101; la Community 6.0.0, gratuita y con menos herramientas, resuelve 49. Nube de puntos a modelo: 91 % de fidelidad en caras visibles (Pro), medido en Revit sobre una planta industrial real.
+Prueba propia de Horizun: mismas 101 tareas tomadas de proyectos de clientes y mismo criterio en cada versión, medidas en Revit 2025 y 2026 (noviembre de 2026). La edición Pro 6.0.1 resuelve 99 de 101; la Community 6.0.0, gratuita y con menos herramientas, resuelve 49. Nube de puntos a modelo: 91 % de fidelidad en caras visibles (Pro), medido en Revit sobre una planta industrial real.
 
 ![Evolución del MCP de Horizun en 101 tareas reales de Revit](docs/benchmarks/clientes/grafica-clientes-6.0.1.png)
 
@@ -247,7 +268,7 @@ Prueba propia de Horizun: mismas 101 tareas tomadas de proyectos de clientes y m
 | Contenido nuevo | 37 clases de elementos en lotes tipados; planificación estructural | [Creación de arquitectura](docs/ARCHITECTURE-CREATION.md) |
 | Planos y entregables | 24 acciones de vistas/láminas, 10 acciones de anotación, tablas nativas y distribución de láminas | [Producción de planos](docs/PLANIMETRY-PRODUCTION.md) |
 | Formatos de exportación | PDF, DWG, DGN, DWFx, IFC, NWC, FBX, gbXML, COBie, familias RFA, imágenes y CSV de tablas | `horizun_export` |
-| Evidencia de versiones | Informes de la validación en vivo por año de Revit (último conjunto publicado: **v1.3.3**) | [Informes publicados](#probado-en-revit-evidencia-publicada) |
+| Evidencia de versiones | Informes de la validación en vivo por año de Revit (conjunto histórico: **v1.3.3**; evidencia vigente de la Pro en [horizunhub.com](https://horizunhub.com/apps/horizun-revit-mcp-pro/)) | [Informes publicados](#probado-en-revit-evidencia-publicada) |
 | Instalación | Setup de Windows con runtime incluido; sin Git, Visual Studio ni SDK de .NET para el usuario | [Pasos finales por cliente](docs/CLIENTS.md) |
 
 Los recuentos describen la superficie completa de Community. El perfil de
@@ -636,7 +657,7 @@ incluida la biblioteca estándar, preflight y evidencia estructurada del script.
 La concesión Python ON/OFF persiste hasta revocarla. Los resultados Python son
 autorreportados y mantienen `host_verified: false`.
 
-Estos perfiles se midieron contra el mismo binario **1.3.3**, con configuraciones
+Estos perfiles se midieron contra el binario **1.3.3** (histórico; las cifras vigentes están en la tabla de arriba), con configuraciones
 aisladas y llamadas MCP reales a `tools/list`:
 
 | Perfil y paquetes | Herramientas anunciadas | Motivo |
@@ -669,6 +690,11 @@ ejecutarse. Las operaciones largas exponen un ID persistente y estado consultabl
 [Arquitectura](docs/ARCHITECTURE.md).
 
 ## Probado en Revit: evidencia publicada
+
+El conjunto de abajo es **histórico** (v1.3.3). La evidencia vigente es la prueba de 101 tareas de arriba
+(Pro 6.0.1 y Community 6.0.0, noviembre de 2026) y la prueba interna de la Pro 6.0.6 (diciembre de 2026).
+Los resultados por versión de la Pro vigente, con sus fallos, se publicarán en
+[horizunhub.com](https://horizunhub.com/apps/horizun-revit-mcp-pro/).
 
 **v1.3.3**, publicada el **2026-09-15**, incluye informes de la validación de
 release sobre el servidor instalado y los cinco años de Revit soportados.

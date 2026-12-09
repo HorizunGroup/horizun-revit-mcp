@@ -26,8 +26,11 @@ There are two editions:
   · [Pro product page](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)
 
 In Horizun's own test of 101 tasks taken from client projects (the same tasks
-and pass criterion for every version, in Revit 2025 and 2026), Pro 6.0.1
+and pass criterion for every version, in Revit 2025 and 2026, November 2026), Pro 6.0.1
 completed 99 and Community 6.0.0 completed 49 ([details](#101-real-client-tasks)).
+The current Pro (6.0.6) has 152 tools, is signed by HORIZUN GROUP S.A.S. and, in Horizun's
+internal test of 30 tasks in Revit 2025 graded by a reviewer separate from the agent
+(December 2026), passed 29 with 1 justified question and 0 failures.
 
 **English** · **[Español](README.es.md)**
 
@@ -57,6 +60,23 @@ This MCP is one piece of a set of tools for AEC teams that work with AI agents. 
 | [Horizun Connector](https://horizunhub.com/en/apps/horizun-connector/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | BIM 360 and Autodesk Construction Cloud files, read-only, with your own Autodesk user |
 | [Horizun Suite](https://horizunhub.com/en/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | One Windows app that installs, updates and checks the Pro MCPs above |
 | [Horizun Academy](https://horizunhub.com/en/academy/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Courses on directing agents in this software. [Horizun Revit MCP Pro: Advanced](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) is free and in English |
+
+### How the Pro MCPs connect
+
+The MCPs do not call each other: each one writes or reads files in a defined format, and the agent in your
+client carries them from one to the next. Each connection below exists in code and is marked **tested live**
+(run in the real applications) or **declared** (code and automated tests, not yet run in the applications).
+
+| Connection | Tools | Status |
+|---|---|---|
+| Navisworks clashes → Revit → status back to Navisworks | `navis_handoff` → `horizun_coordination import_navisworks`; `navisworks_status` → `navis_set_status` | Tested live (Navisworks Manage 2026 + Revit 2026, Sep 2026): Revit re-detects each clash in its own model before accepting it |
+| Revit 3D views ready for Navisworks | `horizun_coordination navisworks_readiness` / `prepare_navisworks` | Tested live (same run) |
+| Civil 3D terrain → Revit Toposolid | `horizun_c3d_exchange export_revit` → `horizun_create_elements kind=toposolid` (LandXML) | Tested live on a small test terrain (Revit 2025); not yet on a large real terrain |
+| MS Project schedule → Revit 4D | `bim_sync schedule_to_model` → `horizun_link_schedule` (MSPDI, CSV, XER) | Declared |
+| Revit quantities → MS Project | `horizun_quantities` → `bim_link`, `schedule_generate` (shared code) | Declared |
+| MS Project → Navisworks TimeLiner | `navis_4d_import_schedule` (MSPDI) | Declared |
+| Revit, Navisworks, MS Project → Power BI | `horizun_power_bi_push`, `horizun_selection_exchange`, `navis_4d_export`, `project_export pbip_dataset`, `pbi_check_contract` | Declared |
+| BCF from Navisworks, ACC, Solibri, BIMcollab → Revit | `horizun_coordination import` | Declared |
 
 ## What you can ask
 
@@ -229,7 +249,7 @@ Earlier releases (3.0, 2.1 and before) are described in the [CHANGELOG](CHANGELO
 
 ## 101 real client tasks
 
-Horizun's own test: the same 101 tasks taken from client projects and the same criterion in every version, measured in Revit 2025 and 2026. Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
+Horizun's own test: the same 101 tasks taken from client projects and the same criterion in every version, measured in Revit 2025 and 2026 (November 2026). Pro 6.0.1 completes 99 of 101; the free Community 6.0.0, with fewer tools, completes 49. Point cloud to model: 91 % fidelity on visible faces (Pro), measured in Revit on a real industrial plant.
 
 ![How much can AI really do in Revit? Horizun MCP capability by area, Community vs Pro](docs/benchmarks/clientes/capacidad-por-area.png)
 
@@ -243,7 +263,7 @@ Horizun's own test: the same 101 tasks taken from client projects and the same c
 | New model content | 37 element kinds in typed batches; structural planning | [Architecture creation](docs/ARCHITECTURE-CREATION.md) |
 | Drawings and deliverables | 24 view/sheet actions, 10 annotation actions, native schedules and sheet layout | [Planimetry production](docs/PLANIMETRY-PRODUCTION.md) |
 | Export targets | PDF, DWG, DGN, DWFx, IFC, NWC, FBX, gbXML, COBie, RFA families, images and schedule CSV | `horizun_export` |
-| Release evidence | Live release-gate reports per Revit year (latest published set: **v1.3.3**) | [Published reports](#tested-in-revit-published-release-evidence) |
+| Release evidence | Live release-gate reports per Revit year (historical set: **v1.3.3**; current Pro evidence on [horizunhub.com](https://horizunhub.com/en/revit-mcp-pro/)) | [Published reports](#tested-in-revit-published-release-evidence) |
 | Installation | Windows Setup with runtime included; no Git, Visual Studio or .NET SDK for end users | [Client-specific final steps](docs/CLIENTS.md) |
 
 Counts describe the complete Community surface. The active permission profile and
@@ -624,7 +644,7 @@ for client-generated Python, including the standard library, preflight and
 structured script evidence. The Python ON/OFF grant persists until revoked.
 Python results remain self-reported with `host_verified: false`.
 
-The following profiles were measured against the same **1.3.3** server binary
+The following profiles were measured against the **1.3.3** server binary (historical; current counts are in the table above)
 in isolated settings directories using actual MCP `tools/list` calls:
 
 | Profile and packs | Tools announced | Why |
@@ -655,6 +675,11 @@ queue; queued work can be cancelled before execution. Long operations expose a
 persistent job ID and readable status. [Architecture](docs/ARCHITECTURE.md).
 
 ## Tested in Revit: published release evidence
+
+The set below is **historical** (v1.3.3). Current evidence is the 101-task test above
+(Pro 6.0.1 and Community 6.0.0, November 2026) and the internal test of Pro 6.0.6 (December 2026).
+Per-version results of the current Pro, failures included, will be published on
+[horizunhub.com](https://horizunhub.com/en/revit-mcp-pro/).
 
 **v1.3.3**, published on **2026-09-15**, includes live release-gate reports for
 the installed server and all five supported Revit years. The reports total
