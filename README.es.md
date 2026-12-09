@@ -55,6 +55,8 @@ Este MCP es una de varias herramientas para equipos de diseño y construcción q
 | [Horizun Suite](https://horizunhub.com/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Una app de Windows que instala, actualiza y revisa los MCP Pro de esta tabla |
 | [Academia Horizun](https://horizunhub.com/academia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | Cursos para dirigir agentes en este software |
 
+El curso [Horizun Revit MCP Pro: Advanced](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) es gratuito y en inglés: 17 lecciones cortas (59:47), desde instalar la edición Pro hasta el trabajo por lotes. Enseña la edición Pro, y algunas lecciones usan herramientas que no están en esta Community (ver [Community frente a Pro](#community-frente-a-pro)).
+
 ## Qué le puedes pedir
 
 Pedidos como estos, escritos en tu cliente MCP con un modelo abierto en Revit:
@@ -117,6 +119,8 @@ la [política de firma de código](CODE-SIGNING-POLICY.md) y la
 
 [Conecta Revit con Claude Desktop Free](https://www.youtube.com/watch?v=3kp-we7MIvk)
 muestra los pasos anteriores con el plan gratuito de Claude Desktop.
+
+Para la edición Pro, que se instala con la app Horizun Suite, mira la [Lección 0](https://horizunhub.com/en/academy/revit-mcp-pro-advanced/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#lesson-0) (3:15) del curso gratuito *Horizun Revit MCP Pro: Advanced* (en inglés).
 
 ### Arranque opcional con PowerShell
 
