@@ -19,9 +19,9 @@ Hay dos ediciones:
 
 - **Community 6.0.0** (este repositorio): gratuita y de código abierto
   (Apache-2.0). 110 herramientas para arquitectura y estructura, planos y
-  láminas, auditorías, cantidades, Excel, Power BI y exportación. Es la última
-  versión Community.
-- **Pro** (plan anual de pago): todo lo de Community más 41 herramientas de MEP, DWG e IFC a BIM,
+  láminas, auditorías, cantidades, Excel, Power BI y exportación. La Community
+  6.0.0 es la edición gratuita estable y sigue disponible bajo Apache-2.0.
+- **Pro** (plan anual de pago): todo lo de Community más herramientas de MEP, DWG e IFC a BIM,
   refuerzo, nubes de puntos, familias y coordinación. Las versiones nuevas
   salen solo en Pro. **[Planes y precios de Pro](https://horizunhub.com/precios/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)**
   · [Página de la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)
@@ -235,7 +235,7 @@ Más detalle: [modelo de seguridad](docs/security-model.md) ·
 | Autoría y edición de familias (crear, recargar, aplicar, consultar su interior) | — | Sí |
 | Coordinación: vínculos RVT, detección y resolución de interferencias, vistas de coordinación, chequeo de federación, copia entre documentos | — | Sí |
 
-Las 41 herramientas Pro no están en este repositorio: su código y su documentación
+Las herramientas exclusivas de la Pro no están en este repositorio: su código y su documentación
 se retiraron del árbol, y el contrato de Community no las anuncia.
 
 ## Novedades de la 6.0 Community
