@@ -4,6 +4,8 @@
 
 **Curso gratis, una hora (en inglés):** un agente de IA audita las láminas de un modelo de Revit, revisa interferencias entre vínculos y cuadra una cantidad contra una tabla, y en cada paso dice qué revisó. 17 lecciones cortas sobre la edición Pro, instalación incluida. No necesitas cuenta para verlo.
 
+**Curso en español:** [Opera agentes en Revit](https://horizunhub.com/academia/revit-con-agentes/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp): clases cortas sobre trabajo real de construcción, con certificado verificable. ¿Nuevo con agentes? El nivel 1 de [Opera agentes de IA desde cero](https://horizunhub.com/academia/agentes-ia-desde-cero/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) es gratis con una cuenta.
+
 **Servidor MCP para Revit 2023–2027.**
 
 **Hecho en Colombia 🇨🇴 por Horizun Group.**
