@@ -755,7 +755,7 @@ end;
 
 function ManifestEditionValue(const Raw: AnsiString): String;
 var
-  At, Colon, QOpen, QClose: Integer;
+  At, Colon, QClose: Integer;
   Tail: String;
   Needle: AnsiString;
 begin
@@ -785,9 +785,16 @@ begin
   Result := False;
   if not FileExists(Path) then exit;
   if not LoadStringFromFile(Path, Raw) then exit;
-  { ProLicenseGate is the Pro licence gate (Pro 5.x onwards, the App Store build too). It is in no
-    public Community release: ElectricalCommand / PlanMepCommand were, from v1.1.0 to v4.0.1. }
+  { Same markers as install-release.ps1: ProLicenseGate (the Pro licence gate, Pro 5.0.5 onwards)
+    and three Pro-only rule types every Pro since v3.2.0 carries. None is in any public Community
+    release; ElectricalCommand / PlanMepCommand are not used: every Community v1.1.0-v4.0.1 had them. }
   Needle := 'ProLicenseGate';
+  if Pos(Needle, Raw) > 0 then Result := True;
+  Needle := 'FaceLockRules';
+  if Pos(Needle, Raw) > 0 then Result := True;
+  Needle := 'FamilyAnchorRules';
+  if Pos(Needle, Raw) > 0 then Result := True;
+  Needle := 'EnsureTypeRules';
   if Pos(Needle, Raw) > 0 then Result := True;
 end;
 

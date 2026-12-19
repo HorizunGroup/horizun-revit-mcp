@@ -63,6 +63,10 @@ try {
     $f = New-Fixture 'public-community-4.0.1' '{"Schema":2,"Commit":"f0384484","Config":"Release"}' 'Horizun.Revit.Commands.ElectricalCommand Horizun.Revit.Commands.PlanMepCommand QueryModelCommand'
     $r = Get-HorizunInstalledEdition $f.App @($f.Addin)
     Assert 'a public Community 1.1-4.0.1 (ElectricalCommand, PlanMepCommand, no Edition) upgrades' ($r.Edition -eq 'community') ($r.Signals -join '; ')
+    # Pro v3.2.0 to v5.0.4 predate ProLicenseGate, Edition and LicenseTestKey: a Pro-only rule type still marks them.
+    $f = New-Fixture 'pro-3.2-to-5.0.4' '{"Schema":2,"Commit":"b3f4f667","Config":"Release"}' 'Horizun.Revit.Core.FaceLockRules QueryModelCommand'
+    $r = Get-HorizunInstalledEdition $f.App @($f.Addin)
+    Assert 'a Pro 3.2-5.0.4 (FaceLockRules, no gate, no Edition) is detected' ($r.Edition -eq 'pro') ($r.Signals -join '; ')
     Assert 'the Pro marker is not a type any public Community release shipped' (-not ($script:HorizunProMarkers | Where-Object { $_ -in @('ElectricalCommand', 'PlanMepCommand') }))
 
     $f = New-Fixture 'edition-empty' '{"Schema":2,"Edition":""}' $null
@@ -98,7 +102,17 @@ try {
     Assert 'the Setup reads a non-string Edition (null) as Pro instead of taking the next quoted text' `
         ($iss -match "(?s)function ManifestEditionValue.{0,900}Result := '\?';\s*if \(Length\(Tail\) = 0\) or \(Tail\[1\] <> '`"'\) then exit;")
     Assert 'the bootstrap exits 14 and writes install-precheck.json with cause pro_installed' `
-        ($boot -match "Write-HorizunPrecheck -Cause 'pro_installed' -ExitCode 14" -and $boot -match '(?m)^\s*exit 14\s*$' -and $boot -match 'install-precheck\.json')
+        ($boot -match "Write-HorizunPrecheck -Cause 'pro_installed' -ExitCode 14" -and $boot -match 'if \(\$PSCommandPath\) \{ exit 14 \}' -and $boot -match '\$global:LASTEXITCODE = 14' -and $boot -match 'install-precheck\.json')
+    # The README runs the bootstrap as a scriptblock, where exit would close the console. Exercise the same
+    # pattern in a child shell: the line after the scriptblock must still run and see exit code 14.
+    $shell = (Get-Process -Id $PID).Path
+    $probe = @'
+$s = 'try { $global:LASTEXITCODE = 14; if ($PSCommandPath) { exit 14 }; return } finally { }'
+& ([scriptblock]::Create($s))
+Write-Output ('ALIVE ' + $LASTEXITCODE)
+'@
+    $out = $probe | & $shell -NoProfile -NonInteractive -Command - 2>&1 | Out-String
+    Assert 'the scriptblock form (README) keeps the console and leaves exit code 14' ($out -match 'ALIVE 14') $out
     Assert 'there is no override switch' ($iss -notmatch 'REPLACEPRO' -and $boot -notmatch 'ReplacePro')
     $bootCheck = $boot.IndexOf('Get-HorizunInstalledEdition (Get-HorizunInstalledAppDir)')
     Assert 'the bootstrap checks before creating the temp folder or touching the network' `

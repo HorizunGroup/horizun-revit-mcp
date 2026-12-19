@@ -205,11 +205,12 @@ function Get-HorizunInstalledAppDir([string[]]$UninstallKeys) {
 #   1. manifest.json 'Edition' ('community' = Community; any other value = Pro).
 #   2. no 'Edition' and manifest.json has 'LicenseTestKey' (written by Pro packaging).
 #   3. no 'Edition' and a Pro-only type name inside an installed Horizun.Revit.dll
-#      (covers Pro builds from before the stamp, and source installs). The marker is the
-#      Pro licence gate: ElectricalCommand / PlanMepCommand were in every public
-#      Community release from v1.1.0 to v4.0.1, ProLicenseGate is in none.
+#      (covers Pro builds from before the stamp, and source installs). Markers: the Pro
+#      licence gate (Pro 5.0.5 onwards) and three Pro-only rule types that every Pro from
+#      v3.2.0 carries. None is in any public Community release; ElectricalCommand /
+#      PlanMepCommand are not used: they were in every Community from v1.1.0 to v4.0.1.
 # No signal at all but something installed = an older Community. Unknown is not Pro.
-$script:HorizunProMarkers = @('ProLicenseGate')
+$script:HorizunProMarkers = @('ProLicenseGate', 'FaceLockRules', 'FamilyAnchorRules', 'EnsureTypeRules')
 
 function Get-HorizunInstalledEdition([string]$AppDir, [string[]]$AddinRoots) {
     if (-not $AddinRoots) {
@@ -306,7 +307,12 @@ try {
         # so an unattended deployment can tell 'a Pro is installed' from any other failure.
         Write-HorizunPrecheck -Cause 'pro_installed' -ExitCode 14 -Evidence ($installed.Signals -join '; ')
         Write-Host (Get-HorizunProInstalledMessage) -ForegroundColor Red
-        exit 14
+        # Run as a file (-File): end the process with 14. Run as the README's scriptblock
+        # (& ([scriptblock]::Create($s))): exit would close the person's console before they
+        # read the message, so set the exit code and return instead.
+        $global:LASTEXITCODE = 14
+        if ($PSCommandPath) { exit 14 }
+        return
     }
     New-Item -ItemType Directory -Path $temporary | Out-Null
     Write-Host "[Horizun] reading release metadata from $api" -ForegroundColor Cyan
@@ -450,6 +456,8 @@ try {
     }
 }
 finally {
-    if ($KeepDownloadedFiles) { Write-Host "Downloaded files kept at $temporary" -ForegroundColor DarkYellow }
+    if ($KeepDownloadedFiles) {
+        if (Test-Path -LiteralPath $temporary) { Write-Host "Downloaded files kept at $temporary" -ForegroundColor DarkYellow }
+    }
     elseif (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Recurse -Force }
 }
