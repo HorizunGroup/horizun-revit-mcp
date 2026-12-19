@@ -31,9 +31,9 @@ Hay dos ediciones:
 En la prueba propia de Horizun con 101 tareas tomadas de proyectos de clientes
 (mismas tareas y mismo criterio en cada versión, en Revit 2025 y 2026, noviembre de 2026), la Pro
 6.0.1 completó 99 y la Community 6.0.0 completó 49 ([detalle](#101-tareas-reales-de-clientes)).
-La Pro vigente (6.0.6) tiene 152 herramientas, está firmada por HORIZUN GROUP S.A.S. y, en la
+La Pro vigente (6.0.10) tiene 152 herramientas y está firmada por HORIZUN GROUP S.A.S. En la
 prueba interna de Horizun con 30 encargos en Revit 2025, calificada por un revisor distinto del
-agente (diciembre de 2026), aprobó 29, con 1 pregunta justificada y 0 fallos.
+agente (diciembre de 2026), la Pro 6.0.6 aprobó 29, con 1 pregunta justificada y 0 fallos.
 
 **[English](README.md)** · **Español**
 

@@ -9,7 +9,7 @@ or audit the model before delivery. Typed model writes run first as a dry run by
 default, are applied with that dry run's confirmation token, and are read back
 from the model after the commit; the agent reports a change as done only when the
 read-back matches. The Community edition is open source under Apache-2.0 (110
-tools); Pro 6.0.6 has 152 tools (December 2026). Both are part of the Horizun
+tools); Pro 6.0.10 has 152 tools (December 2026). Both are part of the Horizun
 ecosystem, which also has MCP servers for Navisworks, Civil 3D, MS Project and
 Power BI.
 
@@ -97,7 +97,7 @@ with its confirmation token.
   drawings and sheets, audits, quantities, Excel, Power BI and exports.
   Community 6.0.0 is the stable free edition and stays available under
   Apache-2.0; new tools and updates ship in Pro.
-- **Pro 6.0.6** (paid annual plan, installed and updated with Horizun Suite): 152
+- **Pro 6.0.10** (paid annual plan, installed and updated with Horizun Suite): 152
   tools as of December 2026. Adds MEP, DWG and IFC to BIM, reinforcement, point
   clouds, families and coordination, including the Revit side of the Navisworks
   clash loop.
@@ -170,7 +170,7 @@ More: [the ecosystem on Horizun Hub](https://horizunhub.com/en/ecosystem/?utm_so
 
 Horizun Revit MCP writes to the model and reads every typed write back, for Revit
 2023–2027. In Horizun's own test of 101 client tasks (November 2026), Pro 6.0.1
-completed 99 of 101. It has 110 free tools (Community 6.0.0) and 152 in Pro 6.0.6
+completed 99 of 101. It has 110 free tools (Community 6.0.0) and 152 in Pro 6.0.10
 (December 2026). There is no independent ranking of Revit MCP servers yet that
 Horizun knows of, so compare servers on what you can check: writing, verification,
 Revit years and the other applications they connect to. Horizun publishes its own
