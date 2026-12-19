@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="t d">
+  <title id="t">The Horizun ecosystem around Revit</title>
+  <desc id="d">Horizun Revit MCP sits in the centre, for Revit 2023 to 2027. NavisCoord Pro for Navisworks exchanges clashes and their status with Revit, and Revit prepares 3D views for Navisworks: tested live in September 2026 with an earlier Revit MCP build; it needs the Pro edition. Horizun Civil 3D MCP Pro sends terrain to Revit as LandXML: tested live on a small test terrain, not yet on a large real one. Horizun MS Project MCP Pro exchanges the schedule for 4D and model quantities with Revit: declared. Horizun Power BI MCP Pro receives model data from Revit: declared. Below: Horizun Suite installs and updates the Pro MCPs, Horizun Connector reads ACC and BIM 360 files, and Horizun Academy teaches how to direct the agents.</desc>
+  <style>
+    /* One family for every text. The canvas carries its own dark background so the
+       diagram reads the same on GitHub's light and dark themes. Colours: Horizun Hub. */
+    text { font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif; }
+    .bg     { fill: #0b111c; }
+    .node   { fill: #131e2e; stroke: #26384f; stroke-width: 1.5; }
+    .core   { fill: #0e2a33; stroke: #16b6c0; stroke-width: 2.5; }
+    .base   { fill: #0e1622; stroke: #26384f; stroke-width: 1.25; }
+    .h1     { fill: #eef3f9; font-size: 24px; font-weight: 700; }
+    .lead   { fill: #c2cedd; font-size: 15px; }
+    .name   { fill: #eef3f9; font-size: 17px; font-weight: 700; }
+    .sname  { fill: #eef3f9; font-size: 15.5px; font-weight: 700; }
+    .app    { fill: #8fd8de; font-size: 14px; font-weight: 600; }
+    .small  { fill: #c2cedd; font-size: 13.5px; }
+    .tag    { font-size: 14px; font-weight: 700; }
+    .live   { stroke: #2fbf71; stroke-width: 3; fill: none; }
+    .decl   { stroke: #8fa3ba; stroke-width: 2.25; fill: none; stroke-dasharray: 8 6; }
+    .pill   { fill: #0b111c; stroke-width: 1.25; }
+    .pl     { stroke: #2fbf71; }
+    .pd     { stroke: #8fa3ba; stroke-dasharray: 4 3; }
+    .gtxt   { fill: #5fdc97; }
+    .dtxt   { fill: #c2cedd; }
+    .rule   { stroke: #26384f; stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2fbf71"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fa3ba"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="640" rx="16"/>
+
+  <text class="h1" x="40" y="52">The Horizun ecosystem</text>
+  <text class="lead" x="40" y="78">Each MCP runs next to its own desktop application. The agent carries the files from one to the next.</text>
+
+  <!-- connections (drawn first, under the boxes) -->
+  <line class="live" x1="262" y1="168" x2="376" y2="262" marker-start="url(#al)" marker-end="url(#al)"/>
+  <line class="live" x1="262" y1="412" x2="376" y2="330" marker-end="url(#al)"/>
+  <line class="decl" x1="698" y1="168" x2="584" y2="262" marker-start="url(#ad)" marker-end="url(#ad)"/>
+  <line class="decl" x1="584" y1="330" x2="698" y2="412" marker-end="url(#ad)"/>
+
+  <!-- connection labels -->
+  <rect class="pill pl" x="214" y="196" width="162" height="42" rx="8"/>
+  <text class="tag gtxt" x="295" y="214" text-anchor="middle">clashes, 3D views</text>
+  <text class="small" x="295" y="231" text-anchor="middle">tested live Sep 2026 · needs Pro</text>
+
+  <rect class="pill pl" x="214" y="352" width="162" height="42" rx="8"/>
+  <text class="tag gtxt" x="295" y="370" text-anchor="middle">terrain (LandXML)</text>
+  <text class="small" x="295" y="387" text-anchor="middle">tested live Oct 2026, small terrain</text>
+
+  <rect class="pill pd" x="582" y="196" width="152" height="42" rx="8"/>
+  <text class="tag dtxt" x="658" y="214" text-anchor="middle">schedule, quantities</text>
+  <text class="small" x="658" y="231" text-anchor="middle">declared</text>
+
+  <rect class="pill pd" x="596" y="352" width="124" height="42" rx="8"/>
+  <text class="tag dtxt" x="658" y="370" text-anchor="middle">model data</text>
+  <text class="small" x="658" y="387" text-anchor="middle">declared</text>
+
+  <!-- centre: Revit -->
+  <rect class="core" x="378" y="232" width="204" height="128" rx="14"/>
+  <text class="name" x="480" y="276" text-anchor="middle">Horizun Revit MCP</text>
+  <text class="app" x="480" y="300" text-anchor="middle">Revit 2023–2027</text>
+  <text class="small" x="480" y="326" text-anchor="middle">typed writes are read back</text>
+  <text class="small" x="480" y="344" text-anchor="middle">from the model after commit</text>
+
+  <!-- satellites -->
+  <rect class="node" x="40" y="112" width="222" height="80" rx="12"/>
+  <text class="sname" x="151" y="146" text-anchor="middle">NavisCoord Pro</text>
+  <text class="app" x="151" y="170" text-anchor="middle">Navisworks</text>
+
+  <rect class="node" x="40" y="396" width="222" height="80" rx="12"/>
+  <text class="sname" x="151" y="430" text-anchor="middle">Horizun Civil 3D MCP Pro</text>
+  <text class="app" x="151" y="454" text-anchor="middle">Civil 3D</text>
+
+  <rect class="node" x="698" y="112" width="222" height="80" rx="12"/>
+  <text class="sname" x="809" y="146" text-anchor="middle">Horizun MS Project MCP Pro</text>
+  <text class="app" x="809" y="170" text-anchor="middle">MS Project</text>
+
+  <rect class="node" x="698" y="396" width="222" height="80" rx="12"/>
+  <text class="sname" x="809" y="430" text-anchor="middle">Horizun Power BI MCP Pro</text>
+  <text class="app" x="809" y="454" text-anchor="middle">Power BI</text>
+
+  <!-- legend -->
+  <line class="live" x1="330" y1="458" x2="370" y2="458"/>
+  <text class="small" x="378" y="463">tested live in both applications</text>
+  <line class="decl" x1="330" y1="482" x2="370" y2="482"/>
+  <text class="small" x="378" y="487">declared: in code and tests, not yet run live</text>
+
+  <line class="rule" x1="40" y1="512" x2="920" y2="512"/>
+
+  <!-- base row -->
+  <rect class="base" x="40" y="530" width="280" height="76" rx="12"/>
+  <text class="name" x="60" y="561">Horizun Suite</text>
+  <text class="small" x="60" y="586">Installs and updates the Pro MCPs</text>
+
+  <rect class="base" x="340" y="530" width="280" height="76" rx="12"/>
+  <text class="name" x="360" y="561">Horizun Connector</text>
+  <text class="small" x="360" y="586">Reads ACC and BIM 360 files, read-only</text>
+
+  <rect class="base" x="640" y="530" width="280" height="76" rx="12"/>
+  <text class="name" x="660" y="561">Horizun Academy</text>
+  <text class="small" x="660" y="586">Courses on directing the agents</text>
+</svg>

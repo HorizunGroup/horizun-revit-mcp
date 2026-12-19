@@ -147,11 +147,13 @@ $sign = Get-Content (Join-Path $repo 'scripts/sign.ps1') -Raw
 $selfSign = Get-Content (Join-Path $repo 'scripts/self-sign.ps1') -Raw
 $completion = Get-Content (Join-Path $repo 'scripts/complete-install.ps1') -Raw
 $installer = Get-Content (Join-Path $repo 'installer/horizun-mcp.iss') -Raw
-Check 'release bootstrap requires explicit acknowledgement and exact unsigned state for every version' `
-    ($bootstrap -match "Status -ne 'NotSigned'" -and $bootstrap -match 'UnsignedAllowed' -and
+Check 'release bootstrap accepts only a Valid timestamped Horizun signature, or unsigned with explicit acknowledgement' `
+    ($bootstrap -match "status -eq 'NotSigned'" -and $bootstrap -match "status -ne 'Valid'" -and
+     $bootstrap -match 'UnsignedAllowed' -and $bootstrap -match 'TimeStamperCertificate' -and
+     $bootstrap -match "'HORIZUN GROUP S\.A\.S\.'" -and
      $bootstrap -notmatch "notmatch '\^0\\\.'" -and $bootstrap -match 'CompanyName' -and
-     $bootstrap -match 'ProductName' -and $bootstrap -match 'must be unsigned by policy') `
-    'missing fail-closed permanent unsigned trust checks'
+     $bootstrap -match 'ProductName' -and $bootstrap -notmatch 'must be unsigned by policy') `
+    'missing fail-closed Setup trust checks'
 Check 'source install refuses duplicate AddInId under any manifest name or scope' `
     ($sourceInstall -match 'addinIdentityConflicts' -and $sourceInstall -match 'Get-HorizunManifestsByAddInId' -and
      $sourceInstall -match 'same AddInId') 'identity conflict is not a preflight refusal'

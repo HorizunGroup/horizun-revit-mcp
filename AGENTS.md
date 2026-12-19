@@ -35,11 +35,12 @@ If the user asked you to install it, this is the whole procedure.
 For “install this repo” or “install everything necessary”, use the published
 installer. It includes the MCP server runtime and the add-ins; Git and the .NET
 SDK are not required. Check Windows, an installed Revit 2023–2027, and that Revit
-is closed first. Read the unsigned-release disclosure in README.md before using
-the explicit acknowledgement below.
+is closed first. Releases are signed with Authenticode by HORIZUN GROUP S.A.S.
+(see CODE-SIGNING-POLICY.md); the bootstrap refuses a Setup whose signature is
+not `Valid`, timestamped and from that publisher.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install-release.ps1 -AllowUnsigned
+powershell -ExecutionPolicy Bypass -File .\install-release.ps1
 ```
 
 The bootstrap downloads the installer from the latest stable GitHub release,
@@ -463,11 +464,12 @@ Si el usuario te pidió "instálalo", este documento es el procedimiento complet
 Ante «instala este repo» o «instala todo lo necesario», usa el instalador
 publicado. Incluye el runtime del servidor MCP y los add-ins; no necesita Git ni
 el SDK de .NET. Comprueba primero Windows, Revit 2023–2027 instalado y Revit
-cerrado. Lee el aviso sobre las releases sin firma en README.md antes de usar
-la aceptación explícita del siguiente comando.
+cerrado. Las versiones van firmadas con Authenticode por HORIZUN GROUP S.A.S.
+(ver CODE-SIGNING-POLICY.md); el bootstrap rechaza un Setup cuya firma no sea
+`Valid`, con sello de tiempo y de ese editor.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install-release.ps1 -AllowUnsigned
+powershell -ExecutionPolicy Bypass -File .\install-release.ps1
 ```
 
 El bootstrap descarga el instalador de la última release estable de GitHub,

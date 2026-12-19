@@ -78,6 +78,48 @@ exit 7
     Assert 'without a record the per-user default is used' `
         ((Get-HorizunInstalledAppDir @($missing)) -eq (Join-Path $env:LOCALAPPDATA 'Programs\Horizun\MCP')) (Get-HorizunInstalledAppDir @($missing))
 
+    # ---- 2b. Setup trust: signed by Horizun, or unsigned only with -AllowUnsigned. ----
+    # Releases since v4.0.1 are signed; the bootstrap used to refuse every signed Setup.
+    $horizunSubject = 'CN=HORIZUN GROUP S.A.S., O=HORIZUN GROUP S.A.S., L=Cali, S=Valle del Cauca, C=CO'
+    $meta = [pscustomobject]@{ CompanyName = 'Horizun Group'; ProductName = 'Horizun Revit MCP' }
+    $stamp = [pscustomobject]@{ Subject = 'CN=Certum Timestamp' }
+    function New-FakeSignature([string]$Status, [string]$Subject, $TimeStamper) {
+        [pscustomobject]@{ Status = $Status; SignerCertificate = [pscustomobject]@{ Subject = $Subject }; TimeStamperCertificate = $TimeStamper }
+    }
+    function Test-Trust($Signature, $Meta, [bool]$Allowed) {
+        try { $r = Get-HorizunSetupTrust $Signature $Meta $Allowed; return [pscustomobject]@{ Ok = $true; Result = $r; Error = $null } }
+        catch { return [pscustomobject]@{ Ok = $false; Result = $null; Error = $_.Exception.Message } }
+    }
+    $t = Test-Trust (New-FakeSignature 'Valid' $horizunSubject $stamp) $meta $false
+    Assert 'signed Valid by HORIZUN GROUP S.A.S. with timestamp: accepted without -AllowUnsigned' ($t.Ok -and $t.Result.Signed -and $t.Result.Signer -eq $horizunSubject) $t.Error
+    $t = Test-Trust (New-FakeSignature 'Valid' $horizunSubject $stamp) $meta $true
+    Assert 'signed Valid: -AllowUnsigned changes nothing' ($t.Ok -and $t.Result.Signed) $t.Error
+    foreach ($other in 'CN=Someone Else, O=Other Corp, C=US', 'CN=HORIZUN GROUP S.A.S., C=CO', 'CN="x, O=HORIZUN GROUP S.A.S.", O=Other Corp',
+                       'CN=x, O=HORIZUN GROUP S.A.S. EVIL, C=CO', 'CN=x, O=horizun group s.a.s., C=CO', '') {
+        $t = Test-Trust (New-FakeSignature 'Valid' $other $stamp) $meta $true
+        Assert "signed by another publisher is refused: '$other'" (-not $t.Ok -and $t.Error -match 'not by HORIZUN GROUP') $t.Error
+    }
+    $t = Test-Trust (New-FakeSignature 'Valid' $horizunSubject $null) $meta $true
+    Assert 'signed without a timestamp is refused' (-not $t.Ok -and $t.Error -match 'no timestamp') $t.Error
+    foreach ($bad in 'HashMismatch', 'NotTrusted', 'UnknownError', 'NotSupportedFileFormat', 'Incompatible') {
+        $t = Test-Trust (New-FakeSignature $bad $horizunSubject $stamp) $meta $true
+        Assert "$bad is refused even with -AllowUnsigned" (-not $t.Ok -and $t.Error -match [regex]::Escape("'$bad'")) $t.Error
+    }
+    $t = Test-Trust (New-FakeSignature 'NotSigned' $null $null) $meta $false
+    Assert 'unsigned without -AllowUnsigned is refused' (-not $t.Ok -and $t.Error -match '-AllowUnsigned') $t.Error
+    $t = Test-Trust (New-FakeSignature 'NotSigned' $null $null) $meta $true
+    Assert 'unsigned with -AllowUnsigned is accepted as unsigned' ($t.Ok -and -not $t.Result.Signed) $t.Error
+    $wrongMeta = [pscustomobject]@{ CompanyName = 'Other'; ProductName = 'Horizun Revit MCP' }
+    $t = Test-Trust (New-FakeSignature 'Valid' $horizunSubject $stamp) $wrongMeta $false
+    Assert 'signed Setup without the Horizun product metadata is refused' (-not $t.Ok -and $t.Error -match 'product metadata') $t.Error
+    $t = Test-Trust (New-FakeSignature 'NotSigned' $null $null) $wrongMeta $true
+    Assert 'unsigned Setup without the Horizun product metadata is refused' (-not $t.Ok -and $t.Error -match 'product metadata') $t.Error
+    # Optional real data: a published signed Setup, only READ (never executed).
+    if ($env:HORIZUN_SIGNED_SETUP -and (Test-Path -LiteralPath $env:HORIZUN_SIGNED_SETUP -PathType Leaf)) {
+        try { $real = Assert-HorizunSetupTrust $env:HORIZUN_SIGNED_SETUP $false; $realError = $null } catch { $real = $null; $realError = $_.Exception.Message }
+        Assert "the real signed Setup is accepted: $(Split-Path -Leaf $env:HORIZUN_SIGNED_SETUP)" ($real -and $real.Signed) $realError
+    }
+
     # ---- 3. The file itself. ------------------------------------------------------------
     $bytes = [IO.File]::ReadAllBytes($bootstrap)
     $nonAscii = @($bytes | Where-Object { $_ -gt 127 }).Count

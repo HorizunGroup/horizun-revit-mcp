@@ -395,8 +395,8 @@
       ]
     },
     {
-      "en": "Structure, reinforcement, MEP and coordination",
-      "es": "Estructura, refuerzo, MEP y coordinación",
+      "en": "Structure, reinforcement schedules and ACC status",
+      "es": "Estructura, despieces y estado de ACC",
       "tools": [
         [
           "horizun_acc_upload_status",
@@ -599,8 +599,8 @@
         ],
         [
           "horizun_cde_cloud",
-          "Read a cloud CDE (Autodesk Construction Cloud or an OpenCDE server) by state and cross it against the MIDP, read-only.",
-          "Leer un CDE en la nube (Autodesk Construction Cloud o un servidor OpenCDE) por estado y cruzarlo con el MIDP, en solo lectura."
+          "Read a cloud CDE (Autodesk Construction Cloud or an OpenCDE server) by state and cross it against the MIDP; create and update ACC issues.",
+          "Leer un CDE en la nube (Autodesk Construction Cloud o un servidor OpenCDE) por estado y cruzarlo con el MIDP; crear y actualizar incidencias de ACC."
         ]
       ]
     }

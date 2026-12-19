@@ -185,10 +185,11 @@ if ($ci -notmatch 'verify-release\.ps1 -AllowUnsigned -Installed -InstallResult'
     Fail 'tag-only package CI no longer verifies the exact installed result under the explicit unsigned policy'
 }
 if ($ci -match 'signpath/|SIGNPATH_|SIGNING_CERT_THUMBPRINT|sign-payload:|sign-installer:' -or
-    $ci -notmatch "authenticode = 'unsigned_by_policy'" -or
-    $ci -notmatch 'publisher_identity_available = \$false' -or
+    $ci -notmatch "authenticode = 'signed_after_ci'; ci_build_signature = 'NotSigned'" -or
+    $ci -notmatch "publisher = 'HORIZUN GROUP S\.A\.S\.'" -or
+    $ci -notmatch "hashes_describe = 'ci_build_before_signing'" -or
     $ci -notmatch "Status -ne 'NotSigned'") {
-    Fail 'permanent unsigned release boundary or its machine-readable disclosure has drifted'
+    Fail 'unsigned CI build boundary or its machine-readable signed-after-CI disclosure has drifted'
 }
 foreach ($handoff in
     'needs.build-stage.outputs.payload-artifact-id',
@@ -206,9 +207,9 @@ foreach ($selfHostedJob in 'build-stage','compile-installer') {
         Fail "$selfHostedJob can receive release credentials or a protected secret environment"
     }
 }
-if ($ci -notmatch '(?s)public-integrity:.*?runs-on:\s*windows-latest.*?unsigned_by_policy' -or
+if ($ci -notmatch '(?s)public-integrity:.*?runs-on:\s*windows-latest.*?signed_after_ci' -or
     $ci -notmatch 'needs: \[package, public-integrity, stable-release-evidence\]') {
-    Fail 'stable publication no longer proves the permanent unsigned integrity contract on a clean hosted runner'
+    Fail 'stable publication no longer proves the CI-build integrity contract on a clean hosted runner'
 }
 if ($ci -notmatch '(?s)Create or complete the stable GitHub release.*?GH_REPO:\s*\$\{\{\s*github\.repository\s*\}\}.*?gh release') {
     Fail 'stable release publication can no longer identify the repository without a checkout'
@@ -236,7 +237,7 @@ if (Test-Path (Join-Path $repo 'publish/make-public-package.ps1')) {
 }
 
 $readme = Get-Content (Join-Path $repo 'README.md') -Raw
-if ($readme -notmatch '\[scriptblock\]::Create\(\$s\)\) -AllowUnsigned' -or
+if ($readme -notmatch '\[scriptblock\]::Create\(\$s\)\)' -or
     $readme -notmatch 'raw\.githubusercontent\.com/HorizunGroup/horizun-revit-mcp/main/install-release\.ps1') {
     Fail 'the public README no longer offers the one-paste release installer'
 }
@@ -265,16 +266,16 @@ foreach ($overlayFile in @(if (Test-Path $overlayDir) { Get-ChildItem $overlayDi
 $signingPolicy = Get-Content (Join-Path $repo 'CODE-SIGNING-POLICY.md') -Raw
 $privacyPolicy = Get-Content (Join-Path $repo 'docs/PRIVACY.md') -Raw
 $codeowners = Get-Content (Join-Path $repo '.github/CODEOWNERS') -Raw
-if ($readme -notmatch 'CODE-SIGNING-POLICY\.md' -or $readme -notmatch 'intentionally[\s>]*\*\*unsigned\*\*' -or
-    $readme -notmatch 'do not authenticate a Windows[\s>]+publisher') {
-    Fail 'README no longer exposes the permanent unsigned trust boundary'
+if ($readme -notmatch 'CODE-SIGNING-POLICY\.md' -or $readme -notmatch 'signed with Authenticode' -or
+    $readme -notmatch 'HORIZUN GROUP S\.A\.S\.') {
+    Fail 'README no longer states who signs the releases and links the code-signing policy'
 }
-if ($signingPolicy -notmatch 'including version 1\.0' -or
-    $signingPolicy -notmatch 'authenticode: unsigned_by_policy' -or
-    $signingPolicy -notmatch 'publisher_identity_available: false' -or
+if ($signingPolicy -notmatch 'Authenticode' -or
+    $signingPolicy -notmatch 'HORIZUN GROUP S\.A\.S\.' -or
+    $signingPolicy -notmatch 'timestamp' -or
     $signingPolicy -notmatch 'must never describe an invalid, expired, privately trusted or\s+self-signed signature as public trust' -or
     $signingPolicy -notmatch 'docs/PRIVACY\.md') {
-    Fail 'unsigned release policy no longer states its trust, integrity and privacy boundaries'
+    Fail 'code-signing policy no longer states its trust, integrity and privacy boundaries'
 }
 if ($privacyPolicy -notmatch 'does not automatically upload' -or $privacyPolicy -notmatch 'horizun_power_bi_push' -or $privacyPolicy -notmatch 'horizun_execute_python') {
     Fail 'privacy policy no longer names the automatic and user-requested data boundaries'

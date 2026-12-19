@@ -7,8 +7,11 @@ A source change does not rerun or refresh these measurements.
 
 “Production-ready” means every repository, packaging and live-model gate is
 present and fail-closed. It does **not** mean that Autodesk endorses the product
-or that Windows can authenticate its publisher: public releases are permanently
-unsigned by owner policy.
+or that Windows can authenticate its publisher. When these checkpoints were
+written, public releases were unsigned by owner policy. That policy has been
+superseded: since v4.0.1 releases are signed with Authenticode by HORIZUN GROUP
+S.A.S. (see [CODE-SIGNING-POLICY.md](../CODE-SIGNING-POLICY.md)). The rows below
+keep the wording of their date.
 
 ## What this repository can prove without buying a certificate
 
