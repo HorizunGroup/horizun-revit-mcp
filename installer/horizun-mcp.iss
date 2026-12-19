@@ -767,10 +767,11 @@ begin
   Tail := Copy(String(Raw), At + 9, 80);
   Colon := Pos(':', Tail);
   if Colon = 0 then exit;
-  Tail := Copy(Tail, Colon + 1, Length(Tail));
-  QOpen := Pos('"', Tail);
-  if QOpen = 0 then exit;
-  Tail := Copy(Tail, QOpen + 1, Length(Tail));
+  Tail := TrimLeft(Copy(Tail, Colon + 1, Length(Tail)));
+  { A present Edition that is not a string (null, a number) is not "community": it reads as '?', i.e. Pro. }
+  Result := '?';
+  if (Length(Tail) = 0) or (Tail[1] <> '"') then exit;
+  Tail := Copy(Tail, 2, Length(Tail));
   QClose := Pos('"', Tail);
   if QClose = 0 then exit;
   Result := Lowercase(Trim(Copy(Tail, 1, QClose - 1)));
@@ -784,9 +785,9 @@ begin
   Result := False;
   if not FileExists(Path) then exit;
   if not LoadStringFromFile(Path, Raw) then exit;
-  Needle := 'ElectricalCommand';
-  if Pos(Needle, Raw) > 0 then Result := True;
-  Needle := 'PlanMepCommand';
+  { ProLicenseGate is the Pro licence gate (Pro 5.x onwards, the App Store build too). It is in no
+    public Community release: ElectricalCommand / PlanMepCommand were, from v1.1.0 to v4.0.1. }
+  Needle := 'ProLicenseGate';
   if Pos(Needle, Raw) > 0 then Result := True;
 end;
 

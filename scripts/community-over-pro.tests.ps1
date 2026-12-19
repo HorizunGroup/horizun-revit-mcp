@@ -48,15 +48,27 @@ try {
     $r = Get-HorizunInstalledEdition $f.App @($f.Addin)
     Assert 'manifest without Edition but with LicenseTestKey is Pro' ($r.Edition -eq 'pro') ($r.Signals -join '; ')
 
-    $f = New-Fixture 'pro-dll-only' '{"Schema":2,"Commit":"abc","Config":"Release"}' 'x ElectricalCommand y'
+    $f = New-Fixture 'pro-dll-only' '{"Schema":2,"Commit":"abc","Config":"Release"}' 'x Horizun.Revit.Transport.ProLicenseGate y'
     $r = Get-HorizunInstalledEdition $f.App @($f.Addin)
     Assert 'unstamped manifest with a Pro-only type in the add-in is Pro' ($r.Edition -eq 'pro') ($r.Signals -join '; ')
 
-    $f = New-Fixture 'pro-source-install' $null 'ClashCommand PlanMepCommand'
+    $f = New-Fixture 'pro-source-install' $null 'ClashCommand ProLicenseGate'
     Assert 'no manifest but a Pro add-in (source install) is Pro' ((Get-HorizunInstalledEdition $f.App @($f.Addin)).Edition -eq 'pro')
 
     $f = New-Fixture 'legacy-community' '{"Schema":2,"Commit":"abc","Config":"Release"}' 'Horizun.Commands.QueryModelCommand'
     Assert 'unmarked Community 6.0.0 upgrades (Community over Community)' ((Get-HorizunInstalledEdition $f.App @($f.Addin)).Edition -eq 'community')
+
+    # Every public Community release from v1.1.0 to v4.0.1 carried ElectricalCommand and PlanMepCommand and
+    # stamped no Edition: it must upgrade, not be refused as a Pro (review of PR #81, B1).
+    $f = New-Fixture 'public-community-4.0.1' '{"Schema":2,"Commit":"f0384484","Config":"Release"}' 'Horizun.Revit.Commands.ElectricalCommand Horizun.Revit.Commands.PlanMepCommand QueryModelCommand'
+    $r = Get-HorizunInstalledEdition $f.App @($f.Addin)
+    Assert 'a public Community 1.1-4.0.1 (ElectricalCommand, PlanMepCommand, no Edition) upgrades' ($r.Edition -eq 'community') ($r.Signals -join '; ')
+    Assert 'the Pro marker is not a type any public Community release shipped' (-not ($script:HorizunProMarkers | Where-Object { $_ -in @('ElectricalCommand', 'PlanMepCommand') }))
+
+    $f = New-Fixture 'edition-empty' '{"Schema":2,"Edition":""}' $null
+    Assert 'an empty Edition is not community (Pro, as in the Setup)' ((Get-HorizunInstalledEdition $f.App @($f.Addin)).Edition -eq 'pro')
+    $f = New-Fixture 'edition-null' '{"Schema":2,"Edition":null,"BuiltUtc":"x"}' $null
+    Assert 'a null Edition is not community (Pro, as in the Setup)' ((Get-HorizunInstalledEdition $f.App @($f.Addin)).Edition -eq 'pro')
 
     $f = New-Fixture 'empty' $null $null
     Assert 'nothing installed is none' ((Get-HorizunInstalledEdition $f.App @($f.Addin)).Edition -eq 'none')
@@ -83,6 +95,10 @@ try {
     Assert 'a silent Setup exits 14 without a message box and logs the reason' `
         ($iss -match "(?s)if WizardSilent then.{0,400}Log\('Preflight refused: cause=pro_installed.{0,300}Win32ExitProcess\(14\)")
     Assert 'an interactive Setup refuses through the shared preflight refusal with exit 14' ($iss -match "(?s)RefusePreflight\('pro_installed'.{0,1200}Evidence, 14\)")
+    Assert 'the Setup reads a non-string Edition (null) as Pro instead of taking the next quoted text' `
+        ($iss -match "(?s)function ManifestEditionValue.{0,900}Result := '\?';\s*if \(Length\(Tail\) = 0\) or \(Tail\[1\] <> '`"'\) then exit;")
+    Assert 'the bootstrap exits 14 and writes install-precheck.json with cause pro_installed' `
+        ($boot -match "Write-HorizunPrecheck -Cause 'pro_installed' -ExitCode 14" -and $boot -match '(?m)^\s*exit 14\s*$' -and $boot -match 'install-precheck\.json')
     Assert 'there is no override switch' ($iss -notmatch 'REPLACEPRO' -and $boot -notmatch 'ReplacePro')
     $bootCheck = $boot.IndexOf('Get-HorizunInstalledEdition (Get-HorizunInstalledAppDir)')
     Assert 'the bootstrap checks before creating the temp folder or touching the network' `

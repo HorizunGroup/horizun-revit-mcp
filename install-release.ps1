@@ -205,9 +205,11 @@ function Get-HorizunInstalledAppDir([string[]]$UninstallKeys) {
 #   1. manifest.json 'Edition' ('community' = Community; any other value = Pro).
 #   2. no 'Edition' and manifest.json has 'LicenseTestKey' (written by Pro packaging).
 #   3. no 'Edition' and a Pro-only type name inside an installed Horizun.Revit.dll
-#      (covers Pro builds from before the stamp, and source installs).
+#      (covers Pro builds from before the stamp, and source installs). The marker is the
+#      Pro licence gate: ElectricalCommand / PlanMepCommand were in every public
+#      Community release from v1.1.0 to v4.0.1, ProLicenseGate is in none.
 # No signal at all but something installed = an older Community. Unknown is not Pro.
-$script:HorizunProMarkers = @('ElectricalCommand', 'PlanMepCommand')
+$script:HorizunProMarkers = @('ProLicenseGate')
 
 function Get-HorizunInstalledEdition([string]$AppDir, [string[]]$AddinRoots) {
     if (-not $AddinRoots) {
@@ -224,6 +226,8 @@ function Get-HorizunInstalledEdition([string]$AppDir, [string[]]$AddinRoots) {
             $names = @($doc.PSObject.Properties.Name)
             if ($names -contains 'Edition') {
                 $explicit = ([string]$doc.Edition).Trim().ToLowerInvariant()
+                # Present but empty or null is not 'community': like the Setup, it reads as Pro.
+                if (-not $explicit) { $explicit = '?' }
                 $signals.Add("manifest Edition='$explicit'")
             }
             elseif ($names -contains 'LicenseTestKey') { $signals.Add('manifest has LicenseTestKey (Pro packaging)') }
@@ -260,6 +264,20 @@ function Get-HorizunProInstalledMessage {
     'To switch anyway, first uninstall Horizun Revit MCP from Windows Installed apps, then run this installer again. Nothing was downloaded or changed.'
 }
 
+function Write-HorizunPrecheck([string]$Cause, [int]$ExitCode, [string]$Evidence) {
+    # The JSON the Setup writes (installer/horizun-mcp.iss WritePrecheck), from the bootstrap.
+    try {
+        $dir = Join-Path $env:LOCALAPPDATA 'Horizun'
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+        $report = [ordered]@{
+            version = 'install-release.ps1'; cause = $Cause; exit_code = $ExitCode
+            evidence = @($Evidence); utc = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+        }
+        $json = $report | ConvertTo-Json -Compress
+        [IO.File]::WriteAllText((Join-Path $dir 'install-precheck.json'), $json, (New-Object Text.UTF8Encoding($false)))
+    } catch { Write-Host ('[Horizun] could not write install-precheck.json: ' + $_.Exception.Message) -ForegroundColor Yellow }
+}
+
 function New-HorizunSetupArguments([string]$ResultPath, [string]$InstallerClient) {
     $resultArgument = '/HORIZUNRESULT="' + $ResultPath.Replace('"', '""') + '"'
     @($resultArgument, "/HORIZUNCLIENT=$InstallerClient", '/NORESTART')
@@ -284,7 +302,11 @@ try {
     $installed = Get-HorizunInstalledEdition (Get-HorizunInstalledAppDir)
     if ($installed.Edition -eq 'pro') {
         Write-Host ('[Horizun] Pro detected: ' + ($installed.Signals -join '; ')) -ForegroundColor Yellow
-        throw (Get-HorizunProInstalledMessage)
+        # Same contract as the Setup: cause pro_installed in install-precheck.json and exit code 14,
+        # so an unattended deployment can tell 'a Pro is installed' from any other failure.
+        Write-HorizunPrecheck -Cause 'pro_installed' -ExitCode 14 -Evidence ($installed.Signals -join '; ')
+        Write-Host (Get-HorizunProInstalledMessage) -ForegroundColor Red
+        exit 14
     }
     New-Item -ItemType Directory -Path $temporary | Out-Null
     Write-Host "[Horizun] reading release metadata from $api" -ForegroundColor Cyan
