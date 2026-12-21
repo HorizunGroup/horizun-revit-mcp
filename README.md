@@ -110,8 +110,16 @@ Community 6.0.0, which lacks the Pro tools for MEP routing, DWG and IFC to BIM,
 reinforcement, point clouds, families and coordination, completed 49
 ([details](#101-real-client-tasks)). On 30 tasks on
 one model in Revit 2025, graded by a second, read-only AI agent (December 2026),
-Pro 6.0.6 passed 29, stopped to ask a justified question on 1 and failed none
-(the first pass had 3 failures; 4 tasks were re-run after fixes).
+Pro 6.0.6 passed 29 of 30 and did not pass 1 (the first pass had 3 failures; 4
+tasks were re-run after fixes). The one it did not pass is IFC to Revit (T20): it
+modeled 10 of 12 floors, and the criterion allows a 10 % difference. The grader
+marked it "justified question", because the agent asked what to do with the 2 it
+left out; on a strict reading of the criterion it does not pass, and that is how
+we count it here. A later check of the coordinates sent to Revit found 5 of its
+16 columns 11 to 53 mm off their place, which the criterion did not measure. Pro
+6.0.11 has the same total and the same column problem, listed as a
+[known issue](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#ifc-known-issue)
+([tasks and results](https://horizunhub.com/en/revit-mcp-tests/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)).
 Both are Horizun's own tests, not independent ones.
 
 ## Horizun ecosystem
@@ -182,7 +190,10 @@ with sources checked on 9 December 2026.
 Yes. Horizun Revit MCP creates and edits walls, floors, roofs, rooms, views,
 sheets, schedules, tags, dimensions and parameters through typed tools. Each
 typed model write runs first as a dry run by default, is applied with that dry
-run's confirmation token, and is read back from the model after the commit. Code
+run's confirmation token, and is read back from the model after the commit. That
+check compares the model with what was requested, not with the source file: in Pro
+6.0.11, elements imported from an IFC can be reported as verified while out of
+place ([known issue](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#ifc-known-issue)). Code
 run through `horizun_execute_python` is off by default, and its results are
 labelled self-reported, never verified. Horizun Revit MCP documents these rules
 in its [security model](docs/security-model.md).
@@ -337,7 +348,7 @@ More detail: [security model](docs/security-model.md) ·
 | MEP routing and connection (automatic routing, routing planner, connections and system types, fixtures, electrical, connectivity audit). Community can create individual ducts, pipes, conduit, cable trays, fittings between open connectors and named MEP systems. | — | Yes |
 | DWG / CAD to BIM and DWG revision updates | — | Yes |
 | Structural reinforcement (plan, apply, audit) | — | Yes |
-| IFC to BIM and verified IFC delivery (`horizun_deliver_ifc`) | — | Yes |
+| IFC to BIM, and IFC delivery checked against IDS, property sets and georeference (`horizun_deliver_ifc`); see the [known issues](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#ifc-known-issue) in 6.0.11 | — | Yes |
 | Point clouds to model | — | Yes |
 | Family authoring and editing (create, reload, apply, internals) | — | Yes |
 | Coordination: RVT links, clash detection and resolution, coordination views, federation check, copy between documents | — | Yes |
