@@ -31,17 +31,22 @@ Hay dos ediciones:
 En la prueba propia de Horizun con 101 tareas tomadas de proyectos de clientes
 (mismas tareas y mismo criterio en cada versión, en Revit 2025 y 2026, noviembre de 2026), la Pro
 6.0.1 completó 99 y la Community 6.0.0 completó 49 ([detalle](#101-tareas-reales-de-clientes)).
-La Pro vigente (6.0.10) tiene 152 herramientas y está firmada por HORIZUN GROUP S.A.S. En la
-prueba interna de Horizun con 30 encargos en Revit 2025, calificada por un revisor distinto del
-agente (diciembre de 2026), la Pro 6.0.6 tuvo 29 de 30 aprobados y 1 no aprobado (la primera
-pasada tuvo 3 fallos; 4 encargos se repitieron después de arreglos). El no aprobado es el de IFC a
-Revit (T20): modeló 10 de 12 losas y el criterio admite un 10 % de diferencia. El calificador lo
-marcó «preguntó con razón», porque el agente preguntó qué hacer con las 2 que dejó fuera; con la
-lectura estricta del criterio no se aprueba, y así lo contamos aquí. Una revisión posterior de las
-coordenadas enviadas a Revit encontró 5 de sus 16 columnas corridas entre 11 y 53 mm, algo que el
-criterio no medía. La Pro 6.0.11 tiene el mismo total y el mismo problema con las columnas, publicado como
-[fallo conocido](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc)
+La Pro vigente (6.0.11) tiene 152 herramientas y está firmada por HORIZUN GROUP S.A.S. En la
+prueba interna de Horizun con 30 encargos sobre un solo modelo en Revit 2025, calificada por otro
+agente de IA que solo lee (diciembre de 2026), la Pro 6.0.6 aprobó 29 de 30 (la primera pasada tuvo
+3 fallos; 4 encargos se repitieron después de arreglar las herramientas y, en dos de ellos, también
+el criterio; uno, el de acabados por habitación, lo aprobó al final el verificador automático, no el
+calificador). La Pro 6.0.11 también aprobó 29 de 30
 ([encargos y resultados](https://horizunhub.com/revit-mcp/pruebas/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp)).
+Las dos son pruebas de Horizun, no independientes.
+
+El encargo no aprobado es armar un modelo desde un IFC. En la corrida de la 6.0.6, el agente modeló
+10 de 12 losas, un 17 % menos, y el criterio admite 10 %. El IFC marca las otras dos como cubierta y
+el agente preguntó qué hacer con ellas, así que el calificador lo marcó «preguntó con razón»; con la
+lectura estricta no se aprueba, y así se cuenta aquí. Una revisión posterior encontró 5 de las 16
+columnas corridas entre 11 y 53 mm, en la 6.0.6 y en la 6.0.11, algo que el criterio no medía (2
+columnas de acero no se pudieron comparar y no se volvió a medir el modelo guardado). Es un
+[fallo conocido](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc).
 
 **[English](README.md)** · **Español**
 
@@ -212,8 +217,8 @@ elige ese proveedor y no recibe copia.
 **Permisos.** Una instalación nueva usa el perfil `safe_write`: cambios tipados
 que se ensayan, se confirman con un token y se releen después del commit. Esa
 relectura compara el modelo con lo pedido, no con el archivo de origen: en la Pro
-6.0.11, lo importado de un IFC puede quedar fuera de su sitio y aparecer como
-verificado ([fallo conocido](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc)).
+6.0.11 y en las versiones anteriores que importan IFC, algunas columnas y vigas
+pueden quedar fuera de su sitio y aparecer como verificadas ([fallo conocido](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc)).
 Ejecutar Python dentro de Revit está apagado hasta que el dueño del computador lo
 encienda en Revit (**Python ON/OFF**); un cliente de IA no puede encenderlo.
 Sincronizar con el central necesita un perfil más alto y la aprobación del dueño.
@@ -243,7 +248,7 @@ Más detalle: [modelo de seguridad](docs/security-model.md) ·
 | Trazado y conexión MEP (trazado automático, planificador de trazado, conexiones y tipos de sistema, aparatos, eléctrico, auditoría de conectividad). La Community puede crear conductos, tuberías, conduit y bandejas sueltos, uniones entre conectores abiertos y sistemas MEP con nombre. | — | Sí |
 | DWG / CAD a BIM y actualización por revisiones del DWG | — | Sí |
 | Refuerzo estructural (planear, aplicar, auditar) | — | Sí |
-| IFC a BIM, y entrega de IFC comprobada contra IDS, conjuntos de propiedades y georreferencia (`horizun_deliver_ifc`); ver los [fallos conocidos](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc) de la 6.0.11 | — | Sí |
+| IFC a BIM, y entrega de IFC comprobada contra IDS, conjuntos de propiedades y georreferencia (`horizun_deliver_ifc`); fallos conocidos: [importar, 6.0.11 y anteriores](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc) y [entregar, 6.0.11](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-psets) | — | Sí |
 | Nubes de puntos a modelo | — | Sí |
 | Autoría y edición de familias (crear, recargar, aplicar, consultar su interior) | — | Sí |
 | Coordinación: vínculos RVT, detección y resolución de interferencias, vistas de coordinación, chequeo de federación, copia entre documentos | — | Sí |
