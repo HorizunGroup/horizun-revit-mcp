@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="980" height="410" role="img" aria-label="Diagrama: Horizun Revit MCP en el centro, conectado con NavisCoord Pro para Navisworks (choques y su estado), Horizun Civil 3D MCP Pro (terreno en LandXML), Horizun MS Project MCP Pro (cronograma y cantidades) y Horizun Power BI MCP Pro (datos del modelo). Horizun Suite instala los MCP Pro, Horizun Connector lee ACC y BIM 360 y la Academia enseña a dirigir el agente." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Un agente, cinco programas</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker></defs>
+<rect width="980" height="410" rx="14" fill="#0b1320"/>
+<text x="30" y="44" font-size="21" font-weight="700" fill="#f8fafc">Un agente, cinco programas</text>
+<text x="30" y="68" font-size="13" fill="#94a3b8">Cada MCP corre junto a su programa de escritorio. El agente lleva los archivos de uno al siguiente.</text>
+<rect x="30" y="100" width="230" height="74" rx="10" fill="#111c2e" stroke="#2b3b55"/>
+<text x="145" y="131" text-anchor="middle" font-size="15" font-weight="600" fill="#f1f5f9">NavisCoord Pro</text>
+<text x="145" y="153" text-anchor="middle" font-size="13" fill="#94a3b8">Autodesk Navisworks</text>
+<rect x="30" y="224" width="230" height="74" rx="10" fill="#111c2e" stroke="#2b3b55"/>
+<text x="145" y="255" text-anchor="middle" font-size="15" font-weight="600" fill="#f1f5f9">Horizun Civil 3D MCP Pro</text>
+<text x="145" y="277" text-anchor="middle" font-size="13" fill="#94a3b8">Autodesk Civil 3D</text>
+<rect x="720" y="100" width="230" height="74" rx="10" fill="#111c2e" stroke="#2b3b55"/>
+<text x="835" y="131" text-anchor="middle" font-size="15" font-weight="600" fill="#f1f5f9">Horizun MS Project MCP Pro</text>
+<text x="835" y="153" text-anchor="middle" font-size="13" fill="#94a3b8">Microsoft Project</text>
+<rect x="720" y="224" width="230" height="74" rx="10" fill="#111c2e" stroke="#2b3b55"/>
+<text x="835" y="255" text-anchor="middle" font-size="15" font-weight="600" fill="#f1f5f9">Horizun Power BI MCP Pro</text>
+<text x="835" y="277" text-anchor="middle" font-size="13" fill="#94a3b8">Power BI Desktop</text>
+<rect x="375" y="100" width="230" height="198" rx="12" fill="#0696D7"/>
+<text x="490" y="194" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Horizun Revit MCP</text>
+<text x="490" y="220" text-anchor="middle" font-size="13" fill="#e0f2fe">Autodesk Revit 2023–2027</text>
+<line x1="266" y1="137" x2="369" y2="137" stroke="#38bdf8" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="317.5" y="111" text-anchor="middle" font-size="12.5" fill="#7dd3fc">choques y</text>
+<text x="317.5" y="127" text-anchor="middle" font-size="12.5" fill="#7dd3fc">su estado</text>
+<line x1="266" y1="261" x2="369" y2="261" stroke="#38bdf8" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="317.5" y="235" text-anchor="middle" font-size="12.5" fill="#7dd3fc">terreno</text>
+<text x="317.5" y="251" text-anchor="middle" font-size="12.5" fill="#7dd3fc">(LandXML)</text>
+<line x1="611" y1="137" x2="714" y2="137" stroke="#38bdf8" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="662.5" y="111" text-anchor="middle" font-size="12.5" fill="#7dd3fc">cronograma y</text>
+<text x="662.5" y="127" text-anchor="middle" font-size="12.5" fill="#7dd3fc">cantidades</text>
+<line x1="611" y1="261" x2="714" y2="261" stroke="#38bdf8" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="662.5" y="235" text-anchor="middle" font-size="12.5" fill="#7dd3fc">datos del</text>
+<text x="662.5" y="251" text-anchor="middle" font-size="12.5" fill="#7dd3fc">modelo</text>
+<line x1="30" y1="334" x2="950" y2="334" stroke="#1e2b41"/>
+<text x="145" y="368" text-anchor="middle" font-size="13" font-weight="600" fill="#e2e8f0">Horizun Suite</text>
+<text x="145" y="387" text-anchor="middle" font-size="12.5" fill="#94a3b8">instala y actualiza los MCP Pro</text>
+<text x="490" y="368" text-anchor="middle" font-size="13" font-weight="600" fill="#e2e8f0">Horizun Connector</text>
+<text x="490" y="387" text-anchor="middle" font-size="12.5" fill="#94a3b8">lee archivos de ACC y BIM 360</text>
+<text x="835" y="368" text-anchor="middle" font-size="13" font-weight="600" fill="#e2e8f0">Academia Horizun</text>
+<text x="835" y="387" text-anchor="middle" font-size="12.5" fill="#94a3b8">enseña a dirigir el agente</text>
+</svg>

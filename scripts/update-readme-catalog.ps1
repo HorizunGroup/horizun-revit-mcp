@@ -1,6 +1,7 @@
 #Requires -Version 5.1
-<# Render the complete bilingual catalog and exact suboperations into GitHub's
-   primary discovery surface, and refresh inventory counters in docs/TOOLS.md.
+<# Render the complete bilingual catalog and exact suboperations into
+   docs/TOOL-CATALOG.md and docs/TOOL-CATALOG.es.md (linked from both READMEs),
+   and refresh inventory counters in the READMEs and docs/TOOLS.md.
    Reads documentation only; never starts Revit. #>
 [CmdletBinding()]
 param([switch]$Check)
@@ -62,12 +63,14 @@ function New-SuboperationsBlock([string]$Language) {
     return $lines -join "`n"
 }
 
-foreach ($language in @('en', 'es', 'reference')) {
-    $name = switch ($language) {
-        'en' { 'README.md' }
-        'es' { 'README.es.md' }
-        'reference' { 'docs/TOOLS.md' }
-    }
+foreach ($target in @(
+        @{ language = 'en'; name = 'docs/TOOL-CATALOG.md' },
+        @{ language = 'es'; name = 'docs/TOOL-CATALOG.es.md' },
+        @{ language = 'reference'; name = 'README.md' },
+        @{ language = 'reference'; name = 'README.es.md' },
+        @{ language = 'reference'; name = 'docs/TOOLS.md' })) {
+    $language = $target.language
+    $name = $target.name
     $path = Join-Path $repo $name
     $before = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
     $after = $before
