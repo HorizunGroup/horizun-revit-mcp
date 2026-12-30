@@ -5,7 +5,7 @@ Si importaste un IFC a Autodesk Revit con Horizun Revit MCP Pro 6.0.11 o una ver
 *Última actualización: diciembre de 2026.* · [Volver al README](../README.es.md) · [English](KNOWN-ISSUES.md)
 
 El aviso completo y vigente, con las notas de cada versión, está en la
-[página de la Pro](https://horizunhub.com/apps/horizun-revit-mcp-pro/#fallo-ifc).
+[página de avisos de la Pro](https://horizunhub.com/revit-mcp/avisos/#fallo-ifc).
 Esta página es el resumen para quien llega desde GitHub.
 
 ## Importar IFC: columnas y vigas fuera de su sitio (Pro 6.0.11 y anteriores)
@@ -68,7 +68,7 @@ propio, ese conjunto puede faltar o salir a medias en el archivo. Desde la
 6.0.13 la respuesta ya no dice «listo» si falta el conjunto que pide la
 configuración de exportación; da un estado de entrega y dice cuánto falta. Antes
 de entregar, abre el IFC y comprueba que el conjunto está.
-[Detalle y los dos casos que quedan](https://horizunhub.com/apps/horizun-revit-mcp-pro/#fallo-psets).
+[Detalle y los dos casos que quedan](https://horizunhub.com/revit-mcp/avisos/#fallo-psets).
 
 ## Dónde reportar un problema
 

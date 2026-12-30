@@ -26,7 +26,7 @@ grader marked it "justified question"; read strictly, it does not pass, and that
 is how it is counted here. A later check found 5 of the 16 columns 11 to 53 mm
 off their place, in 6.0.6 and in 6.0.11, which the criterion did not measure (2
 steel columns could not be compared, and the saved model was not measured again).
-It is a [known issue](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#ifc-known-issue).
+It is a [known issue](https://horizunhub.com/en/revit-mcp-pro/notices/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#ifc-known-issue).
 
 ## 101 real client tasks
 

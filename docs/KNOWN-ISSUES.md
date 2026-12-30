@@ -5,7 +5,7 @@ If you imported an IFC into Autodesk Revit with Horizun Revit MCP Pro 6.0.11 or 
 *Last updated: December 2026.* · [Back to the README](../README.md) · [Español](KNOWN-ISSUES.es.md)
 
 The complete and current notice, with the release notes of each version, is on the
-[Pro product page](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/#ifc-known-issue).
+[Pro notices page](https://horizunhub.com/en/revit-mcp-pro/notices/#ifc-known-issue).
 This page is the summary for people who arrive from GitHub.
 
 ## IFC import: columns and beams out of place (Pro 6.0.11 and earlier)
@@ -69,7 +69,7 @@ that set may be missing or only partly written in the file. Since 6.0.13 the
 reply no longer says "ready" when the set named by the export setup is missing;
 it gives a delivery state and says how much is missing. Before you deliver, open
 the IFC and check that the set is there.
-[Details and the two remaining cases](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/#ifc-psets-known-issue).
+[Details and the two remaining cases](https://horizunhub.com/en/revit-mcp-pro/notices/#ifc-psets-known-issue).
 
 ## Where to report a problem
 
