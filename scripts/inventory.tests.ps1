@@ -135,7 +135,7 @@ Check 'suboperation counts deduplicate repeated schema paths' {
     $null
 }
 
-Check 'both READMEs list every tool and suboperation exactly once in their catalog blocks' {
+Check 'both tool catalogs (docs/TOOL-CATALOG*.md) list every tool and suboperation exactly once, and both READMEs link them' {
     $inv = Get-Content $inventoryPath -Raw | ConvertFrom-Json
     $catalog = Get-Content (Join-Path $repo 'docs/readme-catalog.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $catalogNames = @($catalog.groups | ForEach-Object { $_.tools | ForEach-Object { $_[0] } })
@@ -148,7 +148,10 @@ Check 'both READMEs list every tool and suboperation exactly once in their catal
             foreach ($value in $selector.values) { $expectedOps[$tool.tool + '|' + $selector.property + '|' + $value] = $true }
         }
     }
-    foreach ($name in @('README.md','README.es.md')) {
+    foreach ($pair in @(@('README.md','docs/TOOL-CATALOG.md'), @('README.es.md','docs/TOOL-CATALOG.es.md'))) {
+        $readmeText = Get-Content (Join-Path $repo $pair[0]) -Raw -Encoding UTF8
+        if (-not $readmeText.Contains("($($pair[1]))")) { return "$($pair[0]) no longer links $($pair[1])" }
+        $name = $pair[1]
         $text = Get-Content (Join-Path $repo $name) -Raw -Encoding UTF8
         $block = [regex]::Match($text, '(?s)<!-- BEGIN TOOL CATALOG -->(.*?)<!-- END TOOL CATALOG -->')
         $actualNames = @([regex]::Matches($block.Groups[1].Value, '(?m)^\| `([^`]+)` \|') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)

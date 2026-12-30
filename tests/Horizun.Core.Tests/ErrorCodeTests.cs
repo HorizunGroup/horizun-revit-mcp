@@ -11,7 +11,7 @@
 //     exception type NAME and the limit in ms where they apply, and never project data;
 //   * `error_no_clasificado` is the exception: a corpus test measures it over every
 //     failure message in the commands;
-//   * the catalog in ErrorCodes is the catalog in the README, code for code.
+//   * the catalog in ErrorCodes is the catalog in docs/ERROR-CODES.md (and .es.md), code for code.
 // -----------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
@@ -72,8 +72,9 @@ namespace Horizun.Core.Tests
         [Fact]
         public void The_readme_documents_every_code_with_what_it_means_and_what_to_do()
         {
-            string readme = File.ReadAllText(Path.Combine(RepoRoot(), "README.md"));
-            string spanish = File.ReadAllText(Path.Combine(RepoRoot(), "README.es.md"));
+            // The tables moved out of the README into docs/ERROR-CODES*.md, which both READMEs link.
+            string readme = File.ReadAllText(Path.Combine(RepoRoot(), "docs", "ERROR-CODES.md"));
+            string spanish = File.ReadAllText(Path.Combine(RepoRoot(), "docs", "ERROR-CODES.es.md"));
             foreach (string code in ErrorCodes.Catalog)
             {
                 // A table row: | `code` | meaning | what to do |

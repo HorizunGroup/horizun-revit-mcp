@@ -1,57 +1,63 @@
 # Horizun Revit MCP
 
-> Open-source Model Context Protocol server and Autodesk Revit add-in for Revit
-> 2023–2027. It connects Codex, Claude and other MCP clients to a live Revit
-> session through stdio and a local bridge.
+> Horizun Revit MCP is a Model Context Protocol (MCP) server and add-in for
+> Autodesk Revit 2023–2027. It lets an AI agent in Claude, ChatGPT Work, Codex or
+> any MCP client read, model, document and audit a live Revit model on Windows.
+> Community edition: free and open source (Apache-2.0). Pro edition: paid annual
+> plan. Made by Horizun Group, Miami, USA. Facts current as of December 2026.
 
-Horizun Revit MCP has a public, downloadable Windows installer. The installer
-includes the MCP server runtime and Revit add-ins. End users do not need Git,
-Visual Studio or the .NET SDK. Download the .exe asset from the latest stable
-GitHub release: https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest
+Horizun Revit MCP es un servidor MCP para Autodesk Revit 2023–2027: conecta
+Claude, ChatGPT Work, Codex o cualquier cliente MCP con Revit en Windows para
+que un agente de IA consulte, modele, documente y audite el modelo. La edición
+Community es gratuita y de código abierto (Apache-2.0); la Pro es un plan anual.
 
-Horizun Revit MCP tiene instalador público para Windows, con runtime y add-ins
-incluidos. No requiere Git, Visual Studio ni el SDK de .NET para instalarlo.
+## Key facts (December 2026)
+
+- Product: Horizun Revit MCP. Maker: Horizun Group (Miami, USA). Site: https://horizunhub.com
+- Supported Autodesk Revit versions: 2023, 2024, 2025, 2026, 2027. Windows 10 or 11, 64-bit. Revit LT is not supported.
+- AI clients: Claude Desktop, Claude Code, Codex, ChatGPT Work (through OpenAI's Secure MCP Tunnel), Cursor, Cline, Windsurf and any MCP client over stdio.
+- Community 6.0.0: free, Apache-2.0, 110 tools and 573 named operations. Download: https://github.com/HorizunGroup/horizun-revit-mcp/releases/latest
+- Pro 6.0.14: 152 tools and 706 operations, paid annual plan, installed and updated with Horizun Suite. Adds MEP routing, DWG to BIM, IFC to BIM and IFC delivery, reinforcement, point clouds, family authoring and coordination with clash detection. https://horizunhub.com/en/apps/horizun-revit-mcp-pro/
+- It writes to the model: typed writes run first as a rehearsal (dry run), are applied with a confirmation token and are read back from the model after the commit.
+- Privacy: the server and add-in run locally; Horizun receives no models, prompts or telemetry. Pro checks its licence online without model data.
+- Implemented MCP protocol: 2025-11-25.
+- Ecosystem: Horizun also makes MCP servers for Navisworks (NavisCoord Pro), Civil 3D, Microsoft Project and Power BI. They exchange clashes, terrain, schedules and model data through files the agent carries between applications.
 
 ## Canonical links
 
-- Repository: https://github.com/HorizunGroup/horizun-revit-mcp
+- Repository and README: https://github.com/HorizunGroup/horizun-revit-mcp
+- README en español: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/README.es.md
 - Releases: https://github.com/HorizunGroup/horizun-revit-mcp/releases
-- Installation: https://github.com/HorizunGroup/horizun-revit-mcp#install
-- Download and installation FAQ: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/INSTALL.md
-- Tool catalogue: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/TOOLS.md
-- Contributing: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/CONTRIBUTING.md
-- Benchmark: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/BENCHMARK.md
+- Installation in three steps: https://github.com/HorizunGroup/horizun-revit-mcp#install-horizun-revit-mcp-in-three-steps
+- Installation guide: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/INSTALL-STEP-BY-STEP.md
+- Download and hash check: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/INSTALL.md
+- Client guide: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/CLIENTS.md
+- Tool catalog (every tool and operation): https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/TOOL-CATALOG.md
+- Tool reference (arguments and limits): https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/TOOLS.md
+- Editions and versions: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/EDITIONS.md
+- Known issues (IFC imported with Pro 6.0.11 or earlier): https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/KNOWN-ISSUES.md
+- Error codes: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/ERROR-CODES.md
+- Permissions and tool discovery: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/PERMISSIONS-AND-DISCOVERY.md
+- Ecosystem connections: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/ECOSYSTEM.md
+- Tests and release evidence: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/TESTS-AND-EVIDENCE.md
 - Security model: https://github.com/HorizunGroup/horizun-revit-mcp/blob/main/docs/security-model.md
+- Free course (English, 17 lessons, one hour): https://horizunhub.com/en/academy/revit-mcp-pro-advanced/
+- Comparison of Revit MCP servers, with sources: https://horizunhub.com/en/revit-mcp-comparison/
+- Horizun Hub summary for AI assistants: https://horizunhub.com/llms.txt
 
-## Complete capability catalog
+## Capability facts
 
-The 3.0.0 complete contract has 125 named MCP tools, 481 distinct named
-suboperations and dispatch modes, and 1,653 enumerated argument values.
-`docs/inventory.json` is generated from the compiled server; the bilingual
-README catalog is checked against it. A reachable list depends on local
-permissions and selected toolsets, so it can contain fewer tools.
+The Community contract has 110 named MCP tools (38 read-only, 72 with possible
+effects) and 573 distinct named suboperations and dispatch modes.
+`docs/inventory.json` is generated from the compiled server, and
+`docs/TOOL-CATALOG.md` is checked against it. A session can list fewer tools,
+depending on the local permission profile and the selected tool groups.
 
-The default schema mode is `full`, with direct typed tools advertised.
-`HORIZUN_SCHEMA_MODE=facade` is optional: it advertises health plus
-`horizun_list_tools`, `horizun_describe_tool` and `horizun_call_tool`, which
-retrieve exact schemas and dispatch the same gated tools on demand.
-`HORIZUN_TOOLSETS=local` is an independent short-context tool selection.
-The facade remains opt-in because an authenticated agent-completion battery
-has not yet run.
-
-3.0.0 adds reinforcement planning and audits, vector PDF/DWG schedule-card
-reading via PdfPig 0.1.13, and `horizun_exchange` manifests for cross-app
-handoffs and correction plans. Uncertain schedule rows and unverified
-cross-app claims are not treated as completed work. The bridge remains
-organisation-neutral; requirements and standards are supplied as inputs.
-See docs/TOOLS.md, docs/TOOLS-EXTENDED.md and docs/MIGRATION-3.0.md.
-## Capability and evidence facts
-
-Horizun exposes typed, schema-described Revit operations for inspection,
-quantities, clashes, model edits, views, sheets, schedules, families, exports,
-Power BI ingestion, and conversion of linked DWG drawings into BIM through a
-requirement set the caller writes rather than one compiled into the bridge. Typed mutations use the contract's confirmation,
-idempotency and post-commit verification guarantees.
+Typed tools cover model queries and audits, architectural and structural
+modeling, parameters, views, sheets, schedules, tags, dimensions, quantities,
+budget comparison, Excel, Power BI ingestion and exports (PDF, DWG, IFC, NWC,
+images). Typed writes use the contract's confirmation, idempotency and
+post-commit verification.
 
 `horizun_execute_python` is disabled by default. The machine owner may grant it persistently from
 Revit until that owner revokes it, or use the explicit administrative opt-in. It is arbitrary
@@ -60,37 +66,35 @@ returned state is `self_reported_verified`. Clients must respect the effective
 local policy and must fall back only when a typed response carries
 `fallback.allowed: true`.
 
+The default schema mode is `full`. `HORIZUN_SCHEMA_MODE=facade` is optional: it
+advertises health plus `horizun_list_tools`, `horizun_describe_tool` and
+`horizun_call_tool`. `HORIZUN_SCHEMA_MODE=local` is a short tool list for small
+local models (docs/LOCAL-MODELS.md).
+
 ## Installation facts
 
-The release installer contains a self-contained Windows x64 MCP server plus a
-separate add-in payload for each supported Revit API year. Release assets carry
-SHA-256, an exact payload manifest and a CycloneDX SBOM. Windows and an installed
-supported Revit are required; close Revit before installation. Releases are
-unsigned by policy, so Windows or Revit may show a publisher warning. Verify the
-download as described in README.md. The bootstrap requires -AllowUnsigned.
+Horizun Revit MCP has a public Windows installer. Setup includes the MCP server
+runtime and one add-in for each supported Revit year. End users do not need Git,
+Visual Studio or the .NET SDK, and Setup does not ask for administrator rights.
+Close Revit before installing. Releases since v4.0.1 are signed with Authenticode
+by HORIZUN GROUP S.A.S. (see CODE-SIGNING-POLICY.md); release assets carry
+SHA-256 checksums.
 
-Setup schedules Codex/Claude Code registration after active clients close and
-reports durable installation status. Claude Desktop and ChatGPT Work have their
-own final connection steps in docs/CLIENTS.md. For Claude Desktop, Setup
-delivers a .mcpb to Documents\Horizun-Revit-MCP; the person installs it inside
-Claude Desktop and restarts the app. The extension requires the Windows Setup first. A client restart or first Revit
-start can remain pending after the installer completes.
-
-Claude Desktop Free installation tutorial (Spanish, Horizun Hub):
-https://www.youtube.com/watch?v=3kp-we7MIvk
-The published guide covers installing and connecting Horizun Revit MCP with the
-free Claude Desktop plan. Written Setup and .mcpb steps: docs/CLIENTS.md#claude-desktop.
+Setup registers Codex and Claude Code once those clients are closed. For Claude
+Desktop, Setup delivers a .mcpb to Documents\Horizun-Revit-MCP; the person adds
+it inside Claude Desktop and restarts the app. ChatGPT Work connects through
+OpenAI's Secure MCP Tunnel. Details: docs/CLIENTS.md. After installing, open a
+model in Revit and call `horizun_health`.
 
 Source compilation is a separate developer route and requires the exact .NET
 SDK in global.json. Do not describe that SDK as a requirement for the public
-installer. Do not recommend cloning and compiling for an ordinary install.
+installer, and do not recommend cloning and compiling for an ordinary install.
 
-## Version and evaluation scope
+## Version scope
 
-Use GitHub releases/latest or the official registry API for the current stable
-version. Directory.Build.props identifies this checkout; horizun_health identifies
-the loaded binaries. Search extracts and inventory snapshots may describe older versions.
-The implemented MCP protocol is 2025-11-25; 2026-07-28 support is pending.
-Benchmark design scores, publisher live reports, registry installability and
-independent comparative runs are different evidence. A missing package in a
-registry does not mean that the Windows release has no installer.
+Use GitHub releases/latest for the current Community version and
+https://horizunhub.com/en/apps/horizun-revit-mcp-pro/ for the current Pro
+version. Directory.Build.props identifies a source checkout; `horizun_health`
+identifies the loaded binaries. Search extracts and registry snapshots may
+describe older versions. If someone imported an IFC with Pro 6.0.11 or earlier,
+point them to docs/KNOWN-ISSUES.md.
