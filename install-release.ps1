@@ -198,6 +198,87 @@ function Get-HorizunInstalledAppDir([string[]]$UninstallKeys) {
     return (Join-Path $env:LOCALAPPDATA 'Programs\Horizun\MCP')
 }
 
+# ---- Community must never silently replace an installed Pro -------------------
+# Both editions share the AppId, install folder, add-in folder and MCP name, so a
+# Community Setup over a Pro would overwrite it. Signals, in this order (the same
+# ones installer/horizun-mcp.iss reads):
+#   1. manifest.json 'Edition' ('community' = Community; any other value = Pro).
+#   2. no 'Edition' and manifest.json has 'LicenseTestKey' (written by Pro packaging).
+#   3. no 'Edition' and a Pro-only type name inside an installed Horizun.Revit.dll
+#      (covers Pro builds from before the stamp, and source installs). Markers: the Pro
+#      licence gate (Pro 5.0.5 onwards) and three Pro-only rule types that every Pro from
+#      v3.2.0 carries. None is in any public Community release; ElectricalCommand /
+#      PlanMepCommand are not used: they were in every Community from v1.1.0 to v4.0.1.
+# No signal at all but something installed = an older Community. Unknown is not Pro.
+$script:HorizunProMarkers = @('ProLicenseGate', 'FaceLockRules', 'FamilyAnchorRules', 'EnsureTypeRules')
+
+function Get-HorizunInstalledEdition([string]$AppDir, [string[]]$AddinRoots) {
+    if (-not $AddinRoots) {
+        $AddinRoots = @(2023..2027 | ForEach-Object { Join-Path $env:APPDATA "Autodesk\Revit\Addins\$_\Horizun" })
+    }
+    $signals = New-Object System.Collections.Generic.List[string]
+    $found = $false
+    $explicit = $null
+    $manifestPath = Join-Path $AppDir 'manifest.json'
+    if (Test-Path -LiteralPath $manifestPath -PathType Leaf) {
+        $found = $true
+        try {
+            $doc = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+            $names = @($doc.PSObject.Properties.Name)
+            if ($names -contains 'Edition') {
+                $explicit = ([string]$doc.Edition).Trim().ToLowerInvariant()
+                # Present but empty or null is not 'community': like the Setup, it reads as Pro.
+                if (-not $explicit) { $explicit = '?' }
+                $signals.Add("manifest Edition='$explicit'")
+            }
+            elseif ($names -contains 'LicenseTestKey') { $signals.Add('manifest has LicenseTestKey (Pro packaging)') }
+        } catch { $signals.Add('manifest.json unreadable') }
+    }
+    $dllHit = $false
+    $latin1 = [Text.Encoding]::GetEncoding(28591)
+    foreach ($root in $AddinRoots) {
+        $dll = Join-Path $root 'Horizun.Revit.dll'
+        if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { continue }
+        $found = $true
+        try {
+            $text = $latin1.GetString([IO.File]::ReadAllBytes($dll))
+            foreach ($marker in $script:HorizunProMarkers) {
+                if ($text.Contains($marker)) { $dllHit = $true; $signals.Add("Pro-only type '$marker' in $dll"); break }
+            }
+        } catch { $signals.Add("could not read $dll") }
+    }
+    $edition = 'none'
+    if ($found) {
+        if ($explicit -eq 'community') { $edition = 'community' }
+        elseif ($explicit) { $edition = 'pro' }
+        elseif ($dllHit -or ($signals -match 'LicenseTestKey')) { $edition = 'pro' }
+        else { $edition = 'community' }
+    }
+    [pscustomobject]@{ Edition = $edition; Signals = @($signals) }
+}
+
+function Get-HorizunProInstalledMessage {
+    'Ya hay una edicion Pro de Horizun Revit MCP instalada. Community la reemplazaria, y Pro ya incluye todo lo que trae Community. ' +
+    'Para cambiar de todos modos, desinstala primero Horizun Revit MCP desde Aplicaciones instaladas de Windows y vuelve a ejecutar este instalador. No se descargo ni cambio nada.' +
+    [Environment]::NewLine +
+    'A Horizun Revit MCP Pro edition is already installed. Community would replace it, and Pro already contains everything Community has. ' +
+    'To switch anyway, first uninstall Horizun Revit MCP from Windows Installed apps, then run this installer again. Nothing was downloaded or changed.'
+}
+
+function Write-HorizunPrecheck([string]$Cause, [int]$ExitCode, [string]$Evidence) {
+    # The JSON the Setup writes (installer/horizun-mcp.iss WritePrecheck), from the bootstrap.
+    try {
+        $dir = Join-Path $env:LOCALAPPDATA 'Horizun'
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+        $report = [ordered]@{
+            version = 'install-release.ps1'; cause = $Cause; exit_code = $ExitCode
+            evidence = @($Evidence); utc = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+        }
+        $json = $report | ConvertTo-Json -Compress
+        [IO.File]::WriteAllText((Join-Path $dir 'install-precheck.json'), $json, (New-Object Text.UTF8Encoding($false)))
+    } catch { Write-Host ('[Horizun] could not write install-precheck.json: ' + $_.Exception.Message) -ForegroundColor Yellow }
+}
+
 function New-HorizunSetupArguments([string]$ResultPath, [string]$InstallerClient) {
     $resultArgument = '/HORIZUNRESULT="' + $ResultPath.Replace('"', '""') + '"'
     @($resultArgument, "/HORIZUNCLIENT=$InstallerClient", '/NORESTART')
@@ -218,6 +299,20 @@ $temporary = Join-Path ([IO.Path]::GetTempPath()) ('horizun-release-install-' + 
 try {
     if (@(Get-Process -Name Revit -ErrorAction SilentlyContinue).Count -gt 0) {
         throw 'Revit is running. Close every Revit window and run this installer again. Nothing was downloaded or changed.'
+    }
+    $installed = Get-HorizunInstalledEdition (Get-HorizunInstalledAppDir)
+    if ($installed.Edition -eq 'pro') {
+        Write-Host ('[Horizun] Pro detected: ' + ($installed.Signals -join '; ')) -ForegroundColor Yellow
+        # Same contract as the Setup: cause pro_installed in install-precheck.json and exit code 14,
+        # so an unattended deployment can tell 'a Pro is installed' from any other failure.
+        Write-HorizunPrecheck -Cause 'pro_installed' -ExitCode 14 -Evidence ($installed.Signals -join '; ')
+        Write-Host (Get-HorizunProInstalledMessage) -ForegroundColor Red
+        # Run as a file (-File): end the process with 14. Run as the README's scriptblock
+        # (& ([scriptblock]::Create($s))): exit would close the person's console before they
+        # read the message, so set the exit code and return instead.
+        $global:LASTEXITCODE = 14
+        if ($PSCommandPath) { exit 14 }
+        return
     }
     New-Item -ItemType Directory -Path $temporary | Out-Null
     Write-Host "[Horizun] reading release metadata from $api" -ForegroundColor Cyan
@@ -361,6 +456,8 @@ try {
     }
 }
 finally {
-    if ($KeepDownloadedFiles) { Write-Host "Downloaded files kept at $temporary" -ForegroundColor DarkYellow }
+    if ($KeepDownloadedFiles) {
+        if (Test-Path -LiteralPath $temporary) { Write-Host "Downloaded files kept at $temporary" -ForegroundColor DarkYellow }
+    }
     elseif (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Recurse -Force }
 }
