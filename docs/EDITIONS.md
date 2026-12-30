@@ -33,7 +33,7 @@ Horizun Revit MCP has two editions for Autodesk Revit 2023–2027. Community 6.0
 | MEP routing and connection (automatic routing, routing planner, connections and system types, fixtures, electrical, connectivity audit). Community can create individual ducts, pipes, conduit, cable trays, fittings between open connectors and named MEP systems. | — | Yes |
 | DWG / CAD to BIM and DWG revision updates | — | Yes |
 | Structural reinforcement (plan, apply, audit) | — | Yes |
-| IFC to BIM, and IFC delivery checked against IDS, property sets and georeference (`horizun_deliver_ifc`); known issues: [import, 6.0.11 and earlier](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#ifc-known-issue), [delivery, 6.0.11](https://horizunhub.com/en/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#ifc-psets-known-issue) | — | Yes |
+| IFC to BIM, and IFC delivery checked against IDS, property sets and georeference (`horizun_deliver_ifc`); [notices by version](https://horizunhub.com/en/revit-mcp-pro/notices/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | — | Yes |
 | Point clouds to model | — | Yes |
 | Family authoring and editing (create, reload, apply, internals) | — | Yes |
 | Coordination: RVT links, clash detection and resolution, coordination views, federation check, copy between documents | — | Yes |

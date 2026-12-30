@@ -24,7 +24,7 @@ el agente preguntó qué hacer con ellas, así que el calificador lo marcó «pr
 lectura estricta no se aprueba, y así se cuenta aquí. Una revisión posterior encontró 5 de las 16
 columnas corridas entre 11 y 53 mm, en la 6.0.6 y en la 6.0.11, algo que el criterio no medía (2
 columnas de acero no se pudieron comparar y no se volvió a medir el modelo guardado). Es un
-[fallo conocido](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc).
+[fallo conocido](https://horizunhub.com/revit-mcp/avisos/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc).
 
 ## 101 tareas reales de clientes
 

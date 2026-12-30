@@ -33,7 +33,7 @@ Hay dos ediciones:
 | Trazado y conexión MEP (trazado automático, planificador de trazado, conexiones y tipos de sistema, aparatos, eléctrico, auditoría de conectividad). La Community puede crear conductos, tuberías, conduit y bandejas sueltos, uniones entre conectores abiertos y sistemas MEP con nombre. | — | Sí |
 | DWG / CAD a BIM y actualización por revisiones del DWG | — | Sí |
 | Refuerzo estructural (planear, aplicar, auditar) | — | Sí |
-| IFC a BIM, y entrega de IFC comprobada contra IDS, conjuntos de propiedades y georreferencia (`horizun_deliver_ifc`); fallos conocidos: [importar, 6.0.11 y anteriores](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc) y [entregar, 6.0.11](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-psets) | — | Sí |
+| IFC a BIM, y entrega de IFC comprobada contra IDS, conjuntos de propiedades y georreferencia (`horizun_deliver_ifc`); [avisos por versión](https://horizunhub.com/revit-mcp/avisos/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp) | — | Sí |
 | Nubes de puntos a modelo | — | Sí |
 | Autoría y edición de familias (crear, recargar, aplicar, consultar su interior) | — | Sí |
 | Coordinación: vínculos RVT, detección y resolución de interferencias, vistas de coordinación, chequeo de federación, copia entre documentos | — | Sí |

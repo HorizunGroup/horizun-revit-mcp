@@ -32,7 +32,7 @@ elige ese proveedor y no recibe copia.
 que se ensayan, se confirman con un token y se releen después del commit. Esa
 relectura compara el modelo con lo pedido, no con el archivo de origen: en la Pro
 6.0.11 y en las versiones anteriores que importan IFC, algunas columnas y vigas
-pueden quedar fuera de su sitio y aparecer como verificadas ([fallo conocido](https://horizunhub.com/apps/horizun-revit-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc)).
+pueden quedar fuera de su sitio y aparecer como verificadas ([fallo conocido](https://horizunhub.com/revit-mcp/avisos/?utm_source=github&utm_medium=readme&utm_campaign=horizun-revit-mcp#fallo-ifc)).
 Ejecutar Python dentro de Revit está apagado hasta que el dueño del computador lo
 encienda en Revit (**Python ON/OFF**); un cliente de IA no puede encenderlo.
 Sincronizar con el central necesita un perfil más alto y la aprobación del dueño.
